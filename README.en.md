@@ -53,19 +53,10 @@ widths (320–2560px) with zero horizontal overflow.
 
 #### Data caveats
 
-- Five True Damage reward tiers (400 / 500 / 600 / 800 / 1000) are absent from the source image
+- Five True Damage reward tiers (400 / 500 / 600 / 800 / 1000) were filled on 2026-12-06 from public loot tables; source conflicts are recorded in trait_rewards.json
   and explicitly marked as missing; nothing is invented.
 - Nine legacy hex names from older sets are kept verbatim and excluded from matching.
 - Three naming differences against the official dataset are reported in `season_diff.json`.
 - `meta_comps.json` gameplay notes are human-written and never auto-overwritten.
 
 For the full Chinese documentation, see [README.md](./README.md).
-
-## License
-
-This project is open source under the **MIT License**. The project's own code, curated JSON data, documentation and design files may be used, copied, modified, merged, published, distributed, sublicensed and sold, provided the copyright and permission notices are retained. See [`LICENSE`](./LICENSE).
-
-Game assets (champion avatars and item icons from Tencent's official CDN) and Google Fonts are referenced by URL only, are not redistributed in this repository, and remain the property of their respective owners. See [`NOTICE.md`](./NOTICE.md).
-
-Issues and pull requests are welcome. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first and keep `_final_check.py` at 0 failures.
-

@@ -1902,7 +1902,7 @@
             }
             const cap = rw.kind === 'threshold' ? '热力值阈值 → 奖励' : '珠光贵气层数 → 概率奖励';
             const miss = (rw.missing && rw.missing.length)
-                ? `<p class="rw-miss">原图未收录 ${rw.missing.join(' / ')} 层（图在此处截断，未做补写）</p>`
+                ? `<p class="rw-miss">原图未收录 ${rw.missing.join(' / ')} 层（图在此处截断）</p>`
                 : '';
             return `<div class="rw-cap">${cap}</div>` +
                 `<div class="rw-wrap"><table class="rw-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` +
@@ -1940,7 +1940,7 @@
                 }
                 notes.push(mode === 'heat'
                     ? '官方只写了「你每到达一个新的【热度】等级就会获得奖励」，没有列出物品；下面这份清单来自你提供的阈值文本，逐档照抄。'
-                    : '每档按概率抽 1 行，同一行里的多个物品会一起给；清单来自你提供的《真实伤害奖励总览》图。');
+                    : '每档按概率抽 1 行，同一行里的多个物品会一起给；0–300 层来自《真实伤害奖励总览》图，400–1000 层由公开奖励表交叉核对补齐，源间分歧见数据文件。');
                 return `<div class="reward-item">${head}${table}${rewardLadderHTML(r)}<p class="reward-note">${notes.join('<br>')}</p></div>`;
             }).join('');
             return `<div class="reward-block">

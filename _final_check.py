@@ -85,7 +85,13 @@ try:
     tr = load('trait_rewards.json')
     chk(set(tr['traits']) == {'高能流行', '真实伤害'}, '羁绊奖励 2 项', list(tr['traits']))
     chk(len(tr['traits']['高能流行']['rewards']['tiers']) == 16, '高能流行 16 档')
-    chk(tr['traits']['真实伤害']['rewards']['missing'] == [400, 500, 600, 800, 1000], '缺档显式标注')
+    rw = tr['traits']['真实伤害']['rewards']
+    chk(rw['missing'] == [], '真实伤害 5 档已补齐', rw['missing'])
+    chk([t['layer'] for t in rw['tiers']] == [0, 30, 60, 100, 150, 225, 300, 400, 500, 600, 800, 1000],
+        '真实伤害 12 档层数完整')
+    chk(all(abs(sum(r['pct'] or 0 for r in t['rows']) - 100) <= 0.5
+            for t in rw['tiers'] if not t['truncated']), '非截断档概率合计 100%')
+    chk(bool(rw.get('sources')) and bool(rw.get('conflicts')), '奖励来源与分歧已记录')
     chk(load('season_diff.json')['version'] == '19.19.1-S20', '赛季差异版本')
     chk(load('scoring.json')['version'] == '19.19.1', '评分配置版本')
 except Exception as e:
@@ -137,6 +143,9 @@ for p in PAGES:
     c = open(os.path.join(WEB, p), encoding='utf-8').read()
     # 网页版 6 页统一注入统计标签；比对时统一剔除，桌面版保持干净
     c = re.sub(r'    <script async src="https://cdn\.jsdelivr\.net/npm/@tencent-ai/workbuddy-analytics[^"]*"></script>\n', '', c)
+    # 网页版装配时把 LOCAL / 8002 标识换成 WEB / READ ONLY（build_web.py），比对前还原
+    c = c.replace('WEB / READ ONLY', 'LOCAL / 8002')
+    c = c.replace('PIVOT ARCADE · S20 · WEB', 'PIVOT ARCADE · S20 · LOCAL')
     if a != c:
         diff_html.append(p)
 chk(not diff_html, '网页版与桌面版 HTML 内容一致（统计标签除外）', diff_html)
