@@ -1,0 +1,1658 @@
+{
+  "_meta": {
+    "source": "https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.1-S20/equip.js",
+    "version": "19.19.1",
+    "season": "S20",
+    "counts": {
+      "finished": 39,
+      "components": 10
+    },
+    "note": "属性取自官方 basicDesc；cls 为按属性做的用途归类（carry/tank/mana/misc）。"
+  },
+  "version": "19.19.1",
+  "components": {
+    "暴风之剑": {
+      "id": "1001",
+      "name": "暴风之剑",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 10,
+          "unit": "",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "反曲之弓": {
+      "id": "1002",
+      "name": "反曲之弓",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "stats": [
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 10,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "as"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "无用大棒": {
+      "id": "1003",
+      "name": "无用大棒",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png",
+      "stats": [
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 10,
+          "unit": "",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ap"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "女神之泪": {
+      "id": "1004",
+      "name": "女神之泪",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png",
+      "stats": [
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "mana"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "锁子甲": {
+      "id": "1005",
+      "name": "锁子甲",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png",
+      "stats": [
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "armor"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "负极斗篷": {
+      "id": "1006",
+      "name": "负极斗篷",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png",
+      "stats": [
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "mr"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "巨人腰带": {
+      "id": "1007",
+      "name": "巨人腰带",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 150,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "hp"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "金铲铲": {
+      "id": "1008",
+      "name": "金铲铲",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1008.png",
+      "stats": [],
+      "tags": [],
+      "desc": "它必须做点什么…",
+      "cls": "component"
+    },
+    "拳套": {
+      "id": "1009",
+      "name": "拳套",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png",
+      "stats": [
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "crit"
+      ],
+      "desc": "",
+      "cls": "component"
+    },
+    "金锅锅": {
+      "id": "1010",
+      "name": "金锅锅",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/frying_pan.png",
+      "stats": [],
+      "tags": [],
+      "desc": ".……不然它怎么会在这里？",
+      "cls": "component"
+    }
+  },
+  "finished": {
+    "无尽之刃": {
+      "id": "2001",
+      "name": "无尽之刃",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 35,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 35,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad",
+        "crit"
+      ],
+      "desc": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+      "recipe": [
+        "暴风之剑",
+        "拳套"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.583,
+        "tank": 0
+      }
+    },
+    "海克斯科技枪刃": {
+      "id": "2003",
+      "name": "海克斯科技枪刃",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2003.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 20,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 20,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "vamp",
+          "label": "全能吸血",
+          "value": 15,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "ad",
+        "ap",
+        "vamp",
+        "mana"
+      ],
+      "desc": "为生命值百分比最低的友军提供相当于20%造成伤害值的治疗。",
+      "recipe": [
+        "暴风之剑",
+        "无用大棒"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.417,
+        "tank": 0
+      }
+    },
+    "朔极之矛": {
+      "id": "2004",
+      "name": "朔极之矛",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 18,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 18,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "ad",
+        "ap",
+        "mana"
+      ],
+      "desc": "每次普攻提供5额外法力值。",
+      "recipe": [
+        "暴风之剑",
+        "女神之泪"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.6,
+        "tank": 0
+      }
+    },
+    "夜之锋刃": {
+      "id": "2005",
+      "name": "夜之锋刃",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 10,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 10,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 15,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad",
+        "ap",
+        "armor",
+        "as"
+      ],
+      "desc": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
+      "recipe": [
+        "暴风之剑",
+        "锁子甲"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.667,
+        "tank": 0.4
+      }
+    },
+    "汲取剑": {
+      "id": "2006",
+      "name": "汲取剑",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "vamp",
+          "label": "全能吸血",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad",
+        "ap",
+        "mr",
+        "vamp"
+      ],
+      "desc": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
+      "recipe": [
+        "暴风之剑",
+        "负极斗篷"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.5,
+        "tank": 0.333
+      }
+    },
+    "斯特拉克的挑战护手": {
+      "id": "2007",
+      "name": "斯特拉克的挑战护手",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 300,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 45,
+          "unit": "",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "hp",
+        "ad"
+      ],
+      "desc": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+      "recipe": [
+        "暴风之剑",
+        "巨人腰带"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.75,
+        "tank": 0.545
+      }
+    },
+    "红霸符": {
+      "id": "2009",
+      "name": "红霸符",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+      "stats": [
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 45,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "amp",
+          "label": "伤害增幅",
+          "value": 3,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "as",
+        "amp"
+      ],
+      "desc": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+      "recipe": [
+        "反曲之弓",
+        "反曲之弓"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.2,
+        "tank": 0
+      }
+    },
+    "鬼索的狂暴之刃": {
+      "id": "2010",
+      "name": "鬼索的狂暴之刃",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+      "stats": [
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 10,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 10,
+          "unit": "",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "as",
+        "ap"
+      ],
+      "desc": "每秒获得7%可叠加的攻击速度。",
+      "recipe": [
+        "反曲之弓",
+        "无用大棒"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.389,
+        "tank": 0
+      }
+    },
+    "虚空之杖": {
+      "id": "2011",
+      "name": "虚空之杖",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+      "stats": [
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 35,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 15,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "ap",
+        "as",
+        "mana"
+      ],
+      "desc": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+      "recipe": [
+        "反曲之弓",
+        "女神之泪"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.917,
+        "tank": 0
+      }
+    },
+    "泰坦的坚决": {
+      "id": "2012",
+      "name": "泰坦的坚决",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
+      "stats": [
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 10,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "armor",
+        "as"
+      ],
+      "desc": "在攻击或受到伤害时获得2%物理加成和法术加成，至多可叠加25次。  在叠满层数后，获得15%最大生命值，并获得不可阻挡效果。",
+      "recipe": [
+        "反曲之弓",
+        "锁子甲"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0.222,
+        "tank": 0.4
+      }
+    },
+    "海妖之怒": {
+      "id": "2013",
+      "name": "海妖之怒",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 10,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 10,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad",
+        "mr",
+        "as"
+      ],
+      "desc": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
+      "recipe": [
+        "反曲之弓",
+        "负极斗篷"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.389,
+        "tank": 0.333
+      }
+    },
+    "纳什之牙": {
+      "id": "2014",
+      "name": "纳什之牙",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/nashorstooth.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 150,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 10,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "hp",
+        "ap",
+        "as",
+        "crit"
+      ],
+      "desc": "每次普攻提供2额外法力值，如果暴击则提供额外的4法力值。",
+      "recipe": [
+        "反曲之弓",
+        "巨人腰带"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.044,
+        "tank": 0.273
+      }
+    },
+    "班克斯的魔法帽": {
+      "id": "2016",
+      "name": "班克斯的魔法帽",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+      "stats": [
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 60,
+          "unit": "",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ap"
+      ],
+      "desc": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
+      "recipe": [
+        "无用大棒",
+        "无用大棒"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.0,
+        "tank": 0
+      }
+    },
+    "大天使之杖": {
+      "id": "2017",
+      "name": "大天使之杖",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+      "stats": [
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 30,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "ap",
+        "mana"
+      ],
+      "desc": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
+      "recipe": [
+        "无用大棒",
+        "女神之泪"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.5,
+        "tank": 0
+      }
+    },
+    "冕卫": {
+      "id": "2018",
+      "name": "冕卫",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 150,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 10,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "hp",
+        "ap",
+        "armor"
+      ],
+      "desc": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+      "recipe": [
+        "无用大棒",
+        "锁子甲"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0.167,
+        "tank": 0.673
+      }
+    },
+    "离子火花": {
+      "id": "2019",
+      "name": "离子火花",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2019.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 350,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 35,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "hp",
+        "ap",
+        "mr"
+      ],
+      "desc": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于该敌人150%法力值消耗的魔法伤害。 魔抗击碎：降低魔抗值",
+      "recipe": [
+        "无用大棒",
+        "负极斗篷"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0.25,
+        "tank": 1.22
+      }
+    },
+    "莫雷洛秘典": {
+      "id": "2020",
+      "name": "莫雷洛秘典",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 150,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 20,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "hp",
+        "ap",
+        "mana"
+      ],
+      "desc": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+      "recipe": [
+        "无用大棒",
+        "巨人腰带"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.333,
+        "tank": 0.273
+      }
+    },
+    "蓝霸符": {
+      "id": "2022",
+      "name": "蓝霸符",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 6,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "ad",
+        "ap",
+        "mana"
+      ],
+      "desc": "战斗开始时：获得10法力值。",
+      "recipe": [
+        "女神之泪",
+        "女神之泪"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.5,
+        "tank": 0
+      }
+    },
+    "圣盾使的誓约": {
+      "id": "2023",
+      "name": "圣盾使的誓约",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+      "stats": [
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 25,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 25,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "armor",
+        "mr",
+        "mana"
+      ],
+      "desc": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+      "recipe": [
+        "女神之泪",
+        "锁子甲"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 0.917
+      }
+    },
+    "适应性头盔": {
+      "id": "2024",
+      "name": "适应性头盔",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+      "stats": [
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 3,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "mr",
+        "mana"
+      ],
+      "desc": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：  坦克和战士：获得30护甲和魔抗。  其它角色定位：获得10%物理加成和法术加成。",
+      "recipe": [
+        "女神之泪",
+        "负极斗篷"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 0.333
+      }
+    },
+    "振奋盔甲": {
+      "id": "2025",
+      "name": "振奋盔甲",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 300,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "other",
+          "label": "伤害减免",
+          "value": 10,
+          "unit": "%",
+          "cls": "misc"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 2,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "hp",
+        "other",
+        "mana"
+      ],
+      "desc": "每秒回复2%已损失生命值。",
+      "recipe": [
+        "女神之泪",
+        "巨人腰带"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 0.545
+      }
+    },
+    "棘刺背心": {
+      "id": "2027",
+      "name": "棘刺背心",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2054.png",
+      "stats": [
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 50,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "armor"
+      ],
+      "desc": "获得6%最大生命值。  使来自攻击的伤害降低5%。在被任一攻击命中时，对邻格所有敌人造成100魔法伤害。  冷却时间：2秒",
+      "recipe": [
+        "锁子甲",
+        "锁子甲"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 1.0
+      }
+    },
+    "石像鬼石板甲": {
+      "id": "2028",
+      "name": "石像鬼石板甲",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 100,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 25,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 25,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "hp",
+        "armor",
+        "mr"
+      ],
+      "desc": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+      "recipe": [
+        "锁子甲",
+        "负极斗篷"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 1.098
+      }
+    },
+    "日炎斗篷": {
+      "id": "2029",
+      "name": "日炎斗篷",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 150,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "hp",
+        "armor"
+      ],
+      "desc": "获得8%最大生命值。  每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+      "recipe": [
+        "锁子甲",
+        "巨人腰带"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 0.673
+      }
+    },
+    "巨龙之爪": {
+      "id": "2031",
+      "name": "巨龙之爪",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2031.png",
+      "stats": [
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 60,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "mr"
+      ],
+      "desc": "获得6%最大生命值。  每2秒治疗2.5%最大生命值。",
+      "recipe": [
+        "负极斗篷",
+        "负极斗篷"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 1.0
+      }
+    },
+    "薄暮法袍": {
+      "id": "2032",
+      "name": "薄暮法袍",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 250,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "hp",
+        "mr"
+      ],
+      "desc": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+      "recipe": [
+        "负极斗篷",
+        "巨人腰带"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 0.788
+      }
+    },
+    "狂徒铠甲": {
+      "id": "2034",
+      "name": "狂徒铠甲",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 550,
+          "unit": "",
+          "cls": "tank"
+        }
+      ],
+      "tags": [
+        "hp"
+      ],
+      "desc": "获得18%最大生命值。",
+      "recipe": [
+        "巨人腰带",
+        "巨人腰带"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0,
+        "tank": 1.0
+      }
+    },
+    "金铲铲冠冕": {
+      "id": "2036",
+      "name": "金铲铲冠冕",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+      "stats": [],
+      "tags": [],
+      "desc": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+      "recipe": [
+        "金铲铲",
+        "金铲铲"
+      ],
+      "cls": "misc",
+      "weights": {
+        "carry": 0,
+        "tank": 0
+      }
+    },
+    "最后的轻语": {
+      "id": "2037",
+      "name": "最后的轻语",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad",
+        "as",
+        "crit"
+      ],
+      "desc": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+      "recipe": [
+        "反曲之弓",
+        "拳套"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.266,
+        "tank": 0
+      }
+    },
+    "珠光护手": {
+      "id": "2038",
+      "name": "珠光护手",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+      "stats": [
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 35,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 35,
+          "unit": "",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "crit",
+        "ap"
+      ],
+      "desc": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+      "recipe": [
+        "无用大棒",
+        "拳套"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.583,
+        "tank": 0
+      }
+    },
+    "正义之手": {
+      "id": "2039",
+      "name": "正义之手",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+      "stats": [
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "mana",
+          "label": "法力回复",
+          "value": 1,
+          "unit": "",
+          "cls": "mana"
+        }
+      ],
+      "tags": [
+        "crit",
+        "mana"
+      ],
+      "desc": "获得2个效果： -18%物理加成和18%法术加成。 -12%全能汲取。  生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能汲取效果翻倍。",
+      "recipe": [
+        "女神之泪",
+        "拳套"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.571,
+        "tank": 0
+      }
+    },
+    "坚定之心": {
+      "id": "2040",
+      "name": "坚定之心",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/nightharvester.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 250,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "armor",
+          "label": "护甲",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "hp",
+        "armor",
+        "crit"
+      ],
+      "desc": "获得5%伤害减免。在高于50%生命值时，转而获得15%伤害减免。",
+      "recipe": [
+        "锁子甲",
+        "拳套"
+      ],
+      "cls": "tank",
+      "weights": {
+        "carry": 0.571,
+        "tank": 0.855
+      }
+    },
+    "水银": {
+      "id": "2041",
+      "name": "水银",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2041.png",
+      "stats": [
+        {
+          "key": "mr",
+          "label": "魔抗",
+          "value": 20,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 15,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "mr",
+        "as",
+        "crit"
+      ],
+      "desc": "战斗开始时：获得持续18秒的控制免疫效果。  每秒获得3%可叠加的攻击速度。",
+      "recipe": [
+        "负极斗篷",
+        "拳套"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.905,
+        "tank": 0.333
+      }
+    },
+    "强袭者的链枷": {
+      "id": "2042",
+      "name": "强袭者的链枷",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/strikersflail.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 150,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 10,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "amp",
+          "label": "伤害增幅",
+          "value": 10,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "hp",
+        "as",
+        "crit",
+        "amp"
+      ],
+      "desc": "暴击提供持续5秒的5%伤害增幅，可叠加至多4次。",
+      "recipe": [
+        "巨人腰带",
+        "拳套"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.46,
+        "tank": 0.273
+      }
+    },
+    "秘法手套": {
+      "id": "2044",
+      "name": "秘法手套",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+      "stats": [
+        {
+          "key": "hp",
+          "label": "生命上限",
+          "value": 150,
+          "unit": "",
+          "cls": "tank"
+        },
+        {
+          "key": "crit",
+          "label": "暴击率",
+          "value": 20,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "hp",
+        "crit"
+      ],
+      "desc": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+      "recipe": [
+        "拳套",
+        "拳套"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 0.571,
+        "tank": 0.273
+      }
+    },
+    "锐利之刃": {
+      "id": "2045",
+      "name": "锐利之刃",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 60,
+          "unit": "",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad"
+      ],
+      "desc": "从所有来源中获得15%额外物理加成。  额外物理加成：0%",
+      "recipe": [
+        "暴风之剑",
+        "暴风之剑"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.0,
+        "tank": 0
+      }
+    },
+    "巨人捕手": {
+      "id": "2046",
+      "name": "巨人捕手",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+      "stats": [
+        {
+          "key": "ad",
+          "label": "物理加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "ap",
+          "label": "法术加成",
+          "value": 15,
+          "unit": "",
+          "cls": "carry"
+        },
+        {
+          "key": "as",
+          "label": "攻击速度",
+          "value": 15,
+          "unit": "%",
+          "cls": "carry"
+        },
+        {
+          "key": "amp",
+          "label": "伤害增幅",
+          "value": 15,
+          "unit": "%",
+          "cls": "carry"
+        }
+      ],
+      "tags": [
+        "ad",
+        "ap",
+        "as",
+        "amp"
+      ],
+      "desc": "对抗坦克时获得15%额外伤害增幅。",
+      "recipe": [
+        "暴风之剑",
+        "反曲之弓"
+      ],
+      "cls": "carry",
+      "weights": {
+        "carry": 1.833,
+        "tank": 0
+      }
+    },
+    "金锅锅冠冕": {
+      "id": "2047",
+      "name": "金锅锅冠冕",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/tactician_s_shield.png",
+      "stats": [],
+      "tags": [],
+      "desc": "你的队伍获得+1最大队伍规模。  在携带者倒下时，有10%几率掉落1金币。  “充满了某位哲学家的智慧……”",
+      "recipe": [
+        "金锅锅",
+        "金锅锅"
+      ],
+      "cls": "misc",
+      "weights": {
+        "carry": 0,
+        "tank": 0
+      }
+    },
+    "金锅铲冠冕": {
+      "id": "2048",
+      "name": "金锅铲冠冕",
+      "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/tactician_s_cape.png",
+      "stats": [],
+      "tags": [],
+      "desc": "你的队伍获得+1最大队伍规模。  在战斗10秒后，有10%几率掉落1金币。  “……以及一点运气。”",
+      "recipe": [
+        "金锅锅",
+        "金铲铲"
+      ],
+      "cls": "misc",
+      "weights": {
+        "carry": 0,
+        "tank": 0
+      }
+    }
+  }
+}

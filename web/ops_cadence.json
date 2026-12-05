@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "date": "2026-12-05",
+    "goal": "把赛季更新从「想起来才跑」变成有触发条件的节奏；原运营目标「阵容推荐 + 运营过渡」保持不变",
+    "goal_en": "Turn season updates from ad-hoc into a trigger-driven cadence; original ops goal unchanged",
+    "current_state": "update_season.py 需手工 CLI 执行；season_diff.json.time = 2026-12-05 04:57:53；lab.html 只展示差异，无到期提醒与确认状态",
+    "authority": "--apply 只重建可自动生成的库；弈子 / 羁绊 / 阵容模板的人工运营文案只报差异，不自动覆盖"
+  },
+  "cadence": [
+    {
+      "id": "on_launch",
+      "trigger": "桌面版 / 网页版每次启动",
+      "action": "读 /api/health；errors>0 或 warnings>0 时在首页与实验室显示提示，不阻断使用",
+      "owner": "本地自动",
+      "sla": "即时",
+      "command": "GET /api/health",
+      "acceptance": "错误 0 / 告警 0 时不打扰用户"
+    },
+    {
+      "id": "weekly_diff",
+      "trigger": "每周一次（或赛季内每次官方热更公告）",
+      "action": "生成差异清单，不写任何数据",
+      "owner": "维护者",
+      "sla": "7 天内复核一次",
+      "command": "python 金铲铲/update_season.py --offline",
+      "acceptance": "season_diff.json.time 更新；差异条目逐条标注「已确认 / 待确认」"
+    },
+    {
+      "id": "on_diff_found",
+      "trigger": "categories 任一 added / removed 非空",
+      "action": "先人工裁决命名差异，再决定是否 --apply；人工运营文案绝不自动覆盖",
+      "owner": "维护者",
+      "sla": "7 天内裁决，14 天内落文案",
+      "command": "python 金铲铲/update_season.py --apply",
+      "rollback": "从 _backup_20261205_* 恢复对应 JSON，再跑 validate.py",
+      "acceptance": "3 处已知命名差异（烈娜塔 / 明日新星 / 超级巨星）各有裁决记录"
+    },
+    {
+      "id": "season_rollover",
+      "trigger": "官方版本号变化（当前 19.19.1-S20）",
+      "action": "重拉 6 个官方 JS → 差异清单 → 人工改写阵容 gameplay / 站位 / 装备文案 → 统一版本号",
+      "owner": "维护者",
+      "sla": "14 天内完成主梯队 T0 / T0.5 共 13 套，其余顺延",
+      "command": "python 金铲铲/update_season.py --version <新版本> --apply",
+      "acceptance": "README 数据口径行与实际阵容状态一致；validate.py 0 错 0 警"
+    },
+    {
+      "id": "pre_release",
+      "trigger": "任何页面 / 数据 / 配置改动之后",
+      "action": "跑完整性检查与端到端回归，通过后才能 build_web.py 同步网页版",
+      "owner": "维护者",
+      "sla": "发布前",
+      "command": "python _final_check.py && python _verify_all.py && python build_web.py",
+      "acceptance": "_final_check.py 128 PASS / 0 FAIL；_verify_all.py 0 失败；_ship_smoke.py 0 失败"
+    }
+  ],
+  "shipped_20261205": {
+    "status": "三批已按顺序接入并跑回归 / three batches shipped and regressed",
+    "batch_1": "README 入口数 4→6、数据口径改为混合状态；首页分层引导；阵容录入卡片前置网页版只读说明；推荐卡与导出 txt 补人工经验值口径与版本尾巴；28 套 gameplay 原文未动",
+    "batch_2": "ops_pacing.json 别名扩到 39 条并解决 4-2 冲突；transition.html 阶段常量由 JSON 生成且有逐字段一致性断言；validate.py 把官方 49 / 本地 48 羁绊差异记为 info；28 套映射未命中 0",
+    "batch_3": "6 页统一 pivotTrack（本地事件账本，桌面不联网）；lab.html 差异超 7 天高亮；hex_categories.json + 3 份 ops_*.json 进入 build_web.py / builder.spec；双端 /api/hexes 附带 335 条分类；静态白名单新增 404 断言",
+    "verification": "_final_check.py 128 PASS / 0 FAIL；_verify_all.py 0 失败；_ship_smoke.py 0 失败；桌面 8002 / 网页 8013 双端实测通过",
+    "privacy_note": "WorkBuddyAnalytics 全局仅暴露 init / version，且本地地址过滤自定义事件；因此埋点为纯本地事件账本，不新增第三方 SDK、不外传任何选择内容"
+  },
+  "known_gaps_to_track": [
+    "官方羁绊 49 vs 本地 48（明日新星 / 超级巨星 ↔ 神秘乐器）",
+    "官方弈子 93 / 本地 93，但 烈娜塔·戈拉斯克 ↔ 烈娜塔 命名差异 1 处",
+    "真实伤害 400 / 500 / 600 / 800 / 1000 层奖励原图缺失，不补写",
+    "9 个旧赛季海克斯名保留但不参与匹配",
+    "指标上报：现有 analytics SDK 不暴露自定义事件接口，线上自定义事件需另定合规通道（当前为本地事件账本，不外传）"
+  ],
+  "escalation": {
+    "data_errors_gt_0": "停止发布，先修数据，再跑 validate.py",
+    "season_diff_age_gt_7": "实验室「赛季更新」标签高亮 + 首页静默角标",
+    "official_version_changed": "冻结阵容文案自动同步，全部走人工裁决"
+  }
+}

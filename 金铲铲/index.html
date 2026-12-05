@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-back="0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111315">
+    <meta name="description" content="弈枢 PIVOT · 阵容推演台：定阵推荐、过渡推演与阵容录入。">
+    <title>弈枢 PIVOT · 阵容推演台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111315;
+            --ink-soft: #262a2d;
+            --paper: #f1ecdf;
+            --paper-2: #fffdf6;
+            --paper-3: #e8e1d1;
+            --lime: #d9ff43;
+            --coral: #ff5b3d;
+            --blue: #5b7cfa;
+            --muted: #777164;
+            --line: #111315;
+            --shadow: 6px 6px 0 var(--ink);
+            --radius: 18px;
+            --card: #ffffff;
+            --text-2: #4a463c;
+            --text-3: #5f5a4e;
+            --hair: rgba(17, 19, 21, .18);
+            --grid: rgba(17, 19, 21, .055);
+            --bar-bg: #111315;
+            --bar-fg: #fffdf6;
+            --on-lime: #14171a;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--ink);
+            font-family: 'Noto Sans SC', 'IBM Plex Sans SC', sans-serif;
+            background:
+                radial-gradient(circle at 8% 0%, rgba(217, 255, 67, .38), transparent 30rem),
+                radial-gradient(circle at 92% 8%, rgba(255, 91, 61, .14), transparent 26rem),
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+                var(--paper);
+            background-size: auto, auto, 32px 32px, 32px 32px, auto;
+        }
+        ::selection { background: var(--lime); color: var(--ink); }
+        a { color: inherit; }
+        button, input { font: inherit; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bar-bg);
+            color: var(--bar-fg);
+            border-bottom: 3px solid var(--ink);
+        }
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex: 0 0 auto;
+        }
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 auto;
+            display: block;
+        }
+        /* 顶栏始终是深底，所以标识固定用深底版：米白环 + 亮绿枢 */
+        .brand-mark .bm-ring { fill: var(--bar-fg); }
+        .brand-mark .bm-core { fill: var(--lime); }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+        .brand-text strong {
+            font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+            font-size: 18px;
+            letter-spacing: .02em;
+        }
+        .brand-text span {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: #a9a294;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        .nav {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            margin-left: 10px;
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav a {
+            text-decoration: none;
+            color: #cfc8ba;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 13px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: .18s ease;
+        }
+        .nav a:hover { color: var(--paper-2); border-color: #3b3f40; background: #1b1f21; }
+        .nav a.is-active {
+            color: var(--ink);
+            background: var(--lime);
+            border-color: var(--lime);
+            box-shadow: 0 0 0 2px rgba(217, 255, 67, .18);
+        }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: #a9a294;
+            letter-spacing: .08em;
+            white-space: nowrap;
+        }
+        .status i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--lime);
+            box-shadow: 0 0 0 3px rgba(217, 255, 67, .15);
+        }
+
+        .home-main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 26px 24px 46px;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+            gap: 26px;
+            align-items: center;
+            min-height: min(680px, calc(100vh - 170px));
+            padding: 18px 0 34px;
+        }
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 18px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .kicker::before {
+            content: '';
+            width: 28px;
+            height: 2px;
+            background: var(--ink);
+        }
+        .hero h1 {
+            margin: 0;
+            font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+            font-size: clamp(48px, 7.4vw, 104px);
+            line-height: 1.16;
+            letter-spacing: -.03em;
+            font-weight: 800;
+            max-width: 780px;
+            text-wrap: balance;
+        }
+        /* 第二行改为「次级实心字」：中文笔画密，空心描边会互相吃笔画导致糊字 */
+        .hero h1 .outline {
+            color: var(--ink);
+            opacity: .36;
+        }
+        .hero h1 .mark {
+            display: inline-block;
+            background: var(--lime);
+            border: 2px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 0 .13em .03em;
+            margin-top: .06em;
+            transform: rotate(-1.3deg);
+        }
+        .hero-sub {
+            max-width: 560px;
+            margin: 22px 0 0;
+            color: #625d52;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        /* 运营分层引导：不新增 CTA，只在副标题下补一行路由说明 */
+        .hero-route {
+            display: block;
+            margin-top: 10px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+        /* 网页版只读边界前置到入口卡片 */
+        .entry-ro {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 11px 18px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            background: var(--paper-2);
+            color: var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            transition: .16s ease;
+        }
+        .btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn.primary { background: var(--lime); }
+        .btn.dark { background: var(--ink); color: var(--paper-2); box-shadow: 4px 4px 0 var(--lime); }
+        .btn .arrow { font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 26px;
+        }
+        .stat {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid rgba(17, 19, 21, .18);
+            border-radius: 999px;
+            background: rgba(255, 253, 246, .56);
+            font-size: 12px;
+            color: var(--text-2);
+        }
+        .stat b {
+            font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .hero-art {
+            position: relative;
+            min-height: 430px;
+            display: grid;
+            place-items: center;
+            isolation: isolate;
+        }
+        .hero-art::before {
+            content: 'S20';
+            position: absolute;
+            right: 0;
+            bottom: 8%;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: clamp(100px, 15vw, 190px);
+            line-height: .7;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--hair);
+            z-index: -1;
+        }
+        .vinyl {
+            width: min(370px, 74vw);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 3px solid var(--ink);
+            background: #0e1113;
+            box-shadow: 14px 14px 0 var(--ink), 0 0 0 12px rgba(217, 255, 67, .55);
+            position: relative;
+            overflow: hidden;
+        }
+        .vinyl::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background:
+                conic-gradient(from 0deg, transparent 0 58%, rgba(255, 255, 255, .14) 72%, transparent 86%),
+                repeating-radial-gradient(circle at center, #141719 0 2px, #23282a 2px 5px, #0e1113 5px 8px);
+            animation: spin 14s linear infinite;
+        }
+        .vinyl::after {
+            content: '';
+            position: absolute;
+            inset: 31%;
+            border-radius: 50%;
+            border: 3px solid var(--ink);
+            background: var(--lime);
+            box-shadow: inset 0 0 0 4px var(--paper-2), inset 0 0 0 6px var(--ink);
+        }
+        .vinyl-label {
+            position: absolute;
+            inset: 40%;
+            z-index: 2;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            line-height: 1.25;
+            font-weight: 600;
+            letter-spacing: .06em;
+            color: var(--ink);
+        }
+        .tag {
+            position: absolute;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 11px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper-2);
+            box-shadow: 4px 4px 0 var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: .05em;
+            white-space: nowrap;
+        }
+        .tag b { font-size: 12px; }
+        .tag.t1 { top: 10%; left: 0; transform: rotate(-5deg); background: var(--lime); }
+        .tag.t2 { right: 0; top: 26%; transform: rotate(4deg); }
+        .tag.t3 { left: 2%; bottom: 18%; transform: rotate(3deg); background: #ffe7dc; }
+        .tag.t4 { right: 4%; bottom: 8%; transform: rotate(-4deg); background: var(--ink); color: var(--paper-2); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .entry-section { padding: 10px 0 8px; }
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 14px;
+        }
+        .section-head h2 {
+            margin: 0;
+            font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+            font-size: clamp(26px, 3vw, 40px);
+            letter-spacing: -.02em;
+            line-height: 1.2;
+        }
+        .section-head p {
+            margin: 0;
+            max-width: 440px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: right;
+        }
+        .entry-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .entry-card {
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            border: 2px solid var(--ink);
+            border-radius: var(--radius);
+            background: var(--paper-2);
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            transition: .18s ease;
+            overflow: hidden;
+        }
+        .entry-card::after {
+            content: '';
+            position: absolute;
+            right: -28px;
+            bottom: -38px;
+            width: 130px;
+            height: 130px;
+            border: 2px solid var(--hair);
+            border-radius: 50%;
+        }
+        .entry-card:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--ink); }
+        .entry-card:nth-child(2) { background: #fff7ef; }
+        .entry-card:nth-child(3) { background: #f4f7ff; }
+        .entry-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .entry-index { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: .12em; }
+        .entry-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            background: var(--lime);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+        .entry-icon svg { width: 24px; height: 24px; }
+        .entry-card:nth-child(2) .entry-icon { background: #ffd7a8; }
+        .entry-card:nth-child(3) .entry-icon { background: #c9d8ff; }
+        .entry-card h3 {
+            margin: 34px 0 8px;
+            font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+            font-size: 24px;
+            letter-spacing: -.03em;
+        }
+        .entry-card p {
+            margin: 0;
+            color: #625d52;
+            font-size: 12px;
+            line-height: 1.75;
+            max-width: 300px;
+        }
+        .entry-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: auto;
+            padding-top: 22px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .06em;
+        }
+        .entry-cta .arrow { font-size: 14px; transition: transform .18s ease; }
+        .entry-card:hover .entry-cta .arrow { transform: translateX(4px); }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 38px;
+            padding-top: 16px;
+            border-top: 2px solid rgba(17, 19, 21, .18);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: #8b8476;
+            letter-spacing: .04em;
+        }
+        .footer b { color: var(--ink); }
+
+        @media (max-width: 980px) {
+            .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 20px; }
+            .hero-art { min-height: 360px; order: -1; }
+            .hero h1 { max-width: 720px; }
+            .entry-grid { grid-template-columns: 1fr; }
+            .entry-card { min-height: 210px; }
+        }
+        @media (max-width: 760px) {
+            .topbar-inner { padding: 10px 14px; gap: 10px; }
+            .brand-text strong { font-size: 15px; }
+            .nav { order: 3; width: 100%; padding-top: 2px; margin-left: 0; }
+            .status { display: none; }
+            .home-main { padding: 18px 14px 34px; }
+            .hero { gap: 14px; padding-bottom: 20px; }
+            .hero h1 { font-size: clamp(34px, 10.2vw, 54px); line-height: 1.28; letter-spacing: -.01em; }
+            .hero h1 .outline { opacity: .42; }
+            .hero h1 .mark { box-shadow: 3px 3px 0 var(--ink); }
+            .hero-sub { font-size: 13px; margin-top: 17px; }
+            .hero-art { min-height: 320px; overflow: hidden; }
+            .vinyl { width: min(300px, 76vw); box-shadow: 10px 10px 0 var(--ink), 0 0 0 9px rgba(217, 255, 67, .5); }
+            .tag.t1 { left: 0; }
+            .tag.t2 { right: 0; }
+            .tag.t3 { left: 0; }
+            .tag.t4 { right: 0; }
+            .section-head { display: block; }
+            .section-head p { text-align: left; margin-top: 8px; }
+            .entry-card { padding: 18px; }
+            .entry-card h3 { margin-top: 24px; }
+            .footer { display: block; line-height: 1.8; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+        }
+
+        /* ===== 深色主题（跟随系统 + 手动切换） ===== */
+        html[data-theme="dark"] {
+            --ink: #e9e4d7;
+            --ink-soft: #cfc9bb;
+            --paper: #14171a;
+            --paper-2: #1c2023;
+            --paper-3: #262a2e;
+            --lime: #d9ff43;
+            --coral: #ff7a5f;
+            --blue: #7d95ff;
+            --muted: #9a9284;
+            --line: #e9e4d7;
+            --card: #1f2427;
+            --text-2: #c1b8a7;
+            --text-3: #968e7e;
+            --hair: rgba(233, 228, 215, .18);
+            --grid: rgba(233, 228, 215, .055);
+            --bar-bg: #0b0d0e;
+            --bar-fg: #e9e4d7;
+        }
+        html[data-theme="dark"] .topbar { background: var(--bar-bg); color: var(--bar-fg); }
+                /* 浅底/荧光底组件在深色下强制深字，其余保持继承 */
+        html[data-theme="dark"] :is(.btn, .nav a.is-active, .page-title em, .hero h1 .mark) { color: #14171a; }
+        html[data-theme="dark"] :is(.tier-t0, .tier-t05, .tier-t1) { color: #14171a; }
+        html[data-theme="dark"] :is(.tag.t1, .tag.t3) { color: #14171a; }
+        html[data-theme="dark"] .stat { background: var(--paper-3); }
+        html[data-theme="dark"] .entry-card:nth-child(2),
+        html[data-theme="dark"] .entry-card:nth-child(3) { background: var(--paper-2); }
+        html[data-theme="dark"] :is(.input, .pop-input) { background: var(--card); color: var(--ink); }
+        html[data-theme="dark"] ::selection { background: var(--lime); color: #14171a; }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            flex: 0 0 auto;
+            padding: 0;
+            border: 2px solid var(--bar-fg);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--bar-fg);
+            cursor: pointer;
+            transition: .16s ease;
+        }
+        .theme-btn:hover { background: var(--bar-fg); color: var(--bar-bg); }
+        .theme-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+        .theme-btn svg { width: 14px; height: 14px; display: block; }
+
+        @media (max-width: 760px) {
+            .theme-btn { position: absolute; top: 12px; right: 13px; }
+            html[data-back="1"] .topbar-inner { padding-right: 128px; }
+            html[data-back="0"] .theme-btn { right: 13px; }
+            html[data-back="1"] .theme-btn { right: 96px; }
+        }
+    
+    /* ===== 统一修复层 P0/P2（2026-12-05） ===== */
+    :focus-visible {
+        outline: 3px solid #111315;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 5px rgba(217, 255, 67, .9);
+        border-radius: 4px;
+    }
+    html[data-theme="dark"] :focus-visible,
+    body[data-arcade="1"] :focus-visible {
+        outline-color: #d9ff43;
+        box-shadow: 0 0 0 5px rgba(17, 19, 21, .95);
+    }
+    @media (max-width: 560px) {
+        .nav { flex-wrap: wrap; overflow-x: visible; gap: 3px; }
+        .nav a { padding: 6px 8px; font-size: 12px; }
+        .topbar-inner, .app-header .hd-inner { padding-left: 10px; padding-right: 10px; }
+    }
+
+
+    /* ===== P2 视觉增强层（2026-12-05） ===== */
+    /* 可点目标不小于 32px，键盘与触屏都好按 */
+    .nav a, .an-links a, .an-tools button, .chip, .tab, .alpha button,
+    .hex-tabs button, .tool-btn, .tier-chip, .filter-select, .input, .pop-input,
+    .res-tools .tool, .theme-btn, .btn, .icard, .ucard, .pick-row, .board-unit,
+    .owned-area button, .hex-selected button, .selbar .pill button {
+        min-height: 32px;
+    }
+    .hero-sub { color: #4a463c; }
+    .footer { color: #5f5a4e; }
+    html[data-theme="dark"] .hero-sub { color: var(--text-2, #c1b8a7); }
+    html[data-theme="dark"] .footer { color: var(--text-3, #968e7e); }
+    .rw-cut { color: #b42318; }
+    .badge-add { background: #157347; color: #fff; }
+    html[data-arcade="1"] { --fg-3: #8fa39d; }
+    html[data-arcade="1"][data-arcade-theme="light"] { --fg-3: #5a5850; }
+    /* 状态与动效：统一的 hover / active，减少跳动 */
+    button, .btn, .chip, .tab, .card, .plan { transition: border-color .16s ease, background .16s ease, transform .16s ease, color .16s ease; }
+    button:active { transform: translateY(1px); }
+    ::selection { background: #d9ff43; color: #111315; }
+    /* 数据可视化：命中分条、梯队色阶、奖励阈值轴 */
+    .fit-bar, .wp-bar { height: 8px; border: 1px solid rgba(127,127,127,.5); border-radius: 999px; overflow: hidden; background: rgba(127,127,127,.12); }
+    .fit-bar i, .wp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #b8d400, #ff5b3d); }
+    .tier-legend, .three-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .three-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+    .three-legend i { width: 12px; height: 12px; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; display: inline-block; }
+    .lg-silver { background: #cfd6d8; } .lg-gold { background: #ffc24a; } .lg-prism { background: #d9ff43; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    /* 回归补齐：所有可点目标不小于 32×32 */
+    button { min-width: 32px; min-height: 32px; }
+    .hex-opt, .itm-opt, .unit-opt, .tier-chip, .hex-chip, .alpha button, .tab { min-height: 32px; }
+</style>
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('joc17-theme'); } catch (e) { }
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cGF0aCBmaWxsPSIjMTExMzE1IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMDAgMTggTDE4MiAxMDAgTDEwMCAxODIgTDE4IDEwMCBaIE0xMDAgMzYuNCBMMTYzLjYgMTAwIEwxMDAgMTYzLjYgTDM2LjQgMTAwIFoiLz48cGF0aCBmaWxsPSIjRDlGRjQzIiBkPSJNMTAwIDcwIEwxMzAgMTAwIEwxMDAgMTMwIEw3MCAxMDAgWiIvPjwvc3ZnPg==">
+<script>
+/* ===== 统一运营埋点 · ops_metrics.json v1.0 =====
+   只记录：事件名 / 页面标识 / 匿名会话序号 / 枚举型标签。
+   不记录海克斯、装备、阵容选择或任何用户输入文本；不读 pivot-state-v1 / pivot-plans-v1。
+   桌面版不注入统计脚本，事件只留在内存、不落盘、不联网；网页版沿用现有 analytics，不新增 SDK。 */
+(function () {
+    'use strict';
+    var K_SEQ = 'pivot-track-seq', K_LOG = 'pivot-track-log';
+    var LABELS = { slot: 1, result: 1, tab: 1, reason: 1 };
+    var seq = 0;
+    try { seq = parseInt(localStorage.getItem(K_SEQ) || '0', 10) || 0; } catch (e) { }
+    window.__pivotEvents = [];
+    window.pivotTrack = function (event, props) {
+        try {
+            var name = String(event || '').slice(0, 48);
+            if (!name) return;
+            seq += 1;
+            var rec = {
+                event: name,
+                page: (location.pathname.split('/').pop() || 'index.html').slice(0, 40),
+                seq: seq
+            };
+            if (props && typeof props === 'object') {
+                Object.keys(LABELS).forEach(function (k) {
+                    if (props[k] !== undefined) rec[k] = String(props[k]).slice(0, 24);
+                });
+            }
+            window.__pivotEvents.push(rec);
+            if (window.__pivotEvents.length > 200) window.__pivotEvents.shift();
+            /* 只有网页版（存在统计脚本）才落盘 / 尝试上报；桌面版纯内存 */
+            var sdk = window.WorkBuddyAnalytics;
+            if (sdk) {
+                try {
+                    localStorage.setItem(K_SEQ, String(seq));
+                    var log = [];
+                    try { log = JSON.parse(localStorage.getItem(K_LOG) || '[]'); } catch (e2) { }
+                    if (Array.isArray(log)) {
+                        log.push(rec);
+                        localStorage.setItem(K_LOG, JSON.stringify(log.slice(-200)));
+                    }
+                } catch (e3) { }
+                try {
+                    if (typeof sdk.track === 'function') sdk.track(name, { properties: rec });
+                } catch (e4) { }
+            }
+        } catch (e) { }
+    };
+    /* 统一委托：不改动页面原有事件、不 preventDefault，埋点失败绝不阻断交互 */
+    document.addEventListener('click', function (e) {
+        try {
+            var t = e.target && e.target.closest
+                ? e.target.closest('a[href], button[data-act], .tab[data-tab], #btnStart') : null;
+            if (!t) return;
+            var tag = (t.tagName || '').toLowerCase();
+            if (tag === 'a') {
+                var href = (t.getAttribute('href') || '').split('/').pop().split('?')[0];
+                if (/\.html$/.test(href)) window.pivotTrack('entry_click_share', { slot: href });
+            } else if (t.hasAttribute('data-tab')) {
+                window.pivotTrack('lab_use_rate', { tab: t.getAttribute('data-tab') });
+            } else {
+                var act = t.getAttribute('data-act') || '';
+                if (act === 'copy' || act === 'download' || act === 'export' || act === 'share') {
+                    window.pivotTrack('export_rate', { slot: act });
+                }
+            }
+            if (t.id === 'btnStart') window.pivotTrack('wizard_complete_rate', { result: 'start' });
+        } catch (err) { }
+    }, false);
+})();
+</script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/index.html" aria-label="弈枢 PIVOT 首页">
+                <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-hidden="true" focusable="false">
+                    <path class="bm-ring" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"/>
+                    <path class="bm-core" d="M100 70 L130 100 L100 130 L70 100 Z"/>
+                </svg>
+                <span class="brand-text">
+                    <strong>弈枢</strong>
+                    <span>PIVOT · 阵容推演台</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="主导航">
+                <a href="/index.html" class="is-active" aria-current="page">首页</a>
+                <a href="/play.html">开始游戏</a>
+                <a href="/recommend.html">定阵推荐</a>
+                <a href="/transition.html">过渡推演</a>
+                <a href="/builder.html">阵容录入</a>
+                <a href="/lab.html">实验室</a>
+            </nav>
+            <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+
+            <span class="status"><i></i>LOCAL / 8002</span>
+        </div>
+    </header>
+
+    <main class="home-main">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="kicker">S20 · 棱彩音乐盛典 / 19.19.1</p>
+                <h1>把版本答案，<br><span class="outline">推演成</span><br><span class="mark">你的下一手。</span></h1>
+                <p class="hero-sub">
+                    <span id="subComps">28</span> 套当前优势阵容，按 T0 到 T2 排好队。选海克斯、点核心牌，或者从现成棋盘出发，让数据替你算清楚下一步。
+                    <span class="hero-route">新手走「开始游戏」一步步选；熟手用「定阵推荐」按已有装备定阵；想核对中期换牌，去「过渡推演」。</span>
+                </p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="/play.html">开始游戏 <span class="arrow">→</span></a>
+                    <a class="btn dark" href="/transition.html">推演过渡 <span class="arrow">↗</span></a>
+                </div>
+                <div class="hero-stats" aria-label="数据概览">
+                    <span class="stat"><b id="statComps">28</b> 套优势阵容</span>
+                    <span class="stat"><b id="statChamps">93</b> 名 S20 弈子</span>
+                    <span class="stat"><b id="statItems">39</b> 件装备</span>
+                    <span class="stat"><b id="statTiers">4</b> 个梯队档位</span>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="tag t1"><b>T0</b> <span data-tier="T0">7</span> 套</div>
+                <div class="tag t2"><b>T1</b> <span data-tier="T1">11</span> 套</div>
+                <div class="tag t3"><b>T0.5</b> <span data-tier="T0.5">6</span> 套</div>
+                <div class="tag t4"><b>T2</b> <span data-tier="T2">4</span> 套</div>
+                <div class="vinyl"></div>
+                <div class="vinyl-label">S20<br>PIVOT<br>MIX</div>
+            </div>
+        </section>
+
+        <section class="entry-section" aria-labelledby="entry-title">
+            <div class="section-head">
+                <h2 id="entry-title">三块工作台，<br>一条上分路径。</h2>
+                <p>从「今天玩什么」到「中期怎么换」，再到「把新阵容存进库」，三个入口各管一段。</p>
+            </div>
+            <div class="entry-grid">
+                <a class="entry-card" href="/recommend.html">
+                    <div class="entry-top">
+                        <span class="entry-index">01 / PICK</span>
+                        <span class="entry-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                        </span>
+                    </div>
+                    <h3>定阵推荐</h3>
+                    <p>按白银 / 黄金 / 棱彩点选海克斯、勾选核心牌，从 28 套版本阵容里找最贴合当前局势的一套。</p>
+                    <span class="entry-cta">进入推荐台 <span class="arrow">→</span></span>
+                </a>
+
+                <a class="entry-card" href="/transition.html">
+                    <div class="entry-top">
+                        <span class="entry-index">02 / SHIFT</span>
+                        <span class="entry-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>
+                        </span>
+                    </div>
+                    <h3>过渡推演</h3>
+                    <p>把场上已有的牌丢进来，让引擎补出战力最高、羁绊最深的过渡棋盘。</p>
+                    <span class="entry-cta">进入过渡台 <span class="arrow">→</span></span>
+                </a>
+
+                <a class="entry-card" href="/builder.html">
+                    <div class="entry-top">
+                        <span class="entry-index">03 / BUILD</span>
+                        <span class="entry-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+                        </span>
+                    </div>
+                    <h3>阵容录入</h3>
+                    <p>把新发现的强势阵容搭出来，指定主 C、主坦和装备，直接写进阵容库。<span class="entry-ro">网页版只读 · 新增阵容请在本机桌面版操作</span></p>
+                    <span class="entry-cta">进入录入台 <span class="arrow">→</span></span>
+                </a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span><b>弈枢 PIVOT</b> / S20 19.19.1 · 本地推演</span>
+            <span>Copyright 2026 · Built by Benmao</span>
+        </footer>
+    </main>
+    <script>
+        (function () {
+            var btn = document.getElementById('themeToggle');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            function syncMeta(theme) {
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0d0e' : '#111315');
+            }
+            syncMeta(document.documentElement.dataset.theme);
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                try { localStorage.setItem('joc17-theme', next); } catch (e) { }
+                syncMeta(next);
+            });
+        })();
+    </script>
+    <script>
+        // 首页数字全部来自 /api/config，避免手写数字与阵容库脱节
+        (async function () {
+            try {
+                const res = await fetch('/api/config');
+                const json = await res.json();
+                if (json.status !== 'success') return;
+                const { stats } = json.data;
+                const set = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.textContent = v; };
+                set('statComps', stats.comps);
+                set('statChamps', stats.champions);
+                set('statItems', stats.items);
+                set('statTiers', Object.keys(stats.tiers || {}).length);
+                set('subComps', stats.comps);
+                document.querySelectorAll('[data-tier]').forEach(el => {
+                    const v = (stats.tiers || {})[el.dataset.tier];
+                    if (v !== undefined) el.textContent = v;
+                });
+            } catch (e) {
+                // 拉取失败时保留静态兜底数字，不打断首屏
+                console.warn('统计同步失败，使用静态值', e);
+            }
+        })();
+    </script>
+</body>
+</html>

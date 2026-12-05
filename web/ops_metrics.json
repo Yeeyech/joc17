@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "date": "2026-12-05",
+    "goal": "补齐运营指标口径；原运营目标「阵容推荐 + 运营过渡」保持不变",
+    "goal_en": "Define operational metrics; the original goal (comp recommendation + transition planning) is unchanged",
+    "current_state": "workbuddy-analytics 仅注入 web/index.html，且无任何自定义事件；/api/health 只返回静态数据规模，不含运营指标",
+    "privacy": [
+      "只上报事件名、页面标识、匿名会话序号；不上报海克斯 / 装备 / 阵容选择内容与任何用户输入文本",
+      "桌面版不联网上报，指标仅在网页版统计；本地自检走 /api/health，不外传",
+      "沿用现有 analytics 脚本，不新增第三方 SDK"
+    ],
+    "implementation": "在 6 个页面的对应动作点调用统一 track(event, props)；事件名与字段以本文件为准，避免各页自定义"
+  },
+  "metrics": [
+    {
+      "id": "entry_click_share",
+      "name": "入口点击分布",
+      "definition": "首页 6 个导航/卡片入口点击次数 ÷ 总入口点击次数",
+      "collect_at": "index.html 全部 a[href$='.html'] 点击",
+      "denominator": "首页所有入口点击",
+      "target": "诊断用，不设硬目标",
+      "acceptance": "6 个入口均有事件，缺失率 0；能回答「新手与进阶各走哪条路」"
+    },
+    {
+      "id": "wizard_complete_rate",
+      "name": "向导完成率",
+      "definition": "走到第 4 步并产出结果页的次数 ÷ 点击「开始游戏」次数",
+      "collect_at": "play.html #btnStart 与 renderResult()",
+      "denominator": "开始游戏点击",
+      "target": ">= 0.60",
+      "acceptance": "分子分母均可从事件序列复算；低于 0.60 时优先排查第 2/3 步流失"
+    },
+    {
+      "id": "recommend_hit_rate",
+      "name": "推荐命中率",
+      "definition": "右侧阵容列表非空的筛选请求数 ÷ 定阵页筛选请求总数",
+      "collect_at": "recommend.html 每次左侧条件变更后",
+      "denominator": "筛选请求总数",
+      "target": ">= 0.80",
+      "acceptance": "空结果单独计数，能定位是哪类条件组合导致空集"
+    },
+    {
+      "id": "export_rate",
+      "name": "结果导出率",
+      "definition": "点击复制或下载的次数 ÷ 结果页展示次数",
+      "collect_at": "recommend.html / play.html 结果工具栏",
+      "denominator": "结果页展示",
+      "target": "诊断用，观察是否真的用于发群",
+      "acceptance": "复制与下载分开计数"
+    },
+    {
+      "id": "transition_success_rate",
+      "name": "过渡推演成功率",
+      "definition": "返回 Top2 方案的推演次数 ÷ 推演请求总数（缺口 > 4 拒绝单独计）",
+      "collect_at": "transition.html 推演按钮回调",
+      "denominator": "推演请求",
+      "target": ">= 0.90",
+      "acceptance": "拒绝原因可分类：缺口过大 / 数据缺失 / 服务异常"
+    },
+    {
+      "id": "lab_use_rate",
+      "name": "实验室使用率",
+      "definition": "打开 lab.html 且切换过标签的会话数 ÷ 总会话数",
+      "collect_at": "lab.html 4 个 data-tab",
+      "denominator": "总会话",
+      "target": "诊断用，判断高阶功能是否喧宾夺主",
+      "acceptance": "按标签分别计数（对比 / 健康 / 阈值 / 赛季）"
+    },
+    {
+      "id": "season_diff_age_days",
+      "name": "赛季差异未处理天数",
+      "definition": "当天日期 − season_diff.json.time",
+      "collect_at": "lab.html /api/season_diff；本地直接读文件",
+      "denominator": "不适用",
+      "target": "<= 7",
+      "acceptance": "超 7 天在实验室「赛季更新」标签高亮；有差异时同时显示未确认条目数"
+    },
+    {
+      "id": "data_health_errors",
+      "name": "数据自检错误/告警数",
+      "definition": "/api/health 的 errors 与 warnings 条数",
+      "collect_at": "builder.py / web/server.py 现有 /api/health",
+      "denominator": "不适用",
+      "target": "0 / 0",
+      "acceptance": "新增羁绊数量对账断言后仍为 0；否则必须能指出具体差异项"
+    }
+  ],
+  "guardrails": [
+    "指标只用于判断「推荐与过渡」主路径是否顺畅，不得据此删减阵容文案或改变推荐算法口径",
+    "不得采集 localStorage 中的选择快照（pivot-state-v1 / pivot-plans-v1）内容",
+    "埋点失败不得阻断任何页面交互，try/catch 包裹且无网络时静默降级"
+  ]
+}

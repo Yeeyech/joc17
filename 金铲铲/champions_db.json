@@ -1,0 +1,752 @@
+{
+  "亚索": {
+    "cost": 4,
+    "traits": [
+      "真实伤害",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yasuo.png"
+  },
+  "伊泽瑞尔": {
+    "cost": 2,
+    "traits": [
+      "心之钢",
+      "安可"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ezreal.png"
+  },
+  "伊芙琳": {
+    "cost": 3,
+    "traits": [
+      "K/DA",
+      "非主流"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_evelynn.png"
+  },
+  "伊莉丝": {
+    "cost": 1,
+    "traits": [
+      "离子火花",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
+  },
+  "佐伊": {
+    "cost": 1,
+    "traits": [
+      "海之歌",
+      "法师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zoe.png"
+  },
+  "佛耶戈": {
+    "cost": 3,
+    "traits": [
+      "五杀乐队",
+      "编舞师",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+  },
+  "俄洛伊": {
+    "cost": 2,
+    "traits": [
+      "大触打击乐",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_illaoi.png"
+  },
+  "内瑟斯": {
+    "cost": 2,
+    "traits": [
+      "古典乐",
+      "护卫"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_nasus.png"
+  },
+  "凯南": {
+    "cost": 1,
+    "traits": [
+      "真实伤害",
+      "护卫"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kennen.png"
+  },
+  "凯尔": {
+    "cost": 4,
+    "traits": [
+      "五杀乐队",
+      "迅击鼓手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayle.png"
+  },
+  "凯隐": {
+    "cost": 1,
+    "traits": [
+      "心之钢",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayn.png"
+  },
+  "加里奥": {
+    "cost": 3,
+    "traits": [
+      "爵士乐",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
+  },
+  "努努和威朗普": {
+    "cost": 5,
+    "traits": [
+      "主唱",
+      "迪斯科"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_nunu.png"
+  },
+  "卡尔萨斯": {
+    "cost": 2,
+    "traits": [
+      "五杀乐队",
+      "法师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_karthus.png"
+  },
+  "卡特琳娜": {
+    "cost": 1,
+    "traits": [
+      "古典乐",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_katarina.png"
+  },
+  "卡莎": {
+    "cost": 3,
+    "traits": [
+      "K/DA",
+      "花式射手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kaisa.png"
+  },
+  "卡蜜尔": {
+    "cost": 2,
+    "traits": [
+      "摇滚恶魔",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_camille.png"
+  },
+  "卢锡安": {
+    "cost": 2,
+    "traits": [
+      "爵士乐",
+      "音乐制作人",
+      "安可"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lucian.png"
+  },
+  "厄斐琉斯": {
+    "cost": 5,
+    "traits": [
+      "心之钢"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_aphelios.png"
+  },
+  "厄运小姐": {
+    "cost": 5,
+    "traits": [
+      "音乐制作人",
+      "8比特"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_missfortune.png"
+  },
+  "古拉加斯": {
+    "cost": 2,
+    "traits": [
+      "K/DA",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gragas.png"
+  },
+  "可酷伯": {
+    "cost": 1,
+    "traits": [
+      "高能流行",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kobuko.png"
+  },
+  "史密奇": {
+    "cost": 5,
+    "traits": [
+      "爵士乐",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_smeech.png"
+  },
+  "吉格斯": {
+    "cost": 1,
+    "traits": [
+      "高能流行",
+      "法师",
+      "迅击鼓手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ziggs.png"
+  },
+  "塔莉垭": {
+    "cost": 5,
+    "traits": [
+      "海之歌",
+      "安可"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taliyah.png"
+  },
+  "塔里克": {
+    "cost": 1,
+    "traits": [
+      "海之歌",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png"
+  },
+  "奇亚娜": {
+    "cost": 2,
+    "traits": [
+      "真实伤害",
+      "非主流"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_qiyana.png"
+  },
+  "奈德丽": {
+    "cost": 5,
+    "traits": [
+      "编舞师",
+      "马里亚奇"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_nidalee.png"
+  },
+  "奎桑提": {
+    "cost": 3,
+    "traits": [
+      "心之钢",
+      "护卫"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
+  },
+  "奥拉夫": {
+    "cost": 1,
+    "traits": [
+      "摇滚恶魔",
+      "五杀乐队",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
+  },
+  "妮蔻": {
+    "cost": 1,
+    "traits": [
+      "K/DA",
+      "安可",
+      "天才"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_neeko.png"
+  },
+  "娑娜": {
+    "cost": 5,
+    "traits": [
+      "合奏",
+      "音乐总监"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sona.png"
+  },
+  "孙悟空": {
+    "cost": 4,
+    "traits": [
+      "国风"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png"
+  },
+  "安妮": {
+    "cost": 2,
+    "traits": [
+      "离子火花",
+      "法师",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_annie.png"
+  },
+  "崔丝塔娜": {
+    "cost": 2,
+    "traits": [
+      "高能流行",
+      "音乐制作人"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_tristana.png"
+  },
+  "崔斯特": {
+    "cost": 5,
+    "traits": [
+      "花式射手",
+      "探戈"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_twistedfate.png"
+  },
+  "巴德": {
+    "cost": 3,
+    "traits": [
+      "爵士乐",
+      "迅击鼓手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_bard.png"
+  },
+  "布隆": {
+    "cost": 3,
+    "traits": [
+      "大触打击乐",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
+  },
+  "希瓦娜": {
+    "cost": 4,
+    "traits": [
+      "离子火花",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
+  },
+  "弗拉基米尔": {
+    "cost": 5,
+    "traits": [
+      "古典乐",
+      "法师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vladimir.png"
+  },
+  "德莱文": {
+    "cost": 3,
+    "traits": [
+      "大触打击乐",
+      "花式射手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png"
+  },
+  "悠米": {
+    "cost": 4,
+    "traits": [
+      "大触打击乐",
+      "安可"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yuumi.png"
+  },
+  "扎克": {
+    "cost": 4,
+    "traits": [
+      "海之歌",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zac.png"
+  },
+  "拉克丝": {
+    "cost": 2,
+    "traits": [
+      "离子火花",
+      "天才"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png"
+  },
+  "拉露恩": {
+    "cost": 4,
+    "traits": [
+      "心之钢",
+      "经纪人",
+      "天才"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
+  },
+  "提伯斯": {
+    "cost": 3,
+    "traits": [
+      "离子火花",
+      "护卫"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_tibbers.png"
+  },
+  "提莫": {
+    "cost": 5,
+    "traits": [
+      "高能流行",
+      "气氛大王"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_teemo.png"
+  },
+  "斯维因": {
+    "cost": 3,
+    "traits": [
+      "摇滚恶魔",
+      "法师",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
+  },
+  "李青": {
+    "cost": 5,
+    "traits": [
+      "国风"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leesin.png"
+  },
+  "格温": {
+    "cost": 5,
+    "traits": [
+      "离子火花",
+      "灵罗吉他"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gwen.png"
+  },
+  "格雷福斯": {
+    "cost": 4,
+    "traits": [
+      "海之歌",
+      "非主流"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_graves.png"
+  },
+  "梅尔": {
+    "cost": 4,
+    "traits": [
+      "R&B",
+      "法师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png"
+  },
+  "永恩": {
+    "cost": 4,
+    "traits": [
+      "心之钢",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
+  },
+  "泽丽": {
+    "cost": 5,
+    "traits": [
+      "迅击鼓手",
+      "哥特"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zeri.png"
+  },
+  "洛": {
+    "cost": 5,
+    "traits": [
+      "编舞师",
+      "幻翎BOYS"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_rakan.png"
+  },
+  "洛克": {
+    "cost": 4,
+    "traits": [
+      "摇滚恶魔",
+      "迅击鼓手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_locke.png"
+  },
+  "派克": {
+    "cost": 5,
+    "traits": [
+      "摇滚恶魔",
+      "非主流"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_pyke.png"
+  },
+  "烈娜塔": {
+    "cost": 2,
+    "traits": [
+      "古典乐",
+      "编舞师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_renata.png"
+  },
+  "烬": {
+    "cost": 4,
+    "traits": [
+      "古典乐",
+      "安可"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jhin.png"
+  },
+  "玛尔扎哈": {
+    "cost": 3,
+    "traits": [
+      "天才",
+      "作曲家"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
+  },
+  "瑟提": {
+    "cost": 1,
+    "traits": [
+      "心之钢",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
+  },
+  "璐璐": {
+    "cost": 2,
+    "traits": [
+      "高能流行",
+      "编舞师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lulu.png"
+  },
+  "盖伦": {
+    "cost": 4,
+    "traits": [
+      "编舞师",
+      "合成器浪潮"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+  },
+  "约里克": {
+    "cost": 4,
+    "traits": [
+      "五杀乐队",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
+  },
+  "纳什男爵": {
+    "cost": 5,
+    "traits": [
+      "一只怪乐团"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_baronnashor.png"
+  },
+  "纳尔": {
+    "cost": 1,
+    "traits": [
+      "五杀乐队",
+      "花式射手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
+  },
+  "艾克": {
+    "cost": 3,
+    "traits": [
+      "真实伤害",
+      "主宰",
+      "天才"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png"
+  },
+  "艾希": {
+    "cost": 2,
+    "traits": [
+      "海之歌",
+      "迅击鼓手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ashe.png"
+  },
+  "芮尔": {
+    "cost": 5,
+    "traits": [
+      "R&B",
+      "节奏大师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_rell.png"
+  },
+  "芸阿娜": {
+    "cost": 1,
+    "traits": [
+      "离子火花",
+      "迅击鼓手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yunara.png"
+  },
+  "莉莉娅": {
+    "cost": 1,
+    "traits": [
+      "K/DA",
+      "护卫"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lillia.png"
+  },
+  "莎弥拉": {
+    "cost": 2,
+    "traits": [
+      "古典乐",
+      "花式射手",
+      "非主流"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_samira.png"
+  },
+  "莫德凯撒": {
+    "cost": 5,
+    "traits": [
+      "五杀乐队"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mordekaiser.png"
+  },
+  "萨勒芬妮": {
+    "cost": 2,
+    "traits": [
+      "独立音乐人"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine.png"
+  },
+  "蒙多医生": {
+    "cost": 5,
+    "traits": [
+      "经纪人",
+      "唱片大亨"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_drmundo.png"
+  },
+  "蔚": {
+    "cost": 5,
+    "traits": [
+      "电子舞曲",
+      "主宰"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vi.png"
+  },
+  "蕾欧娜": {
+    "cost": 4,
+    "traits": [
+      "K/DA",
+      "经纪人",
+      "护卫"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
+  },
+  "薇恩": {
+    "cost": 4,
+    "traits": [
+      "摇滚恶魔",
+      "花式射手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vayne.png"
+  },
+  "贝蕾亚": {
+    "cost": 3,
+    "traits": [
+      "离子火花",
+      "舞者"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_briar.png"
+  },
+  "贾克斯": {
+    "cost": 2,
+    "traits": [
+      "电子舞曲",
+      "护卫",
+      "迅击鼓手"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jax.png"
+  },
+  "赛娜": {
+    "cost": 3,
+    "traits": [
+      "真实伤害",
+      "音乐制作人"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_senna.png"
+  },
+  "辛德拉": {
+    "cost": 3,
+    "traits": [
+      "海之歌",
+      "编舞师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png"
+  },
+  "迦娜": {
+    "cost": 5,
+    "traits": [
+      "国风",
+      "天才",
+      "乐风仙子"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_janna.png"
+  },
+  "金克丝": {
+    "cost": 4,
+    "traits": [
+      "离子火花",
+      "音乐制作人"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jinx.png"
+  },
+  "锤石": {
+    "cost": 4,
+    "traits": [
+      "古典乐",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_thresh.png"
+  },
+  "阿利斯塔": {
+    "cost": 4,
+    "traits": [
+      "乡村音乐"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alistar.png"
+  },
+  "阿卡丽": {
+    "cost": 5,
+    "traits": [
+      "真实伤害",
+      "K/DA",
+      "说唱女王"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_akali_kda.png"
+  },
+  "阿木木": {
+    "cost": 3,
+    "traits": [
+      "EMO"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_amumu.png"
+  },
+  "阿狸": {
+    "cost": 4,
+    "traits": [
+      "K/DA",
+      "编舞师"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ahri.png"
+  },
+  "阿萝拉": {
+    "cost": 4,
+    "traits": [
+      "离子火花",
+      "非主流"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_aurora.png"
+  },
+  "雷克顿": {
+    "cost": 2,
+    "traits": [
+      "海之歌",
+      "主唱"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_renekton.png"
+  },
+  "霞": {
+    "cost": 4,
+    "traits": [
+      "国风",
+      "音乐制作人"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png"
+  },
+  "韦鲁斯": {
+    "cost": 1,
+    "traits": [
+      "摇滚恶魔",
+      "安可"
+    ],
+    "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_varus.png"
+  }
+}

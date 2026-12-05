@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-back="1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111315">
+    <title>阵容录入 · 弈枢 PIVOT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111315;
+            --paper: #f1ecdf;
+            --paper-2: #fffdf6;
+            --paper-3: #e8e1d1;
+            --lime: #d9ff43;
+            --coral: #ff5b3d;
+            --blue: #5b7cfa;
+            --muted: #777164;
+            --line: #111315;
+            --shadow: 5px 5px 0 var(--ink);
+            --radius: 16px;
+            --card: #ffffff;
+            --text-2: #4a463c;
+            --text-3: #5f5a4e;
+            --hair: rgba(17, 19, 21, .18);
+            --grid: rgba(17, 19, 21, .055);
+            --bar-bg: #111315;
+            --bar-fg: #fffdf6;
+            --on-lime: #14171a;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: 'Noto Sans SC', 'IBM Plex Sans SC', sans-serif;
+            background:
+                radial-gradient(circle at 8% 0%, rgba(217, 255, 67, .28), transparent 28rem),
+                radial-gradient(circle at 92% 6%, rgba(255, 91, 61, .10), transparent 24rem),
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+                var(--paper);
+            background-size: auto, auto, 30px 30px, 30px 30px, auto;
+        }
+        ::selection { background: var(--lime); color: var(--ink); }
+        a { color: inherit; }
+        button, input, select { font: inherit; }
+
+        .topbar { position: sticky; top: 0; z-index: 1000; background: var(--ink); color: var(--paper-2); border-bottom: 3px solid var(--ink); }
+        .topbar-inner { max-width: 1480px; margin: 0 auto; padding: 11px 22px; display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; flex: 0 0 auto; }
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 auto;
+            display: block;
+        }
+        /* 顶栏始终是深底，所以标识固定用深底版：米白环 + 亮绿枢 */
+        .brand-mark .bm-ring { fill: var(--bar-fg); }
+        .brand-mark .bm-core { fill: var(--lime); }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+        .brand-text strong { font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; font-size: 17px; }
+        .brand-text span { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a9a294; letter-spacing: .14em; text-transform: uppercase; }
+        .nav { display: flex; gap: 4px; margin-left: 10px; align-items: center; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav a {
+            text-decoration: none; color: #cfc8ba; font-size: 12px; font-weight: 700;
+            padding: 7px 11px; border: 1px solid transparent; border-radius: 999px;
+            white-space: nowrap; transition: .18s ease;
+        }
+        .nav a:hover { color: var(--paper-2); border-color: #3b3f40; background: #1b1f21; }
+        .nav a.is-active { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+        .back {
+            display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+            font-size: 12px; font-weight: 800; color: var(--ink); background: var(--paper-2);
+            border: 2px solid var(--paper-2); padding: 7px 12px; border-radius: 999px;
+            box-shadow: 3px 3px 0 var(--lime); transition: .16s ease; white-space: nowrap;
+        }
+        .back:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--lime); }
+        .status { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a9a294; letter-spacing: .08em; white-space: nowrap; }
+        .status i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(217, 255, 67, .14); }
+
+        .app-main { max-width: 1480px; margin: 0 auto; padding: 20px 22px 40px; }
+        .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+        .kicker { margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+        .page-title {
+            margin: 0; font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+            font-size: clamp(26px, 3.2vw, 44px); line-height: 1.14; letter-spacing: -.02em; font-weight: 800;
+        }
+        .page-title em { font-style: normal; display: inline-block; background: var(--lime); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 0 .16em; }
+        .page-sub { max-width: 610px; margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .head-note { display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--text-2); border: 1px solid var(--hair); background: var(--card); border-radius: 999px; padding: 7px 10px; }
+        .head-note b { color: var(--ink); }
+
+        .workspace { display: grid; grid-template-columns: minmax(310px, 360px) minmax(0, 1fr); gap: 18px; align-items: start; }
+        .side-col { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 78px; }
+        .right-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+        .panel { background: var(--paper-2); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+        .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 12px; border-bottom: 2px solid var(--ink); }
+        .label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+        .panel-head h2 { margin: 3px 0 0; font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; font-size: 17px; letter-spacing: -.02em; }
+        .panel-body { padding: 14px 16px 16px; }
+        .input, .select {
+            width: 100%; border: 2px solid var(--ink); background: var(--card); border-radius: 10px;
+            padding: 10px 12px; font-size: 12px; color: var(--ink); outline: none; transition: .16s ease;
+        }
+        .input:focus, .select:focus { box-shadow: 3px 3px 0 var(--lime); }
+        .input::placeholder { color: var(--text-3); }
+        .count-badge { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; border: 1px solid var(--hair); border-radius: 999px; padding: 5px 8px; color: var(--text-2); white-space: nowrap; }
+
+        .pool-panel .panel-body { display: flex; flex-direction: column; min-height: 0; }
+        .pool-scroll { max-height: calc(100vh - 300px); min-height: 260px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #b9b09f transparent; }
+        .pool-scroll::-webkit-scrollbar { width: 6px; }
+        .pool-scroll::-webkit-scrollbar-thumb { background: #b9b09f; border-radius: 999px; }
+        .cost-title { display: flex; align-items: center; gap: 8px; margin: 12px 0 7px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+        .cost-title::after { content: ''; flex: 1; height: 1px; background: var(--hair); }
+        .pool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+        .pool-unit { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; transition: .16s ease; min-width: 0; }
+        .pool-unit:hover { transform: translateY(-2px); }
+        .pool-unit.is-selected { opacity: .28; filter: grayscale(1); cursor: not-allowed; transform: none; }
+        .pool-avatar { width: 38px; height: 38px; display: block; border: 2px solid var(--ink); border-radius: 9px; overflow: hidden; background: var(--paper-3); box-shadow: 2px 2px 0 rgba(17, 19, 21, .18); }
+        .pool-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pool-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; line-height: 1.2; color: var(--text-2); }
+        .pool-unit.is-selected .pool-name { color: var(--text-3); }
+        .cost-1 { border-color: #9aa3ad; }
+        .cost-2 { border-color: #3f9b64; }
+        .cost-3 { border-color: #3f7fbe; }
+        .cost-4 { border-color: #8a63c6; }
+        .cost-5 { border-color: #c9a62e; }
+
+        .board-area { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; min-height: 104px; padding: 12px; border: 2px dashed var(--hair); border-radius: 10px; background: var(--paper-3); }
+        .board-empty { margin: auto; font-size: 12px; color: var(--text-3); text-align: center; line-height: 1.7; }
+        .board-unit { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 3px; }
+        .board-avatar { width: 48px; height: 48px; display: block; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--paper-3); box-shadow: 2px 2px 0 var(--hair); }
+        .board-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .board-name { max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; font-weight: 700; color: var(--text-2); }
+        .board-remove { position: absolute; top: -5px; right: -3px; z-index: 4; width: 15px; height: 15px; border: 1px solid #fff; border-radius: 50%; background: var(--coral); color: #fff; font-size: 12px; line-height: 13px; text-align: center; cursor: pointer; font-weight: 700; }
+        .core-btns { display: flex; gap: 3px; }
+        .core-btn { border: 1px solid var(--hair); background: var(--card); color: var(--text-3); border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1; padding: 3px 5px; cursor: pointer; transition: .14s ease; }
+        .core-btn.is-c { background: var(--coral); border-color: var(--ink); color: #fff; }
+        .core-btn.is-t { background: var(--blue); border-color: var(--ink); color: #fff; }
+        .board-count { font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; font-size: 18px; letter-spacing: -.03em; }
+        .board-count span { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8a8275; }
+
+        .focus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .focus-card { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 11px 12px; border: 2px solid var(--hair); border-radius: 12px; background: var(--card); cursor: pointer; transition: .16s ease; text-align: left; }
+        .focus-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+        .focus-card.is-active { border-color: var(--ink); background: var(--paper-2); box-shadow: 3px 3px 0 var(--lime); }
+        .focus-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; color: var(--text-3); }
+        .focus-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+        .focus-name.carry { color: #b33924; }
+        .focus-name.tank { color: #2e56b7; }
+        .focus-slots { display: flex; gap: 5px; margin-top: 7px; min-height: 34px; }
+        .slot { width: 34px; height: 34px; border: 1px dashed rgba(17, 19, 21, .22); border-radius: 8px; background: rgba(232, 225, 209, .35); overflow: hidden; cursor: pointer; }
+        .slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .slot.is-filled { border-style: solid; border-color: var(--ink); background: var(--card); }
+        .item-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px; max-height: 280px; overflow-y: auto; padding: 10px; border-top: 1px solid var(--hair); scrollbar-width: thin; scrollbar-color: #b9b09f transparent; }
+        .item-grid::-webkit-scrollbar { width: 6px; }
+        .item-grid::-webkit-scrollbar-thumb { background: #b9b09f; border-radius: 999px; }
+        .item-cell { position: relative; cursor: pointer; padding: 5px; border: 2px solid transparent; border-radius: 9px; transition: .14s ease; }
+        .item-cell:hover { border-color: var(--ink); background: var(--card); transform: translateY(-2px); }
+        .item-cell img { width: 34px; height: 34px; object-fit: contain; display: block; margin: 0 auto; }
+        .item-tip { position: absolute; bottom: 100%; left: 50%; z-index: 20; display: none; transform: translateX(-50%); margin-bottom: 6px; padding: 6px 8px; border: 1px solid var(--ink); border-radius: 7px; background: var(--ink); color: var(--paper-2); white-space: nowrap; font-size: 12px; line-height: 1.5; box-shadow: 3px 3px 0 var(--hair); }
+        .item-cell:hover .item-tip { display: block; }
+        .item-tip .recipe { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+        .item-tip .recipe img { width: 14px; height: 14px; border-radius: 3px; }
+
+        .form-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .field-label { display: block; margin: 0 0 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+        .draft-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            min-height: 46px;
+            padding: 9px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-2);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .16s ease;
+        }
+        .draft-btn:hover { background: var(--paper-3); color: var(--ink); }
+        .health-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 9px;
+            border: 1px dashed var(--hair);
+            border-radius: 999px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-3);
+        }
+        .health-badge.is-warn { border-color: var(--coral); color: var(--coral); }
+        .save-actions { display: flex; gap: 8px; margin-top: 3px; }
+        .save-btn { flex: 1 1 auto; min-height: 46px; border: 2px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--paper-2); font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 4px 4px 0 var(--lime); transition: .16s ease; }
+        .save-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--lime); }
+        .save-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--lime); }
+        .status-log { display: none; margin-top: 10px; padding: 9px 10px; border: 1px solid #2c3b35; border-radius: 8px; background: #101713; color: #b9f28a; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; word-break: break-all; }
+        .status-log.is-visible { display: block; }
+
+        @media (max-width: 1050px) {
+            .workspace { grid-template-columns: 1fr; }
+            .side-col { position: static; }
+            .pool-scroll { max-height: 380px; }
+            .item-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+        }
+        @media (max-width: 760px) {
+            .topbar-inner { position: relative; padding: 10px 104px 10px 13px; gap: 9px; }
+            .brand-text strong { font-size: 15px; }
+            .nav { order: 3; width: 100%; padding-top: 2px; margin-left: 0; }
+            .back { position: absolute; top: 12px; right: 13px; margin: 0; padding: 6px 10px; font-size: 12px; }
+            .status { display: none; }
+            .app-main { padding: 16px 13px 28px; }
+            .page-title { font-size: clamp(25px, 7.4vw, 36px); }
+            .page-sub { font-size: 12px; }
+            .panel-head { padding: 12px 13px 10px; }
+            .panel-body { padding: 12px 13px 14px; }
+            .pool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .pool-avatar { width: 40px; height: 40px; }
+            .focus-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .item-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .board-avatar { width: 44px; height: 44px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+        }
+
+        /* ===== 深色主题（跟随系统 + 手动切换） ===== */
+        html[data-theme="dark"] {
+            --ink: #e9e4d7;
+            --ink-soft: #cfc9bb;
+            --paper: #14171a;
+            --paper-2: #1c2023;
+            --paper-3: #262a2e;
+            --lime: #d9ff43;
+            --coral: #ff7a5f;
+            --blue: #7d95ff;
+            --muted: #9a9284;
+            --line: #e9e4d7;
+            --card: #1f2427;
+            --text-2: #c1b8a7;
+            --text-3: #968e7e;
+            --hair: rgba(233, 228, 215, .18);
+            --grid: rgba(233, 228, 215, .055);
+            --bar-bg: #0b0d0e;
+            --bar-fg: #e9e4d7;
+        }
+        html[data-theme="dark"] .topbar { background: var(--bar-bg); color: var(--bar-fg); }
+        /* 浅底/荧光底组件在深色下强制深字，其余保持继承 */
+        html[data-theme="dark"] :is(.btn, .nav a.is-active, .page-title em, .hero h1 .mark) { color: #14171a; }
+        html[data-theme="dark"] :is(.tier-t0, .tier-t05, .tier-t1) { color: #14171a; }
+        html[data-theme="dark"] :is(.tag.t1, .tag.t3) { color: #14171a; }
+        html[data-theme="dark"] .stat { background: var(--paper-3); }
+        html[data-theme="dark"] .entry-card:nth-child(2),
+        html[data-theme="dark"] .entry-card:nth-child(3) { background: var(--paper-2); }
+        html[data-theme="dark"] :is(.input, .pop-input) { background: var(--card); color: var(--ink); }
+        html[data-theme="dark"] ::selection { background: var(--lime); color: #14171a; }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            flex: 0 0 auto;
+            padding: 0;
+            border: 2px solid var(--bar-fg);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--bar-fg);
+            cursor: pointer;
+            transition: .16s ease;
+        }
+        .theme-btn:hover { background: var(--bar-fg); color: var(--bar-bg); }
+        .theme-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+        .theme-btn svg { width: 14px; height: 14px; display: block; }
+
+        @media (max-width: 760px) {
+            .theme-btn { position: absolute; top: 12px; right: 13px; }
+            html[data-back="1"] .topbar-inner { padding-right: 128px; }
+            html[data-back="0"] .theme-btn { right: 13px; }
+            html[data-back="1"] .theme-btn { right: 96px; }
+        }
+    
+    /* ===== 统一修复层 P0/P2（2026-12-05） ===== */
+    :focus-visible {
+        outline: 3px solid #111315;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 5px rgba(217, 255, 67, .9);
+        border-radius: 4px;
+    }
+    html[data-theme="dark"] :focus-visible,
+    body[data-arcade="1"] :focus-visible {
+        outline-color: #d9ff43;
+        box-shadow: 0 0 0 5px rgba(17, 19, 21, .95);
+    }
+    @media (max-width: 560px) {
+        .nav { flex-wrap: wrap; overflow-x: visible; gap: 3px; }
+        .nav a { padding: 6px 8px; font-size: 12px; }
+        .topbar-inner, .app-header .hd-inner { padding-left: 10px; padding-right: 10px; }
+    }
+
+</style>
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('joc17-theme'); } catch (e) { }
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cGF0aCBmaWxsPSIjMTExMzE1IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMDAgMTggTDE4MiAxMDAgTDEwMCAxODIgTDE4IDEwMCBaIE0xMDAgMzYuNCBMMTYzLjYgMTAwIEwxMDAgMTYzLjYgTDM2LjQgMTAwIFoiLz48cGF0aCBmaWxsPSIjRDlGRjQzIiBkPSJNMTAwIDcwIEwxMzAgMTAwIEwxMDAgMTMwIEw3MCAxMDAgWiIvPjwvc3ZnPg==">
+<script>
+/* ===== 统一运营埋点 · ops_metrics.json v1.0 =====
+   只记录：事件名 / 页面标识 / 匿名会话序号 / 枚举型标签。
+   不记录海克斯、装备、阵容选择或任何用户输入文本；不读 pivot-state-v1 / pivot-plans-v1。
+   桌面版不注入统计脚本，事件只留在内存、不落盘、不联网；网页版沿用现有 analytics，不新增 SDK。 */
+(function () {
+    'use strict';
+    var K_SEQ = 'pivot-track-seq', K_LOG = 'pivot-track-log';
+    var LABELS = { slot: 1, result: 1, tab: 1, reason: 1 };
+    var seq = 0;
+    try { seq = parseInt(localStorage.getItem(K_SEQ) || '0', 10) || 0; } catch (e) { }
+    window.__pivotEvents = [];
+    window.pivotTrack = function (event, props) {
+        try {
+            var name = String(event || '').slice(0, 48);
+            if (!name) return;
+            seq += 1;
+            var rec = {
+                event: name,
+                page: (location.pathname.split('/').pop() || 'index.html').slice(0, 40),
+                seq: seq
+            };
+            if (props && typeof props === 'object') {
+                Object.keys(LABELS).forEach(function (k) {
+                    if (props[k] !== undefined) rec[k] = String(props[k]).slice(0, 24);
+                });
+            }
+            window.__pivotEvents.push(rec);
+            if (window.__pivotEvents.length > 200) window.__pivotEvents.shift();
+            /* 只有网页版（存在统计脚本）才落盘 / 尝试上报；桌面版纯内存 */
+            var sdk = window.WorkBuddyAnalytics;
+            if (sdk) {
+                try {
+                    localStorage.setItem(K_SEQ, String(seq));
+                    var log = [];
+                    try { log = JSON.parse(localStorage.getItem(K_LOG) || '[]'); } catch (e2) { }
+                    if (Array.isArray(log)) {
+                        log.push(rec);
+                        localStorage.setItem(K_LOG, JSON.stringify(log.slice(-200)));
+                    }
+                } catch (e3) { }
+                try {
+                    if (typeof sdk.track === 'function') sdk.track(name, { properties: rec });
+                } catch (e4) { }
+            }
+        } catch (e) { }
+    };
+    /* 统一委托：不改动页面原有事件、不 preventDefault，埋点失败绝不阻断交互 */
+    document.addEventListener('click', function (e) {
+        try {
+            var t = e.target && e.target.closest
+                ? e.target.closest('a[href], button[data-act], .tab[data-tab], #btnStart') : null;
+            if (!t) return;
+            var tag = (t.tagName || '').toLowerCase();
+            if (tag === 'a') {
+                var href = (t.getAttribute('href') || '').split('/').pop().split('?')[0];
+                if (/\.html$/.test(href)) window.pivotTrack('entry_click_share', { slot: href });
+            } else if (t.hasAttribute('data-tab')) {
+                window.pivotTrack('lab_use_rate', { tab: t.getAttribute('data-tab') });
+            } else {
+                var act = t.getAttribute('data-act') || '';
+                if (act === 'copy' || act === 'download' || act === 'export' || act === 'share') {
+                    window.pivotTrack('export_rate', { slot: act });
+                }
+            }
+            if (t.id === 'btnStart') window.pivotTrack('wizard_complete_rate', { result: 'start' });
+        } catch (err) { }
+    }, false);
+})();
+</script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/index.html" aria-label="弈枢 PIVOT 首页">
+                <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-hidden="true" focusable="false">
+                    <path class="bm-ring" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"/>
+                    <path class="bm-core" d="M100 70 L130 100 L100 130 L70 100 Z"/>
+                </svg>
+                <span class="brand-text">
+                    <strong>弈枢</strong>
+                    <span>PIVOT · 阵容录入</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/play.html">开始游戏</a>
+                <a href="/recommend.html">定阵推荐</a>
+                <a href="/transition.html">过渡推演</a>
+                <a href="/builder.html" class="is-active" aria-current="page">阵容录入</a>
+                <a href="/lab.html">实验室</a>
+            </nav>
+                        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+            <a class="back" href="/index.html">← 返回主页</a>
+            <span class="status"><i></i>LOCAL / 8002</span>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <header class="page-head">
+            <div>
+                <p class="kicker">BUILD / 阵容录入</p>
+                <h1 class="page-title">把新答案，<em>写进阵容库。</em></h1>
+                <p class="page-sub">从牌库搭出棋盘，指定主 C 与主坦，配好三件套。保存后会直接写入当前阵容数据源。</p>
+            </div>
+            <span class="head-note"><b>MAX</b> 10 人棋盘</span>
+        </header>
+
+        <div class="workspace">
+            <aside class="side-col" aria-label="牌库">
+                <section class="panel pool-panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="label">POOL / CHAMPIONS</span>
+                            <h2>牌库弈子</h2>
+                        </div>
+                        <span class="count-badge">93</span>
+                    </div>
+                    <div class="panel-body">
+                        <input type="text" id="searchInput" aria-label="搜索弈子" oninput="renderPool()" class="input" placeholder="搜索弈子..." autocomplete="off">
+                        <div id="championPool" class="pool-scroll" style="margin-top:10px"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <div class="right-col">
+                <section class="panel" aria-labelledby="board-title">
+                    <div class="panel-head">
+                        <div>
+                            <span class="label">BOARD / LINEUP</span>
+                            <h2 id="board-title">上阵阵型</h2>
+                        </div>
+                        <span id="boardCount" class="board-count">0 <span>/ 10</span></span>
+                    </div>
+                    <div class="panel-body">
+                        <div id="boardArea" class="board-area">
+                            <span class="board-empty">从左侧点选弈子加入棋盘。<br>点 C / T 标记主 C 与主坦。</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="equip-title">
+                    <div class="panel-head">
+                        <div>
+                            <span class="label">LOADOUT / ITEMS</span>
+                            <h2 id="equip-title">装备配置</h2>
+                        </div>
+                        <span class="count-badge">39 ITEMS</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="focus-grid">
+                            <button type="button" id="focusCarryBtn" onclick="switchFocus('carry')" class="focus-card is-active">
+                                <span class="focus-kicker">CARRY FOCUS</span>
+                                <span class="focus-name carry">主C: <span id="focusCarryName">未指定</span></span>
+                                <div id="carrySlotPreview" class="focus-slots"></div>
+                            </button>
+                            <button type="button" id="focusTankBtn" onclick="switchFocus('tank')" class="focus-card">
+                                <span class="focus-kicker">TANK FOCUS</span>
+                                <span class="focus-name tank">主坦: <span id="focusTankName">未指定</span></span>
+                                <div id="tankSlotPreview" class="focus-slots"></div>
+                            </button>
+                        </div>
+                        <div id="itemGrid" class="item-grid"></div>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="save-title">
+                    <div class="panel-head">
+                        <div>
+                            <span class="label">SAVE / META COMP</span>
+                            <h2 id="save-title">阵容方案信息</h2>
+                        </div>
+                        <span class="count-badge">JSON</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-grid">
+                            <div>
+                                <label class="field-label" for="compName">阵容方案名称</label>
+                                <input type="text" id="compName" class="input" placeholder="怎么称呼这阵容">
+                            </div>
+                            <div>
+                                <label class="field-label" for="tier">强度评级</label>
+                                <select id="tier" class="select">
+                                    <option>T0</option>
+                                    <option>T0.5</option>
+                                    <option selected>T1</option>
+                                    <option>T1.5</option>
+                                    <option>T2</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="field-label" for="minLevel">成型人口</label>
+                                <input type="number" id="minLevel" value="8" min="1" max="10" class="input">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="field-label" for="reHks">推荐海克斯（逗号分隔）</label>
+                            <input type="text" id="reHks" class="input" placeholder="潘朵拉的装备, 珠光莲花">
+                        </div>
+                        <div class="save-actions">
+                            <p id="readonlyHint" class="readonly-hint" hidden>网页版为只读模式：此处只做草稿校验，写入请在本机桌面版操作。</p>
+                            <button type="button" onclick="saveToServer()" class="save-btn" id="btnSaveComp">保存阵容</button>
+                            <button type="button" onclick="clearDraft()" class="draft-btn">清空草稿</button>
+                        </div>
+                        <span id="dataHealth" class="health-badge">数据自检中...</span>
+                        <div id="statusLog" class="status-log"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let db = [];
+        let itemsDB = {};
+        let board = [];
+        let mainCarry = "";
+        let mainTank = "";
+        let focusMode = 'carry';
+
+        let carryItems = [];
+        let tankItems = [];
+
+        const DRAFT_KEY = 'joc17-build-draft';
+
+        const FALLBACK_IMG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMTQxOTM4Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIGZpbGw9IiNmMmMxNGUiLz48L3N2Zz4=";
+
+        function snapshotDraft() {
+            return {
+                compName: document.getElementById('compName').value,
+                tier: document.getElementById('tier').value,
+                minLevel: document.getElementById('minLevel').value,
+                reHks: document.getElementById('reHks').value,
+                board, mainCarry, mainTank, carryItems, tankItems
+            };
+        }
+
+        function persistDraft() {
+            try { localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshotDraft())); } catch (e) { }
+        }
+
+        function restoreDraft() {
+            let saved = null;
+            try { saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { }
+            if (!saved) return;
+
+            const validUnits = (list) => (Array.isArray(list) ? list : []).filter(n => db.some(c => c.name === n));
+            board = validUnits(saved.board);
+            mainCarry = db.some(c => c.name === saved.mainCarry) ? saved.mainCarry : '';
+            mainTank = db.some(c => c.name === saved.mainTank) ? saved.mainTank : '';
+            carryItems = (Array.isArray(saved.carryItems) ? saved.carryItems : []).filter(i => itemsDB[i]);
+            tankItems = (Array.isArray(saved.tankItems) ? saved.tankItems : []).filter(i => itemsDB[i]);
+
+            if (saved.compName) document.getElementById('compName').value = saved.compName;
+            if (saved.tier) document.getElementById('tier').value = saved.tier;
+            if (saved.minLevel) document.getElementById('minLevel').value = saved.minLevel;
+            if (saved.reHks) document.getElementById('reHks').value = saved.reHks;
+
+            if (board.length || mainCarry || mainTank) {
+                updateBoardUI();
+                renderSelectedPreviews();
+                logStatus(`已恢复上次草稿（${board.length} 张棋子）`);
+            }
+        }
+
+        async function showDataHealth() {
+            try {
+                const res = await fetch('/api/config');
+                const json = await res.json();
+                if (json.status !== 'success') return;
+                const { health, stats, scoring } = json.data;
+                if (!health || !health.checked) return;
+                const badge = document.getElementById('dataHealth');
+                if (!badge) return;
+                const ok = health.errors === 0;
+                badge.classList.toggle('is-warn', !ok);
+                badge.textContent = ok
+                    ? `数据自检通过 · ${stats.comps} 套 / ${stats.champions} 弈子 · 权重 v${scoring.version}`
+                    : `数据自检 ${health.errors} 项错误 / ${health.warnings} 项告警`;
+                badge.title = health.top && health.top.length ? health.top.join('\n') : '无问题';
+            } catch (e) { }
+        }
+
+        (function initPage() {
+            logStatus("正在装载基础数据...");
+            Promise.all([
+                fetch('/api/champions').then(res => res.json()),
+                fetch('/api/items').then(res => res.json())
+            ]).then(([champData, itemData]) => {
+                if (champData.error || itemData.error) throw new Error("文件读取失败");
+                for (const [name, attributes] of Object.entries(champData)) {
+                    db.push({ name, cost: attributes.cost, avatar: attributes.avatar || FALLBACK_IMG });
+                }
+                itemsDB = itemData;
+                renderPool();
+                restoreDraft();
+                showDataHealth();
+                ['compName', 'reHks', 'tier', 'minLevel'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.addEventListener('input', persistDraft);
+                    el.addEventListener('change', persistDraft);
+                });
+                updateBoardUI();
+                renderItemPool();
+                renderSelectedPreviews();
+                logStatus("系统就绪");
+            }).catch(e => logStatus("初始化失败: " + e.message));
+        })();
+
+        function clearDraft() {
+            try { localStorage.removeItem(DRAFT_KEY); } catch (e) { }
+            board = []; mainCarry = ""; mainTank = ""; carryItems = []; tankItems = [];
+            ['compName', 'reHks'].forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('tier').value = 'T1';
+            document.getElementById('minLevel').value = '8';
+            updateBoardUI();
+            renderSelectedPreviews();
+            logStatus('草稿已清空');
+        }
+
+        function logStatus(msg) {
+            const el = document.getElementById('statusLog');
+            el.classList.add('is-visible');
+            el.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        }
+
+        function switchFocus(mode) {
+            focusMode = mode;
+            document.getElementById('focusCarryBtn').classList.toggle('is-active', mode === 'carry');
+            document.getElementById('focusTankBtn').classList.toggle('is-active', mode === 'tank');
+        }
+
+        function equipItem(itemName) {
+            let targetList = focusMode === 'carry' ? carryItems : tankItems;
+            if (targetList.length >= 3) return alert("该单位已满三件套！");
+            targetList.push(itemName);
+            renderSelectedPreviews();
+            persistDraft();
+            logStatus(`已为主${focusMode === 'carry' ? 'C' : '坦'}添加: ${itemName}`);
+        }
+
+        function unequipItem(mode, index) {
+            if (mode === 'carry') carryItems.splice(index, 1);
+            else tankItems.splice(index, 1);
+            renderSelectedPreviews();
+            persistDraft();
+            logStatus("已移除指定装备");
+        }
+
+        function renderItemPool() {
+            const grid = document.getElementById('itemGrid');
+            grid.innerHTML = '';
+            for (const [name, data] of Object.entries(itemsDB)) {
+                const div = document.createElement('div');
+                div.className = "item-cell";
+                div.onclick = () => equipItem(name);
+                div.innerHTML = `
+                    <img src="${data.icon}" alt="${name}" loading="lazy">
+                    <div class="item-tip">
+                        <span>${name}</span>
+                        <div class="recipe">
+                            <img src="${data.recipe[0]}" alt="">
+                            <span>+</span>
+                            <img src="${data.recipe[1]}" alt="">
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(div);
+            }
+        }
+
+        function renderSelectedPreviews() {
+            const renderList = (list, containerId, mode) => {
+                const cont = document.getElementById(containerId);
+                cont.innerHTML = '';
+                list.forEach((name, index) => {
+                    const img = document.createElement('img');
+                    img.src = itemsDB[name].icon;
+                    img.className = "slot is-filled";
+                    img.title = "点击卸下";
+                    img.onclick = (e) => { e.stopPropagation(); unequipItem(mode, index); };
+                    cont.appendChild(img);
+                });
+                for (let i = 0; i < (3 - list.length); i++) {
+                    const empty = document.createElement('div');
+                    empty.className = "slot";
+                    cont.appendChild(empty);
+                }
+            };
+            renderList(carryItems, 'carrySlotPreview', 'carry');
+            renderList(tankItems, 'tankSlotPreview', 'tank');
+        }
+
+        function renderPool() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            const poolDiv = document.getElementById('championPool');
+            poolDiv.innerHTML = '';
+            // 费用上限由数据决定：官方 S20 最高 5 费，换赛季不必再改这里
+            const maxCost = db.reduce((m, c) => Math.max(m, c.cost || 0), 1);
+            for (let cost = 1; cost <= maxCost; cost++) {
+                const champs = db.filter(c => c.cost === cost && c.name.includes(keyword));
+                if (champs.length === 0) continue;
+                const section = document.createElement('div');
+                section.innerHTML = `<div class="cost-title">${cost} 费卡</div>`;
+                const grid = document.createElement('div');
+                grid.className = "pool-grid";
+                champs.forEach(champ => {
+                    const isSelected = board.includes(champ.name);
+                    const div = document.createElement('div');
+                    div.className = `pool-unit ${isSelected ? 'is-selected' : ''}`;
+                    div.onclick = () => { if (!isSelected) addToBoard(champ.name); };
+                    div.innerHTML = `
+                        <span class="pool-avatar cost-${champ.cost}"><img src="${champ.avatar}" alt="${champ.name}" loading="lazy"></span>
+                        <span class="pool-name" title="${champ.name}">${champ.name}</span>
+                    `;
+                    grid.appendChild(div);
+                });
+                section.appendChild(grid);
+                poolDiv.appendChild(section);
+            }
+        }
+
+        function addToBoard(name) {
+            if (board.length >= 10) return;
+            board.push(name);
+            updateBoardUI();
+            persistDraft();
+        }
+
+        function removeFromBoard(name) {
+            board = board.filter(n => n !== name);
+            if (mainCarry === name) { mainCarry = ""; carryItems = []; }
+            if (mainTank === name) { mainTank = ""; tankItems = []; }
+            updateBoardUI();
+            renderSelectedPreviews();
+            persistDraft();
+        }
+
+        function setCore(type, name) {
+            if (type === 'C') mainCarry = mainCarry === name ? "" : name;
+            if (type === 'T') mainTank = mainTank === name ? "" : name;
+            updateBoardUI();
+            persistDraft();
+        }
+
+        function updateBoardUI() {
+            renderPool();
+            const area = document.getElementById('boardArea');
+            document.getElementById('boardCount').innerHTML = `${board.length} <span>/ 10</span>`;
+            document.getElementById('focusCarryName').innerText = mainCarry || "未指定";
+            document.getElementById('focusTankName').innerText = mainTank || "未指定";
+
+            area.innerHTML = '';
+            if (board.length === 0) {
+                area.innerHTML = '<span class="board-empty">从左侧点选弈子加入棋盘。<br>点 C / T 标记主 C 与主坦。</span>';
+                return;
+            }
+            board.forEach(name => {
+                const info = db.find(c => c.name === name);
+                if (!info) return;
+                const isC = mainCarry === name;
+                const isT = mainTank === name;
+                const div = document.createElement('div');
+                div.className = "board-unit";
+                div.innerHTML = `
+                    <span class="board-remove" onclick="removeFromBoard('${name}')" title="移除">×</span>
+                    <span class="board-avatar cost-${info.cost}"><img src="${info.avatar}" alt="${name}" loading="lazy"></span>
+                    <span class="board-name" title="${name}">${name}</span>
+                    <span class="core-btns">
+                        <button type="button" onclick="setCore('C','${name}')" class="core-btn ${isC ? 'is-c' : ''}">C</button>
+                        <button type="button" onclick="setCore('T','${name}')" class="core-btn ${isT ? 'is-t' : ''}">T</button>
+                    </span>
+                `;
+                area.appendChild(div);
+            });
+        }
+
+        async function saveToServer() {
+            if (board.length === 0) return alert("请至少添加一个弈子到阵容中！");
+
+            try {
+                const compNameValue = document.getElementById('compName').value.trim() || "新阵容";
+                const tierValue = document.getElementById('tier').value;
+                const levelValue = parseInt(document.getElementById('minLevel').value) || 8;
+                const hksValue = document.getElementById('reHks').value.split(',').map(s => s.trim()).filter(s => s);
+
+                const payload = {
+                    [compNameValue]: {
+                        "tier": tierValue,
+                        "base_score": 100,
+                        "core_units": board,
+                        "re-hks": hksValue,
+                        "main_carry": mainCarry,
+                        "main_carry_items": carryItems,
+                        "main_tank": mainTank,
+                        "main_tank_items": tankItems,
+                        "hard_requirements": { "min_level": levelValue, "required_emblem": [] }
+                    }
+                };
+
+                logStatus("正在发送保存请求...");
+
+                const res = await fetch('/api/add_comp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                if (data.status === 'success') {
+                    logStatus("阵容已成功写入数据源！");
+                    alert("保存成功！");
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                logStatus("保存异常: " + err.message);
+                alert("保存失败，请检查控制台日志。");
+            }
+        }
+    </script>
+    <script>
+        (function () {
+            var btn = document.getElementById('themeToggle');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            function syncMeta(theme) {
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0d0e' : '#111315');
+            }
+            syncMeta(document.documentElement.dataset.theme);
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                try { localStorage.setItem('joc17-theme', next); } catch (e) { }
+                syncMeta(next);
+            });
+        })();
+    </script>
+    <style>
+        .readonly-hint { margin: 0 0 10px; padding: 9px 12px; border: 1px solid #e0a800; border-radius: 8px;
+                         background: #fff7db; color: #6b4d00; font-size: 12px; line-height: 1.6; }
+        html[data-theme="dark"] .readonly-hint { background: #3a2f10; color: #ffd970; border-color: #a37b12; }
+    
+    /* ===== P2 视觉增强层（2026-12-05） ===== */
+    /* 可点目标不小于 32px，键盘与触屏都好按 */
+    .nav a, .an-links a, .an-tools button, .chip, .tab, .alpha button,
+    .hex-tabs button, .tool-btn, .tier-chip, .filter-select, .input, .pop-input,
+    .res-tools .tool, .theme-btn, .btn, .icard, .ucard, .pick-row, .board-unit,
+    .owned-area button, .hex-selected button, .selbar .pill button {
+        min-height: 32px;
+    }
+    .hero-sub { color: #4a463c; }
+    .footer { color: #5f5a4e; }
+    html[data-theme="dark"] .hero-sub { color: var(--text-2, #c1b8a7); }
+    html[data-theme="dark"] .footer { color: var(--text-3, #968e7e); }
+    .rw-cut { color: #b42318; }
+    .badge-add { background: #157347; color: #fff; }
+    html[data-arcade="1"] { --fg-3: #8fa39d; }
+    html[data-arcade="1"][data-arcade-theme="light"] { --fg-3: #5a5850; }
+    /* 状态与动效：统一的 hover / active，减少跳动 */
+    button, .btn, .chip, .tab, .card, .plan { transition: border-color .16s ease, background .16s ease, transform .16s ease, color .16s ease; }
+    button:active { transform: translateY(1px); }
+    ::selection { background: #d9ff43; color: #111315; }
+    /* 数据可视化：命中分条、梯队色阶、奖励阈值轴 */
+    .fit-bar, .wp-bar { height: 8px; border: 1px solid rgba(127,127,127,.5); border-radius: 999px; overflow: hidden; background: rgba(127,127,127,.12); }
+    .fit-bar i, .wp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #b8d400, #ff5b3d); }
+    .tier-legend, .three-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .three-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+    .three-legend i { width: 12px; height: 12px; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; display: inline-block; }
+    .lg-silver { background: #cfd6d8; } .lg-gold { background: #ffc24a; } .lg-prism { background: #d9ff43; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    /* 回归补齐：所有可点目标不小于 32×32 */
+    button { min-width: 32px; min-height: 32px; }
+    .hex-opt, .itm-opt, .unit-opt, .tier-chip, .hex-chip, .alpha button, .tab { min-height: 32px; }
+</style>
+    <script>
+        (function () {
+            fetch('/api/config').then(r => r.json()).then(res => {
+                const editable = res && res.data && res.data.editable;
+                if (editable === false) {
+                    const hint = document.getElementById('readonlyHint');
+                    const btn = document.getElementById('btnSaveComp');
+                    if (hint) hint.hidden = false;
+                    if (btn) { btn.disabled = true; btn.style.opacity = '.5'; btn.style.cursor = 'not-allowed'; btn.title = '网页版只读'; }
+                }
+            }).catch(() => { });
+        })();
+    </script>
+</body>
+</html>

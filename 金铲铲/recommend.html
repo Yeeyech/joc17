@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-back="1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111315">
+    <title>定阵推荐 · 弈枢 PIVOT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111315;
+            --paper: #f1ecdf;
+            --paper-2: #fffdf6;
+            --paper-3: #e8e1d1;
+            --lime: #d9ff43;
+            --coral: #ff5b3d;
+            --blue: #5b7cfa;
+            --muted: #777164;
+            --line: #111315;
+            --shadow: 5px 5px 0 var(--ink);
+            --radius: 16px;
+            --card: #ffffff;
+            --text-2: #4a463c;
+            --text-3: #5f5a4e;
+            --hair: rgba(17, 19, 21, .18);
+            --grid: rgba(17, 19, 21, .055);
+            --bar-bg: #111315;
+            --bar-fg: #fffdf6;
+            --on-lime: #14171a;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: 'Noto Sans SC', 'IBM Plex Sans SC', sans-serif;
+            background:
+                radial-gradient(circle at 8% 0%, rgba(217, 255, 67, .30), transparent 28rem),
+                radial-gradient(circle at 92% 6%, rgba(255, 91, 61, .12), transparent 24rem),
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+                var(--paper);
+            background-size: auto, auto, 30px 30px, 30px 30px, auto;
+        }
+        ::selection { background: var(--lime); color: var(--ink); }
+        a { color: inherit; }
+        button, input { font: inherit; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bar-bg);
+            color: var(--bar-fg);
+            border-bottom: 3px solid var(--ink);
+        }
+        .topbar-inner {
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 11px 22px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; flex: 0 0 auto; }
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 auto;
+            display: block;
+        }
+        /* 顶栏始终是深底，所以标识固定用深底版：米白环 + 亮绿枢 */
+        .brand-mark .bm-ring { fill: var(--bar-fg); }
+        .brand-mark .bm-core { fill: var(--lime); }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+        .brand-text strong { font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; font-size: 17px; }
+        .brand-text span { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a9a294; letter-spacing: .14em; text-transform: uppercase; }
+        .nav { display: flex; gap: 4px; margin-left: 10px; align-items: center; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav a {
+            text-decoration: none;
+            color: #cfc8ba;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 11px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: .18s ease;
+        }
+        .nav a:hover { color: var(--paper-2); border-color: #3b3f40; background: #1b1f21; }
+        .nav a.is-active { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink);
+            background: var(--paper-2);
+            border: 2px solid var(--paper-2);
+            padding: 7px 12px;
+            border-radius: 999px;
+            box-shadow: 3px 3px 0 var(--lime);
+            transition: .16s ease;
+            white-space: nowrap;
+        }
+        .back:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--lime); }
+        .status { display: inline-flex; align-items: center; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a9a294; letter-spacing: .08em; white-space: nowrap; }
+        .status i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(217, 255, 67, .14); }
+
+        .app-main { max-width: 1480px; margin: 0 auto; padding: 20px 22px 34px; }
+        .page-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .kicker {
+            margin: 0 0 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .page-title {
+            margin: 0;
+            font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif;
+            font-size: clamp(26px, 3.2vw, 44px);
+            line-height: 1.14;
+            letter-spacing: -.02em;
+            font-weight: 800;
+        }
+        .page-title em {
+            font-style: normal;
+            display: inline-block;
+            background: var(--lime);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 0 .16em;
+        }
+        .page-sub { max-width: 610px; margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .tier-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tier-legend span {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            border: 1px solid var(--hair);
+            background: var(--card);
+            border-radius: 999px;
+            padding: 6px 9px;
+            color: var(--text-2);
+        }
+        .tier-legend b { color: var(--ink); }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(310px, 360px) minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+        .side-col { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 78px; }
+        .panel {
+            background: var(--paper-2);
+            border: 2px solid var(--ink);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px 12px;
+            border-bottom: 2px solid var(--ink);
+        }
+        .label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+        .panel-head h2 { margin: 3px 0 0; font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; font-size: 17px; letter-spacing: -.02em; }
+        .panel-body { padding: 14px 16px 16px; }
+        .input {
+            width: 100%;
+            border: 2px solid var(--ink);
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--ink);
+            outline: none;
+            transition: .16s ease;
+        }
+        .input:focus { box-shadow: 3px 3px 0 var(--lime); }
+        .input::placeholder { color: var(--text-3); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 9px 16px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: var(--lime);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--ink);
+            transition: .16s ease;
+            white-space: nowrap;
+        }
+        .btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .btn .arrow { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+        .count-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--hair);
+            border-radius: 999px;
+            padding: 5px 8px;
+            color: var(--text-2);
+            white-space: nowrap;
+        }
+        .pop-control { display: flex; align-items: center; gap: 6px; }
+        .pop-control label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+        .pop-input {
+            width: 44px;
+            border: 2px solid var(--ink);
+            border-radius: 8px;
+            background: var(--card);
+            text-align: center;
+            padding: 5px 3px;
+            font-size: 12px;
+            font-weight: 700;
+            outline: none;
+        }
+        .pop-input:focus { box-shadow: 2px 2px 0 var(--lime); }
+
+        .pool-panel .panel-body { display: flex; flex-direction: column; min-height: 0; }
+        .owned-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 48px;
+            padding: 8px;
+            margin: 9px 0;
+            border: 2px dashed var(--hair);
+            border-radius: 10px;
+            background: var(--paper-3);
+        }
+        .owned-empty { font-size: 12px; color: var(--text-3); line-height: 1.6; align-self: center; }
+        .owned-unit { position: relative; cursor: pointer; line-height: 0; }
+        .owned-avatar {
+            display: block;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            overflow: hidden;
+            background: var(--paper-3);
+        }
+        .owned-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .owned-x {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--coral);
+            border: 1px solid #fff;
+            color: #fff;
+            font-size: 12px;
+            line-height: 12px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .pool-scroll {
+            max-height: calc(100vh - 478px);
+            min-height: 220px;
+            overflow-y: auto;
+            padding-right: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: #b9b09f transparent;
+        }
+        .pool-scroll::-webkit-scrollbar { width: 6px; }
+        .pool-scroll::-webkit-scrollbar-thumb { background: #b9b09f; border-radius: 999px; }
+        .cost-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0 7px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .1em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+        .cost-title::after { content: ''; flex: 1; height: 1px; background: var(--hair); }
+        .pool-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+        .pool-unit { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; transition: .16s ease; min-width: 0; }
+        .pool-unit:hover { transform: translateY(-2px); }
+        .pool-unit.is-selected { opacity: .28; filter: grayscale(1); cursor: not-allowed; transform: none; }
+        .pool-avatar {
+            width: 38px;
+            height: 38px;
+            display: block;
+            border: 2px solid var(--ink);
+            border-radius: 9px;
+            overflow: hidden;
+            background: var(--paper-3);
+            box-shadow: 2px 2px 0 rgba(17, 19, 21, .18);
+        }
+        .pool-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pool-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; line-height: 1.2; color: var(--text-2); }
+        .pool-unit.is-selected .pool-name { color: var(--text-3); }
+
+        .cost-1 { border-color: #9aa3ad; }
+        .cost-2 { border-color: #3f9b64; }
+        .cost-3 { border-color: #3f7fbe; }
+        .cost-4 { border-color: #8a63c6; }
+        .cost-5 { border-color: #c9a62e; }
+
+        .main-panel { height: calc(100vh - 190px); min-height: 540px; display: flex; flex-direction: column; }
+        .result-head { flex: 0 0 auto; }
+        .result-head h2 { font-size: 19px; }
+        .results-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 14px 16px 22px;
+            scrollbar-width: thin;
+            scrollbar-color: #b9b09f transparent;
+        }
+        .results-scroll::-webkit-scrollbar { width: 7px; }
+        .results-scroll::-webkit-scrollbar-thumb { background: #b9b09f; border-radius: 999px; }
+
+        .empty-state {
+            min-height: 100%;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            gap: 10px;
+            padding: 35px 18px;
+            text-align: center;
+            color: var(--text-3);
+        }
+        .empty-disc {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+            background: repeating-radial-gradient(circle at center, #141719 0 2px, #262a2d 2px 5px, #0e1113 5px 7px);
+            box-shadow: 4px 4px 0 var(--lime);
+            position: relative;
+        }
+        .empty-disc::after { content: ''; position: absolute; inset: 20px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); }
+        .empty-state p { margin: 0; font-size: 12px; line-height: 1.7; }
+        .empty-state .hint { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .05em; color: var(--text-3); }
+        .loading-state, .error-state { padding: 42px 18px; text-align: center; font-size: 12px; }
+        .loading-state { color: var(--text-2); }
+        .loading-state .bar { width: 110px; height: 6px; margin: 0 auto 14px; border: 1px solid var(--ink); background: repeating-linear-gradient(90deg, var(--lime) 0 10px, var(--paper-3) 10px 20px); animation: slide 1.1s linear infinite; }
+        @keyframes slide { to { background-position: 20px 0; } }
+        .error-state { color: #b33924; }
+
+        .result-section-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 4px 0 2px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .result-section-label::after { content: ''; flex: 1; height: 1px; background: var(--hair); }
+        .result-section-label span { border: 1px solid var(--hair); border-radius: 999px; padding: 3px 6px; color: var(--ink); }
+        .comp-card {
+            margin-top: 12px;
+            padding: 14px;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            background: var(--card);
+            box-shadow: 4px 4px 0 var(--hair);
+        }
+        .comp-card.is-flex { background: var(--paper-2); border-style: dashed; }
+        .comp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .comp-heading { min-width: 0; display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+        .tier-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            padding: 4px 7px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .tier-t0 { background: var(--lime); }
+        .tier-t05 { background: #ffd7a8; }
+        .tier-t1 { background: #c9d8ff; }
+        .tier-t2 { background: var(--paper-3); }
+        .tier-other { background: var(--paper-2); }
+        .comp-title { margin: 0; font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; font-size: 19px; line-height: 1.2; letter-spacing: -.03em; }
+        .comp-score { flex: 0 0 auto; font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; font-size: 26px; font-weight: 800; line-height: .9; letter-spacing: -.04em; }
+        .comp-score span { margin-left: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 400; color: var(--text-3); letter-spacing: 0; }
+        .comp-score.is-meta { padding-top: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #8a8275; }
+        .comp-score.is-meta span { margin-left: 3px; font-size: 12px; }
+        .comp-card.is-flex .comp-score { color: var(--coral); }
+        .hero-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 13px;
+            padding-top: 11px;
+            border-top: 2px dashed #d8d0c1;
+        }
+        .hero-unit { width: 50px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .hero-avatar-wrap { position: relative; padding-bottom: 5px; }
+        .hero-avatar {
+            width: 40px;
+            height: 40px;
+            display: block;
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+            overflow: hidden;
+            background: var(--paper-3);
+        }
+        .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-avatar.is-missing { opacity: .74; }
+        .hero-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--text-2); }
+        .badge-add {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            z-index: 3;
+            padding: 1px 3px;
+            border: 1px solid #fff;
+            border-radius: 999px;
+            background: #1f9d61;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .hero-items {
+            position: absolute;
+            left: 50%;
+            bottom: -1px;
+            z-index: 4;
+            display: flex;
+            transform: translateX(-50%);
+        }
+        .hero-items img {
+            width: 14px;
+            height: 14px;
+            margin-left: -3px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            background: #1e293b;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+        }
+        .hero-items img:first-child { margin-left: 0; }
+        .comp-notes { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--hair); }
+        .trait-row { display: flex; flex-wrap: wrap; gap: 4px; }
+        .trait-chip {
+            padding: 3px 6px;
+            border: 1px solid var(--hair);
+            border-radius: 999px;
+            background: var(--paper-3);
+            color: var(--text-2);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .note-line { display: grid; grid-template-columns: 27px 1fr; gap: 5px; margin: 8px 0 0; font-size: 12px; line-height: 1.65; color: var(--text-2); }
+        .note-line b { color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+        /* 运营字段口径标注：人工经验值，不冒充官方数值 */
+        .note-src { display: block; margin-top: 3px; font-style: normal; font-size: 12px; opacity: .78; }
+        .flex-details { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 9px; }
+        .flex-details span { border: 1px solid var(--hair); border-radius: 999px; background: var(--card); padding: 3px 6px; font-size: 12px; color: var(--text-2); }
+
+        @media (max-width: 1050px) {
+            .workspace { grid-template-columns: 1fr; }
+            .side-col { position: static; }
+            .main-panel { height: auto; min-height: 0; }
+            .results-scroll { overflow: visible; }
+            .pool-scroll { max-height: 380px; }
+            .page-head { align-items: flex-start; }
+        }
+        @media (max-width: 760px) {
+            .topbar-inner { position: relative; padding: 10px 104px 10px 13px; gap: 9px; }
+            .brand-text strong { font-size: 15px; }
+            .nav { order: 3; width: 100%; padding-top: 2px; margin-left: 0; }
+            .back { position: absolute; top: 12px; right: 13px; margin: 0; padding: 6px 10px; font-size: 12px; }
+            .status { display: none; }
+            .app-main { padding: 16px 13px 28px; }
+            .page-title { font-size: clamp(25px, 7.4vw, 36px); }
+            .page-sub { font-size: 12px; }
+            .tier-legend { margin-top: 2px; }
+            .panel-head { padding: 12px 13px 10px; }
+            .panel-body { padding: 12px 13px 14px; }
+            .pool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .pool-avatar { width: 40px; height: 40px; }
+            .main-panel .result-head { align-items: flex-start; }
+            .result-head .btn { min-height: 36px; padding: 7px 12px; font-size: 12px; }
+            .results-scroll { padding: 12px 12px 18px; }
+            .comp-card { padding: 12px; }
+            .comp-title { font-size: 17px; }
+            .comp-score { font-size: 23px; }
+            .hero-unit { width: 46px; }
+            .hero-avatar { width: 36px; height: 36px; }
+            .note-line { font-size: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+        }
+
+        /* ===== 深色主题（跟随系统 + 手动切换） ===== */
+        html[data-theme="dark"] {
+            --ink: #e9e4d7;
+            --ink-soft: #cfc9bb;
+            --paper: #14171a;
+            --paper-2: #1c2023;
+            --paper-3: #262a2e;
+            --lime: #d9ff43;
+            --coral: #ff7a5f;
+            --blue: #7d95ff;
+            --muted: #9a9284;
+            --line: #e9e4d7;
+            --card: #1f2427;
+            --text-2: #c1b8a7;
+            --text-3: #968e7e;
+            --hair: rgba(233, 228, 215, .18);
+            --grid: rgba(233, 228, 215, .055);
+            --bar-bg: #0b0d0e;
+            --bar-fg: #e9e4d7;
+        }
+        html[data-theme="dark"] .topbar { background: var(--bar-bg); color: var(--bar-fg); }
+        /* 浅底/荧光底组件在深色下强制深字，其余保持继承 */
+        html[data-theme="dark"] :is(.btn, .nav a.is-active, .page-title em, .hero h1 .mark) { color: #14171a; }
+        html[data-theme="dark"] :is(.tier-t0, .tier-t05, .tier-t1) { color: #14171a; }
+        html[data-theme="dark"] :is(.tag.t1, .tag.t3) { color: #14171a; }
+        html[data-theme="dark"] .stat { background: var(--paper-3); }
+        html[data-theme="dark"] .entry-card:nth-child(2),
+        html[data-theme="dark"] .entry-card:nth-child(3) { background: var(--paper-2); }
+        html[data-theme="dark"] :is(.input, .pop-input) { background: var(--card); color: var(--ink); }
+        html[data-theme="dark"] ::selection { background: var(--lime); color: #14171a; }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            flex: 0 0 auto;
+            padding: 0;
+            border: 2px solid var(--bar-fg);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--bar-fg);
+            cursor: pointer;
+            transition: .16s ease;
+        }
+        .theme-btn:hover { background: var(--bar-fg); color: var(--bar-bg); }
+        .theme-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+        .theme-btn svg { width: 14px; height: 14px; display: block; }
+
+        @media (max-width: 760px) {
+            .theme-btn { position: absolute; top: 12px; right: 13px; }
+            html[data-back="1"] .topbar-inner { padding-right: 128px; }
+            html[data-back="0"] .theme-btn { right: 13px; }
+            html[data-back="1"] .theme-btn { right: 96px; }
+        }
+
+        /* ===== 结果筛选条 ===== */
+        .filter-bar {
+            flex: 0 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--paper-3);
+            border-bottom: 2px solid var(--ink);
+        }
+        .filter-bar .input { width: auto; flex: 1 1 150px; min-width: 120px; padding: 7px 10px; font-size: 12px; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+        .chip {
+            border: 2px solid var(--ink);
+            background: var(--card);
+            color: var(--text-2);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .14s ease;
+        }
+        .chip:hover { transform: translateY(-1px); }
+        .chip.is-on { background: var(--lime); color: var(--on-lime); }
+        .filter-select {
+            border: 2px solid var(--ink);
+            background: var(--card);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 6px 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            max-width: 132px;
+        }
+        .filter-count {
+            margin-left: auto;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-2);
+            white-space: nowrap;
+        }
+        .filter-count b { color: var(--ink); font-size: 12px; }
+
+        /* ===== 海克斯三色选择器 ===== */
+        .hex-selected {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            min-height: 34px;
+            align-content: flex-start;
+            padding: 7px;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            background: var(--paper-3);
+            margin-bottom: 8px;
+        }
+        .hex-empty { font-size: 12px; color: var(--text-3); padding: 2px 2px; }
+        .hex-picked {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 3px 6px 3px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--card);
+            line-height: 1.2;
+        }
+        .hex-picked i {
+            width: 7px; height: 7px; border-radius: 50%;
+            flex: 0 0 auto;
+        }
+        .hex-picked.silver i { background: #9aa3ad; }
+        .hex-picked.gold i { background: #c9a62e; }
+        .hex-picked.prismatic i { background: #8a63c6; }
+        .hex-picked button {
+            all: unset;
+            cursor: pointer;
+            width: 13px; height: 13px;
+            display: grid; place-items: center;
+            border-radius: 50%;
+            font-size: 12px; line-height: 1;
+            color: var(--text-3);
+        }
+        .hex-picked button:hover { background: var(--ink); color: var(--paper-2); }
+        .hex-tabs { display: flex; gap: 5px; margin: 8px 0; }
+        .hex-tab {
+            flex: 1 1 0;
+            border: 2px solid var(--ink);
+            background: var(--card);
+            color: var(--text-2);
+            border-radius: 10px;
+            padding: 5px 4px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .14s ease;
+            white-space: nowrap;
+        }
+        .hex-tab b {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            opacity: .6;
+            margin-left: 2px;
+        }
+        .hex-tab:hover { transform: translateY(-1px); }
+        /* 选中态统一荧光绿（与「定阵推荐」按钮同色）；用 --on-lime 固定深字，避免深色主题下浅字翻车 */
+        .hex-tab.is-active { background: var(--lime); border-color: var(--lime); color: var(--on-lime); }
+        .hex-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            max-height: 172px;
+            overflow-y: auto;
+            padding: 2px 2px 4px;
+        }
+        .hex-opt {
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--card);
+            color: var(--ink);
+            transition: .12s ease;
+            white-space: nowrap;
+        }
+        .hex-opt:hover { transform: translateY(-1px); }
+        .hex-opt.silver { border-color: #8f98a3; }
+        .hex-opt.gold { border-color: #b8912a; }
+        .hex-opt.prismatic { border-color: #7a52b8; }
+        /* 必须排在档位描边之后，选中时边框才不会被档位色覆盖 */
+        .hex-opt.is-on { background: var(--lime); border-color: var(--lime); color: var(--on-lime); }
+        .hex-none { font-size: 12px; color: var(--text-3); padding: 6px 2px; }
+
+        /* ===== 已有装备选择器 ===== */
+        /* 装备类型标签沿用上方统一选中态 */
+        .item-list { max-height: 208px; }
+        .item-opt {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 3px 8px 3px 3px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--card);
+            color: var(--ink);
+            transition: .12s ease;
+            white-space: nowrap;
+        }
+        .item-opt:hover { transform: translateY(-1px); }
+        .item-opt.is-on { background: var(--lime); border-color: var(--lime); color: var(--on-lime); }
+        .item-opt img {
+            width: 20px; height: 20px;
+            border-radius: 5px;
+            object-fit: cover;
+            background: var(--paper-3);
+            flex: 0 0 auto;
+        }
+        .item-picked img { width: 15px; height: 15px; border-radius: 4px; object-fit: cover; }
+
+        /* ===== 卡片内：站位图 + 装备运用 ===== */
+        .comp-extra {
+            display: grid;
+            grid-template-columns: 252px 1fr;
+            gap: 16px;
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid var(--hair);
+        }
+        .extra-head {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; font-weight: 800;
+            letter-spacing: .1em; text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 7px;
+        }
+        .extra-head span.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 5px;
+            background: var(--paper-3);
+        }
+        .board-cell {
+            aspect-ratio: 1 / 1;
+            border-radius: 5px;
+            background: var(--card);
+            border: 1px dashed var(--hair);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+        .board-cell.is-filled { border: 1.5px solid var(--ink); border-style: solid; }
+        .board-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .board-cell.is-carry { box-shadow: inset 0 0 0 2px var(--lime); }
+        .board-cell.is-tank { box-shadow: inset 0 0 0 2px #6f87c9; }
+        .board-row-label {
+            display: flex; justify-content: space-between;
+            font-size: 12px; color: var(--text-3);
+            margin-top: 5px;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .plan-lane { margin-bottom: 9px; }
+        .plan-lane:last-child { margin-bottom: 0; }
+        .plan-head {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 12px; margin-bottom: 4px;
+        }
+        .plan-role {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; font-weight: 700;
+            padding: 1px 5px; border-radius: 999px;
+            border: 1.5px solid var(--ink);
+        }
+        .plan-role.carry { background: var(--lime); color: var(--on-lime); }
+        .plan-role.tank { background: #dde5fb; color: var(--ink); }
+        .plan-head b { font-size: 12px; color: var(--ink); }
+        .plan-stat { margin-left: auto; font-size: 12px; color: var(--text-3); font-family: 'IBM Plex Mono', monospace; }
+        .plan-slots { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+        .plan-slot {
+            display: flex; align-items: baseline; gap: 6px;
+            font-size: 12px; line-height: 1.45;
+            padding: 3px 6px;
+            border-radius: 6px;
+            background: var(--paper-3);
+        }
+        .plan-slot .st {
+            flex: 0 0 auto;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; font-weight: 700;
+            padding: 0 4px; border-radius: 3px;
+        }
+        .plan-slot.is-have .st { background: var(--lime); color: var(--on-lime); }
+        .plan-slot.is-swap .st { background: #f2e3ae; color: var(--ink); }
+        .plan-slot.is-alt .st { background: #e8e4dc; color: var(--ink); border: 1px solid var(--ink); }
+        .plan-slot.is-alt { background: transparent; border: 1px dashed var(--hair); }
+        .plan-slot.is-need .st { background: var(--paper); color: var(--text-3); border: 1px solid var(--hair); }
+        .plan-slot b { font-weight: 700; color: var(--ink); }
+        .plan-slot .why { color: var(--text-2); }
+        .plan-slot.is-need .why { color: var(--text-3); }
+        .plan-combine {
+            margin-top: 7px; font-size: 12px; color: var(--text-2);
+            padding: 5px 7px; border-radius: 6px;
+            border: 1px dashed var(--hair);
+        }
+        .plan-combine b { color: var(--ink); }
+        .plan-empty { font-size: 12px; color: var(--text-3); line-height: 1.6; }
+        .hit-row {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+            margin-top: 9px; font-size: 12px; color: var(--text-3);
+        }
+        .hit-chip {
+            display: inline-flex; align-items: center; gap: 3px;
+            border-radius: 999px; padding: 1px 6px;
+            font-size: 12px; font-weight: 700;
+            border: 1.5px solid var(--hair);
+            background: var(--card); color: var(--text-2);
+        }
+        .hit-chip.hx { border-color: #7a52b8; color: #5b3b95; }
+        .hit-chip.un { border-color: var(--ink); color: var(--ink); }
+        .result-section-label.is-match span { background: var(--lime); color: var(--on-lime); }
+
+        /* ===== 羁绊层数 · 奖励 ===== */
+        .reward-block {
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid var(--hair);
+        }
+        .reward-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 7px; }
+        .reward-cur {
+            font-size: 12px;
+            color: var(--text-2);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        .reward-cur b { color: var(--ink); }
+        .tier-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .tier-table th {
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            padding: 0 0 3px;
+            border-bottom: 1px solid var(--hair);
+        }
+        .tier-table td {
+            padding: 4px 6px 4px 0;
+            border-bottom: 1px dashed var(--hair);
+            vertical-align: top;
+            color: var(--text-2);
+            line-height: 1.45;
+        }
+        .tier-table tr:last-child td { border-bottom: none; }
+        .tier-table td:first-child {
+            width: 44px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 700;
+            color: var(--text-3);
+            white-space: nowrap;
+        }
+        .tier-table tr.is-cur td { background: var(--paper-3); color: var(--ink); }
+        .tier-table tr.is-cur td:first-child { color: var(--ink); }
+        .tier-table tr.is-cur td:first-child::after { content: ' ◀'; color: var(--lime-hi, #7ea100); }
+        .tier-table tr.is-off td { opacity: .5; }
+        .reward-note {
+            margin-top: 6px;
+            font-size: 12px;
+            line-height: 1.55;
+            color: var(--text-3);
+            border-left: 2px solid var(--hair);
+            padding-left: 7px;
+        }
+        .reward-note b { color: var(--text-2); }
+
+        /* 每档奖励清单 */
+        .rw-cap {
+            margin: 8px 0 4px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .06em;
+            color: var(--text-3);
+        }
+        .rw-wrap {
+            overflow: visible;
+            max-width: 640px;
+            border: 1px solid var(--hair);
+            border-radius: 3px;
+            background: var(--paper);
+        }
+        .rw-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .rw-table th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--card);
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            color: var(--text-3);
+            padding: 4px 6px;
+            border-bottom: 1px solid var(--hair);
+            white-space: nowrap;
+        }
+        .rw-table td {
+            padding: 3.5px 6px;
+            border-bottom: 1px dashed var(--hair);
+            vertical-align: top;
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+        .rw-table tr:last-child td { border-bottom: none; }
+        .rw-table td.rw-layer {
+            width: 62px;
+            white-space: nowrap;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .rw-table td.rw-pct {
+            width: 46px;
+            white-space: nowrap;
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--text-3);
+        }
+        .rw-item { white-space: nowrap; }
+        .rw-item + .rw-item::before {
+            content: '＋';
+            margin: 0 3px;
+            color: var(--text-3);
+            font-size: 12px;
+        }
+        .rw-cut {
+            margin-left: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--coral);
+        }
+        .rw-miss {
+            margin-top: 5px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-3);
+        }
+
+        @media (max-width: 900px) {
+            .comp-extra { grid-template-columns: 1fr; }
+        }
+
+        /* ===== 卡片导出按钮 ===== */
+        .comp-tools { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1.5px solid var(--hair);
+            background: transparent;
+            color: var(--text-2);
+            border-radius: 999px;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .14s ease;
+            white-space: nowrap;
+        }
+        .tool-btn:hover { border-color: var(--ink); color: var(--ink); background: var(--paper-3); }
+        .tool-btn.is-done { border-color: var(--lime); background: var(--lime); color: var(--on-lime); }
+
+        @media (max-width: 760px) {
+            .filter-bar { padding: 9px 12px; gap: 6px; }
+            .filter-bar .input { flex: 1 1 100%; }
+            .filter-select { max-width: 100%; flex: 1 1 45%; }
+            .filter-count { margin-left: 0; }
+            .comp-tools .tool-btn { padding: 3px 7px; font-size: 12px; }
+        }
+    
+    /* ===== 统一修复层 P0/P2（2026-12-05） ===== */
+    :focus-visible {
+        outline: 3px solid #111315;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 5px rgba(217, 255, 67, .9);
+        border-radius: 4px;
+    }
+    html[data-theme="dark"] :focus-visible,
+    body[data-arcade="1"] :focus-visible {
+        outline-color: #d9ff43;
+        box-shadow: 0 0 0 5px rgba(17, 19, 21, .95);
+    }
+    @media (max-width: 560px) {
+        .nav { flex-wrap: wrap; overflow-x: visible; gap: 3px; }
+        .nav a { padding: 6px 8px; font-size: 12px; }
+        .topbar-inner, .app-header .hd-inner { padding-left: 10px; padding-right: 10px; }
+    }
+
+
+    /* ===== P2 视觉增强层（2026-12-05） ===== */
+    /* 可点目标不小于 32px，键盘与触屏都好按 */
+    .nav a, .an-links a, .an-tools button, .chip, .tab, .alpha button,
+    .hex-tabs button, .tool-btn, .tier-chip, .filter-select, .input, .pop-input,
+    .res-tools .tool, .theme-btn, .btn, .icard, .ucard, .pick-row, .board-unit,
+    .owned-area button, .hex-selected button, .selbar .pill button {
+        min-height: 32px;
+    }
+    .hero-sub { color: #4a463c; }
+    .footer { color: #5f5a4e; }
+    html[data-theme="dark"] .hero-sub { color: var(--text-2, #c1b8a7); }
+    html[data-theme="dark"] .footer { color: var(--text-3, #968e7e); }
+    .rw-cut { color: #b42318; }
+    .badge-add { background: #157347; color: #fff; }
+    html[data-arcade="1"] { --fg-3: #8fa39d; }
+    html[data-arcade="1"][data-arcade-theme="light"] { --fg-3: #5a5850; }
+    /* 状态与动效：统一的 hover / active，减少跳动 */
+    button, .btn, .chip, .tab, .card, .plan { transition: border-color .16s ease, background .16s ease, transform .16s ease, color .16s ease; }
+    button:active { transform: translateY(1px); }
+    ::selection { background: #d9ff43; color: #111315; }
+    /* 数据可视化：命中分条、梯队色阶、奖励阈值轴 */
+    .fit-bar, .wp-bar { height: 8px; border: 1px solid rgba(127,127,127,.5); border-radius: 999px; overflow: hidden; background: rgba(127,127,127,.12); }
+    .fit-bar i, .wp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #b8d400, #ff5b3d); }
+    .tier-legend, .three-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .three-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+    .three-legend i { width: 12px; height: 12px; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; display: inline-block; }
+    .lg-silver { background: #cfd6d8; } .lg-gold { background: #ffc24a; } .lg-prism { background: #d9ff43; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    /* 回归补齐：所有可点目标不小于 32×32 */
+    button { min-width: 32px; min-height: 32px; }
+    .hex-opt, .itm-opt, .unit-opt, .tier-chip, .hex-chip, .alpha button, .tab { min-height: 32px; }
+
+    /* 回归：hex-picked 里的 × 删除按钮被 all:unset 重置，单独补回 32×32 */
+    .hex-picked button, .owned-chip button, .itm-picked button { min-width: 32px; min-height: 32px; width: 32px; height: 32px; }
+
+    /* 对比度精修 */
+    html[data-theme="dark"] .rw-cut { color: #ff9d8c; }
+    .owned-x { color: #14171a; }
+    .rw-cut { color: #b42318; }
+    .bench-label { color: #b42318 !important; }
+    html[data-theme="dark"] .bench-label { color: #ff9d8c !important; }
+</style>
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('joc17-theme'); } catch (e) { }
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cGF0aCBmaWxsPSIjMTExMzE1IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMDAgMTggTDE4MiAxMDAgTDEwMCAxODIgTDE4IDEwMCBaIE0xMDAgMzYuNCBMMTYzLjYgMTAwIEwxMDAgMTYzLjYgTDM2LjQgMTAwIFoiLz48cGF0aCBmaWxsPSIjRDlGRjQzIiBkPSJNMTAwIDcwIEwxMzAgMTAwIEwxMDAgMTMwIEw3MCAxMDAgWiIvPjwvc3ZnPg==">
+<script>
+/* ===== 统一运营埋点 · ops_metrics.json v1.0 =====
+   只记录：事件名 / 页面标识 / 匿名会话序号 / 枚举型标签。
+   不记录海克斯、装备、阵容选择或任何用户输入文本；不读 pivot-state-v1 / pivot-plans-v1。
+   桌面版不注入统计脚本，事件只留在内存、不落盘、不联网；网页版沿用现有 analytics，不新增 SDK。 */
+(function () {
+    'use strict';
+    var K_SEQ = 'pivot-track-seq', K_LOG = 'pivot-track-log';
+    var LABELS = { slot: 1, result: 1, tab: 1, reason: 1 };
+    var seq = 0;
+    try { seq = parseInt(localStorage.getItem(K_SEQ) || '0', 10) || 0; } catch (e) { }
+    window.__pivotEvents = [];
+    window.pivotTrack = function (event, props) {
+        try {
+            var name = String(event || '').slice(0, 48);
+            if (!name) return;
+            seq += 1;
+            var rec = {
+                event: name,
+                page: (location.pathname.split('/').pop() || 'index.html').slice(0, 40),
+                seq: seq
+            };
+            if (props && typeof props === 'object') {
+                Object.keys(LABELS).forEach(function (k) {
+                    if (props[k] !== undefined) rec[k] = String(props[k]).slice(0, 24);
+                });
+            }
+            window.__pivotEvents.push(rec);
+            if (window.__pivotEvents.length > 200) window.__pivotEvents.shift();
+            /* 只有网页版（存在统计脚本）才落盘 / 尝试上报；桌面版纯内存 */
+            var sdk = window.WorkBuddyAnalytics;
+            if (sdk) {
+                try {
+                    localStorage.setItem(K_SEQ, String(seq));
+                    var log = [];
+                    try { log = JSON.parse(localStorage.getItem(K_LOG) || '[]'); } catch (e2) { }
+                    if (Array.isArray(log)) {
+                        log.push(rec);
+                        localStorage.setItem(K_LOG, JSON.stringify(log.slice(-200)));
+                    }
+                } catch (e3) { }
+                try {
+                    if (typeof sdk.track === 'function') sdk.track(name, { properties: rec });
+                } catch (e4) { }
+            }
+        } catch (e) { }
+    };
+    /* 统一委托：不改动页面原有事件、不 preventDefault，埋点失败绝不阻断交互 */
+    document.addEventListener('click', function (e) {
+        try {
+            var t = e.target && e.target.closest
+                ? e.target.closest('a[href], button[data-act], .tab[data-tab], #btnStart') : null;
+            if (!t) return;
+            var tag = (t.tagName || '').toLowerCase();
+            if (tag === 'a') {
+                var href = (t.getAttribute('href') || '').split('/').pop().split('?')[0];
+                if (/\.html$/.test(href)) window.pivotTrack('entry_click_share', { slot: href });
+            } else if (t.hasAttribute('data-tab')) {
+                window.pivotTrack('lab_use_rate', { tab: t.getAttribute('data-tab') });
+            } else {
+                var act = t.getAttribute('data-act') || '';
+                if (act === 'copy' || act === 'download' || act === 'export' || act === 'share') {
+                    window.pivotTrack('export_rate', { slot: act });
+                }
+            }
+            if (t.id === 'btnStart') window.pivotTrack('wizard_complete_rate', { result: 'start' });
+        } catch (err) { }
+    }, false);
+})();
+</script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/index.html" aria-label="弈枢 PIVOT 首页">
+                <svg class="brand-mark" viewBox="0 0 200 200" role="img" aria-hidden="true" focusable="false">
+                    <path class="bm-ring" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"/>
+                    <path class="bm-core" d="M100 70 L130 100 L100 130 L70 100 Z"/>
+                </svg>
+                <span class="brand-text">
+                    <strong>弈枢</strong>
+                    <span>PIVOT · 定阵推荐</span>
+                </span>
+            </a>
+            <nav class="nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/play.html">开始游戏</a>
+                <a href="/recommend.html" class="is-active" aria-current="page">定阵推荐</a>
+                <a href="/transition.html">过渡推演</a>
+                <a href="/builder.html">阵容录入</a>
+                <a href="/lab.html">实验室</a>
+            </nav>
+                        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+            <a class="back" href="/index.html">← 返回主页</a>
+            <span class="status"><i></i>LOCAL / 8002</span>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <header class="page-head">
+            <div>
+                <p class="kicker">PICK / 定阵推荐</p>
+                <h1 class="page-title">先看梯队，<em>再挑答案。</em></h1>
+                <p class="page-sub"><span id="subComps">28</span> 套优势阵容已按 T0 → T2 排好。左侧点海军克斯、核心牌和已有装备，右侧立即只留下与之一一对应的阵容，并给出站位图与装备调整方案。</p>
+            </div>
+            <div class="tier-legend" aria-label="梯队概览">
+                <span><b>T0</b> <i data-tier="T0" style="font-style:normal">7</i></span>
+                <span><b>T0.5</b> <i data-tier="T0.5" style="font-style:normal">6</i></span>
+                <span><b>T1</b> <i data-tier="T1" style="font-style:normal">11</i></span>
+                <span><b>T2</b> <i data-tier="T2" style="font-style:normal">4</i></span>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <aside class="side-col" aria-label="筛选输入">
+                <section class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="label">INPUT 01</span>
+                            <h2>当前海克斯</h2>
+                        </div>
+                        <span class="count-badge" id="hexBadge">0</span>
+                    </div>
+                    <div class="panel-body">
+                        <div id="hexSelected" class="hex-selected">
+                            <span class="hex-empty">按稀有度点选你实际拿到的海克斯。</span>
+                        </div>
+                        <input type="text" id="hexSearch" class="input" aria-label="搜索海克斯：名称、全拼或单个首字母" placeholder="名称 / 拼音；单个字母按首字母筛，如 Z"
+                               autocomplete="off" oninput="renderHexList()">
+                        <div class="hex-tabs" role="tablist" aria-label="海克斯稀有度">
+                            <button type="button" class="hex-tab is-active" data-tier="silver"
+                                    role="tab" onclick="switchHexTier('silver')">白银 <b id="nSilver">0</b></button>
+                            <button type="button" class="hex-tab" data-tier="gold"
+                                    role="tab" onclick="switchHexTier('gold')">黄金 <b id="nGold">0</b></button>
+                            <button type="button" class="hex-tab" data-tier="prismatic"
+                                    role="tab" onclick="switchHexTier('prismatic')">棱彩 <b id="nPrismatic">0</b></button>
+                        </div>
+                        <div id="hexList" class="hex-list"></div>
+                    </div>
+                </section>
+
+                <section class="panel item-panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="label">INPUT 02</span>
+                            <h2>已有装备</h2>
+                        </div>
+                        <span class="count-badge" id="itemBadge">0</span>
+                    </div>
+                    <div class="panel-body">
+                        <div id="itemSelected" class="hex-selected">
+                            <span class="hex-empty">点出手上的成装或散件，右侧会给出这套阵容下的调整方案。</span>
+                        </div>
+                        <div class="hex-tabs" role="tablist" aria-label="装备类型">
+                            <button type="button" class="hex-tab is-active" data-kind="finished"
+                                    role="tab" onclick="switchItemKind('finished')">成装 <b id="nFinished">0</b></button>
+                            <button type="button" class="hex-tab" data-kind="component"
+                                    role="tab" onclick="switchItemKind('component')">散件 <b id="nComponent">0</b></button>
+                        </div>
+                        <div id="itemList" class="hex-list item-list"></div>
+                    </div>
+                </section>
+
+                <section class="panel pool-panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="label">INPUT 03</span>
+                            <h2>关键持有弈子</h2>
+                        </div>
+                        <div class="pop-control">
+                            <label for="targetPop">人口</label>
+                            <input type="number" id="targetPop" value="8" min="5" max="10" title="自创推演人口" class="pop-input">
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <input type="text" id="searchInput" oninput="renderPool()" class="input" aria-label="检索弈子" placeholder="检索弈子..." autocomplete="off">
+                        <div id="ownedArea" class="owned-area">
+                            <span class="owned-empty">点选下方弈子，加入你的核心牌。</span>
+                        </div>
+                        <div id="championPool" class="pool-scroll"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="panel main-panel" aria-labelledby="panel-title">
+                <div class="panel-head result-head">
+                    <div>
+                        <span class="label">OUTPUT / <span id="compCount">28</span> COMPS</span>
+                        <h2 id="panel-title">全局推演分析面板</h2>
+                    </div>
+                    <button type="button" class="btn" onclick="getRecommendations()">分析局势 <span class="arrow">→</span></button>
+                </div>
+                <div class="filter-bar" role="search" aria-label="阵容筛选">
+                    <input type="text" id="compSearch" class="input" aria-label="搜索阵容" placeholder="搜阵容名 / 主C / 羁绊" autocomplete="off" aria-label="搜索阵容">
+                    <div class="chip-row" id="tierChips" role="group" aria-label="梯队筛选">
+                        <button type="button" class="chip is-on" data-tier="ALL">全部</button>
+                        <button type="button" class="chip" data-tier="T0">T0</button>
+                        <button type="button" class="chip" data-tier="T0.5">T0.5</button>
+                        <button type="button" class="chip" data-tier="T1">T1</button>
+                        <button type="button" class="chip" data-tier="T2">T2</button>
+                    </div>
+                    <select id="costFilter" class="filter-select" aria-label="按核心棋子费用筛选">
+                        <option value="ALL">全部费用</option>
+                    </select>
+                    <select id="traitFilter" class="filter-select" aria-label="按羁绊筛选">
+                        <option value="ALL">全部羁绊</option>
+                    </select>
+                    <span class="filter-count" id="filterCount"><b>28</b> / 28 套</span>
+                </div>
+                <div id="recommendResults" class="results-scroll" aria-live="polite">
+                    <div class="empty-state">
+                        <div class="empty-disc" aria-hidden="true"></div>
+                        <p>阵容池已就位。<br>直接浏览梯队，或录入局势后让引擎重算。</p>
+                        <span class="hint">SCROLL TO EXPLORE / 28 COMPS</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        let db = [];
+        let itemsDB = {};
+        let ownedUnits = [];
+        let allComps = [];
+        // 海克斯三色库：{ silver:[], gold:[], prismatic:[] }
+        let HEX_DB = { silver: [], gold: [], prismatic: [] };
+        // 拼音索引：initials=首字母、pinyin=全拼，供字母检索（数据来自 /api/hexes）
+        let HEX_INDEX = { initials: {}, pinyin: {} };
+        let selectedHexes = [];     // 已选海克斯名（保持点选顺序）
+        let hexTier = 'silver';     // 当前查看的颜色
+        // 装备库：{ finished:{名:...}, components:{名:...} }
+        let EQUIP_DB = { finished: {}, components: {} };
+        let ownedItems = [];        // 已选「已有装备」
+        let itemKind = 'finished';  // 当前查看：成装 / 散件
+        // 右侧两种模式：browse=全库浏览，match=按左侧选择对应
+        let matchState = { active: false, templates: [], flex: [] };
+        let refreshTimer = null;
+        const filters = { q: '', tier: 'ALL', cost: 'ALL', trait: 'ALL' };
+        const FALLBACK_IMG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMTQxOTM4Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIGZpbGw9IiNmMmMxNGUiLz48L3N2Zz4=";
+
+        // ===== 本地记忆：刷新后保留上一次的选择 =====
+        const STORE = {
+            hex: 'joc17-rec-hex',
+            owned: 'joc17-rec-owned',
+            items: 'joc17-rec-items',
+            pop: 'joc17-rec-pop',
+            filters: 'joc17-rec-filters'
+        };
+        function loadJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+        function saveJSON(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { }
+            // 与「开始游戏」向导共享同一份选择（统一状态键）
+            setTimeout(syncCanonical, 0);
+        }
+        function syncCanonical() {
+            try {
+                let hs = loadJSON(STORE.hex, []);
+                if (!Array.isArray(hs)) hs = String(hs || '').split(',').map(t => t.trim()).filter(Boolean);
+                const h = { 1: null, 2: null, 3: null };
+                hs.forEach(n => {
+                    const t = hexTierOf(n);
+                    const k = t === 'silver' ? 1 : t === 'gold' ? 2 : t === 'prismatic' ? 3 : 0;
+                    if (k) h[k] = n;
+                });
+                localStorage.setItem('pivot-state-v1', JSON.stringify({
+                    h, i: loadJSON(STORE.items, []), u: loadJSON(STORE.owned, [])
+                }));
+            } catch (e) { }
+        }
+
+        // 并发拉取弈子和装备，装备图标用于渲染角标
+        // 用立即执行代替 window.onload：远端头像/字体卡住时不会拖住首屏渲染
+        (async function initPage() {
+            try {
+                const [champRes, itemRes, hexRes, equipRes] = await Promise.all([
+                    fetch('/api/champions'), fetch('/api/items'), fetch('/api/hexes'), fetch('/api/equips')
+                ]);
+                const champData = await champRes.json();
+                itemsDB = await itemRes.json();
+                try {
+                    const hd = await hexRes.json();
+                    HEX_INDEX = { initials: hd.initials || {}, pinyin: hd.pinyin || {} };
+                    HEX_DB = {
+                        // 有全拼索引就按全拼排（严格 A→Z），没有则退回浏览器中文排序
+                        silver: (hd.silver || []).slice().sort(hexCompare),
+                        gold: (hd.gold || []).slice().sort(hexCompare),
+                        prismatic: (hd.prismatic || []).slice().sort(hexCompare)
+                    };
+                } catch (e) { /* 海克斯库缺失时退化为空，不影响其他功能 */ }
+                try {
+                    const ed = await equipRes.json();
+                    EQUIP_DB = { finished: ed.finished || {}, components: ed.components || {} };
+                } catch (e) { /* 装备库缺失时「已有装备」退化为空 */ }
+
+                for (const [name, attr] of Object.entries(champData)) {
+                    db.push({ name, cost: attr.cost, avatar: attr.avatar || FALLBACK_IMG });
+                }
+
+                restoreState();
+                bindFilterEvents();
+                renderPool();
+                renderItemList();
+                renderItemSelected();
+                renderItemTabs();
+                // 数据就绪后再渲染阵容卡片，否则弈子头像查不到
+                loadAllComps();
+            } catch (e) {
+                document.getElementById('recommendResults').innerHTML =
+                    `<div class="error-state">数据加载失败：${e.message}</div>`;
+            }
+        })();
+
+        // ===== 海克斯三色选择 =====
+        const HEX_TIERS = ['silver', 'gold', 'prismatic'];
+        const HEX_TIER_CN = { silver: '白银', gold: '黄金', prismatic: '棱彩' };
+
+        // 按全拼排：严格 A→Z；索引缺失时退回中文排序
+        function hexCompare(a, b) {
+            const pa = (HEX_INDEX.pinyin[a] || '').replace(/[^a-z0-9]/g, '') || a.toLowerCase();
+            const pb = (HEX_INDEX.pinyin[b] || '').replace(/[^a-z0-9]/g, '') || b.toLowerCase();
+            return pa.localeCompare(pb, 'en') || a.localeCompare(b, 'zh-Hans-CN');
+        }
+
+        /** 传入海克斯名，返回它所属的稀有度；库里没有则返回 '' */
+        function hexTierOf(name) {
+            for (const t of HEX_TIERS) {
+                if ((HEX_DB[t] || []).includes(name)) return t;
+            }
+            return '';
+        }
+
+        function renderHexTabs() {
+            const counts = { silver: 0, gold: 0, prismatic: 0 };
+            for (const n of selectedHexes) {
+                const t = hexTierOf(n);
+                if (t) counts[t] += 1;
+            }
+            const map = { silver: 'nSilver', gold: 'nGold', prismatic: 'nPrismatic' };
+            for (const t of HEX_TIERS) {
+                const el = document.getElementById(map[t]);
+                if (el) el.textContent = counts[t] || 0;
+            }
+            document.querySelectorAll('.hex-tab').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.tier === hexTier);
+            });
+            const badge = document.getElementById('hexBadge');
+            if (badge) badge.textContent = selectedHexes.length;
+        }
+
+        function renderHexSelected() {
+            const box = document.getElementById('hexSelected');
+            if (!box) return;
+            if (!selectedHexes.length) {
+                box.innerHTML = '<span class="hex-empty">按稀有度点选你实际拿到的海克斯。</span>';
+                return;
+            }
+            box.innerHTML = selectedHexes.map(n => {
+                const t = hexTierOf(n) || 'silver';
+                return `<span class="hex-picked ${t}"><i></i>${n}` +
+                       `<button type="button" aria-label="移除 ${n}" onclick="toggleHex('${n.replace(/'/g, "\\'")}')">×</button></span>`;
+            }).join('');
+        }
+
+        function renderHexList() {
+            const box = document.getElementById('hexList');
+            if (!box) return;
+            const kw = (document.getElementById('hexSearch').value || '').trim().toLowerCase();
+            const single = /^[a-z]$/.test(kw);   // 单个字母 = 按拼音首字母筛
+            const pool = (HEX_DB[hexTier] || []).filter(n => {
+                if (!kw) return true;
+                if (single) return (HEX_INDEX.initials[n] || '#') === kw.toUpperCase();
+                return n.toLowerCase().includes(kw) ||
+                       (HEX_INDEX.pinyin[n] || '').replace(/[^a-z0-9]/g, '').includes(kw);
+            });
+            if (!pool.length) {
+                box.innerHTML = `<div class="hex-none">${kw ? '没有匹配的海克斯' : '该稀有度暂无数据'}</div>`;
+                return;
+            }
+            box.innerHTML = pool.map(n => {
+                const on = selectedHexes.includes(n);
+                return `<button type="button" class="hex-opt ${hexTier}${on ? ' is-on' : ''}"` +
+                       ` onclick="toggleHex('${n.replace(/'/g, "\\'")}')">${n}</button>`;
+            }).join('');
+        }
+
+        function toggleHex(name) {
+            const i = selectedHexes.indexOf(name);
+            if (i >= 0) selectedHexes.splice(i, 1);
+            else selectedHexes.push(name);
+            persistInputs();
+            renderHexSelected();
+            renderHexList();
+            renderHexTabs();
+            scheduleRefresh();
+        }
+
+        function switchHexTier(tier) {
+            if (!HEX_TIERS.includes(tier)) return;
+            hexTier = tier;
+            renderHexTabs();
+            renderHexList();
+        }
+
+        // ===== 已有装备选择 =====
+        const ITEM_KINDS = ['finished', 'component'];
+        const ITEM_KIND_CN = { finished: '成装', component: '散件' };
+
+        function itemRecord(name) {
+            return EQUIP_DB.finished[name] || EQUIP_DB.components[name] || null;
+        }
+
+        function renderItemTabs() {
+            const nFin = ownedItems.filter(n => EQUIP_DB.finished[n]).length;
+            const nComp = ownedItems.filter(n => EQUIP_DB.components[n]).length;
+            const finEl = document.getElementById('nFinished');
+            const compEl = document.getElementById('nComponent');
+            if (finEl) finEl.textContent = nFin;
+            if (compEl) compEl.textContent = nComp;
+            document.querySelectorAll('[data-kind]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.kind === itemKind);
+            });
+            const badge = document.getElementById('itemBadge');
+            if (badge) badge.textContent = ownedItems.length;
+        }
+
+        function renderItemSelected() {
+            const box = document.getElementById('itemSelected');
+            if (!box) return;
+            if (!ownedItems.length) {
+                box.innerHTML = '<span class="hex-empty">点出手上的成装或散件，右侧会给出这套阵容下的调整方案。</span>';
+                return;
+            }
+            box.innerHTML = ownedItems.map(n => {
+                const rec = itemRecord(n);
+                const icon = rec && rec.icon
+                    ? `<img src="${rec.icon}" alt="${n}" loading="lazy">` : '';
+                return `<span class="hex-picked item-picked">${icon}${n}` +
+                       `<button type="button" aria-label="移除 ${n}" onclick="toggleItem('${n.replace(/'/g, "\\'")}')">×</button></span>`;
+            }).join('');
+        }
+
+        function renderItemList() {
+            const box = document.getElementById('itemList');
+            if (!box) return;
+            const pool = itemKind === 'finished'
+                ? Object.keys(EQUIP_DB.finished)
+                : Object.keys(EQUIP_DB.components);
+            if (!pool.length) {
+                box.innerHTML = '<div class="hex-none">装备库未加载</div>';
+                return;
+            }
+            box.innerHTML = pool.map(n => {
+                const rec = itemRecord(n) || {};
+                const on = ownedItems.includes(n);
+                const tip = rec.recipe ? `${n}（${rec.recipe.join(' + ')}）` : n;
+                return `<button type="button" class="item-opt${on ? ' is-on' : ''}" title="${tip}"` +
+                       ` onclick="toggleItem('${n.replace(/'/g, "\\'")}')">` +
+                       (rec.icon ? `<img src="${rec.icon}" alt="" loading="lazy">` : '') +
+                       `${n}</button>`;
+            }).join('');
+        }
+
+        function toggleItem(name) {
+            const i = ownedItems.indexOf(name);
+            if (i >= 0) ownedItems.splice(i, 1);
+            else ownedItems.push(name);
+            persistInputs();
+            renderItemSelected();
+            renderItemList();
+            renderItemTabs();
+            scheduleRefresh();
+        }
+
+        function switchItemKind(kind) {
+            if (!ITEM_KINDS.includes(kind)) return;
+            itemKind = kind;
+            renderItemTabs();
+            renderItemList();
+        }
+
+        // ===== 左侧改动 → 右侧即时对应 =====
+        function scheduleRefresh() {
+            if (refreshTimer) clearTimeout(refreshTimer);
+            refreshTimer = setTimeout(refreshBySelection, 260);
+        }
+
+        function hasAnyPick() {
+            return selectedHexes.length > 0 || ownedUnits.length > 0;
+        }
+
+        async function refreshBySelection() {
+            // 没有任何选择时回到「全库浏览」，但只要选了装备也要带上装备建议
+            if (!hasAnyPick()) {
+                await loadAllComps();
+                return;
+            }
+            const resArea = document.getElementById('recommendResults');
+            try {
+                const res = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        hextechs: selectedHexes.join(','),
+                        owned_units: ownedUnits,
+                        owned_items: ownedItems,
+                        target_pop: parseInt(document.getElementById('targetPop').value) || 8
+                    })
+                });
+                const response = await res.json();
+                if (response.status !== 'success') throw new Error(response.message || '推演接口返回异常');
+                matchState = { active: true, templates: response.data.templates, flex: response.data.flex || [] };
+                window.pivotTrack && pivotTrack('recommend_hit_rate', { result: response.data.templates.length ? 'hit' : 'empty' });
+                applyFilters();
+            } catch (e) {
+                resArea.innerHTML = `<div class="error-state">请求失败：${e.message}</div>`;
+            }
+        }
+
+        function restoreState() {
+            // 跨页共享：若向导写过统一状态，先同步回本页三把 key
+            try {
+                const st = JSON.parse(localStorage.getItem('pivot-state-v1') || 'null');
+                if (st) {
+                    const hs = [1, 2, 3].map(k => st.h && st.h[k]).filter(Boolean);
+                    localStorage.setItem(STORE.hex, JSON.stringify(hs));
+                    localStorage.setItem(STORE.items, JSON.stringify(st.i || []));
+                    localStorage.setItem(STORE.owned, JSON.stringify(st.u || []));
+                }
+            } catch (e) { }
+            // 旧版本存的是逗号串，新版存 JSON 数组，两种都要能读
+            const rawHex = localStorage.getItem(STORE.hex);
+            if (rawHex) {
+                let arr = [];
+                try { arr = JSON.parse(rawHex); } catch (e) { arr = null; }
+                if (!Array.isArray(arr)) arr = rawHex.split(',').map(t => t.trim()).filter(Boolean);
+                selectedHexes = arr.filter(n => hexTierOf(n));
+                renderHexSelected();
+            }
+            renderHexTabs();
+            renderHexList();
+
+            const pop = localStorage.getItem(STORE.pop);
+            if (pop) document.getElementById('targetPop').value = pop;
+
+            const savedOwned = loadJSON(STORE.owned, []);
+            if (Array.isArray(savedOwned)) {
+                ownedUnits = savedOwned.filter(n => db.some(c => c.name === n));
+                if (ownedUnits.length) updateOwnedUI();
+            }
+
+            const savedItems = loadJSON(STORE.items, []);
+            if (Array.isArray(savedItems)) {
+                ownedItems = savedItems.filter(n => EQUIP_DB.finished[n] || EQUIP_DB.components[n]);
+                renderItemSelected();
+                renderItemTabs();
+            }
+
+            const savedFilters = loadJSON(STORE.filters, null);
+            if (savedFilters && typeof savedFilters === 'object') {
+                Object.assign(filters, savedFilters);
+                document.getElementById('compSearch').value = filters.q || '';
+                document.querySelectorAll('#tierChips .chip').forEach(c => {
+                    c.classList.toggle('is-on', c.dataset.tier === filters.tier);
+                });
+            }
+        }
+
+        function persistInputs() {
+            try {
+                localStorage.setItem(STORE.hex, JSON.stringify(selectedHexes));
+                localStorage.setItem(STORE.pop, document.getElementById('targetPop').value);
+            } catch (e) { }
+            saveJSON(STORE.owned, ownedUnits);
+            saveJSON(STORE.items, ownedItems);
+        }
+
+        function bindFilterEvents() {
+            const search = document.getElementById('compSearch');
+            search.addEventListener('input', () => {
+                filters.q = search.value.trim();
+                saveJSON(STORE.filters, filters);
+                applyFilters();
+            });
+
+            document.getElementById('tierChips').addEventListener('click', (e) => {
+                const chip = e.target.closest('.chip');
+                if (!chip) return;
+                filters.tier = chip.dataset.tier;
+                document.querySelectorAll('#tierChips .chip').forEach(c => c.classList.toggle('is-on', c === chip));
+                saveJSON(STORE.filters, filters);
+                applyFilters();
+            });
+
+            ['costFilter', 'traitFilter'].forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('change', () => {
+                    if (id === 'costFilter') filters.cost = el.value;
+                    else filters.trait = el.value;
+                    saveJSON(STORE.filters, filters);
+                    applyFilters();
+                });
+            });
+
+            const pop = document.getElementById('targetPop');
+            if (pop) pop.addEventListener('change', scheduleRefresh);
+        }
+
+        function renderPool() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            const poolDiv = document.getElementById('championPool');
+            poolDiv.innerHTML = '';
+            // 费用上限由数据决定：官方 S20 最高 5 费，换赛季不必再改这里
+            const maxCost = db.reduce((m, c) => Math.max(m, c.cost || 0), 1);
+            for (let cost = 1; cost <= maxCost; cost++) {
+                const champs = db.filter(c => c.cost === cost && c.name.includes(keyword));
+                if (champs.length === 0) continue;
+                const section = document.createElement('div');
+                section.innerHTML = `<div class="cost-title">${cost} 费卡</div>`;
+                const grid = document.createElement('div');
+                grid.className = "pool-grid";
+                champs.forEach(champ => {
+                    const isSelected = ownedUnits.includes(champ.name);
+                    const div = document.createElement('div');
+                    div.className = `pool-unit ${isSelected ? 'is-selected' : ''}`;
+                    div.onclick = () => { if (!isSelected) { ownedUnits.push(champ.name); persistInputs(); updateOwnedUI(); scheduleRefresh(); } };
+                    div.innerHTML = `
+                        <span class="pool-avatar cost-${champ.cost}"><img src="${champ.avatar}" alt="${champ.name}" loading="lazy"></span>
+                        <span class="pool-name" title="${champ.name}">${champ.name}</span>
+                    `;
+                    grid.appendChild(div);
+                });
+                section.appendChild(grid);
+                poolDiv.appendChild(section);
+            }
+        }
+
+        function updateOwnedUI() {
+            renderPool();
+            const area = document.getElementById('ownedArea');
+            area.innerHTML = '';
+            if (ownedUnits.length === 0) {
+                area.innerHTML = '<span class="owned-empty">点选下方弈子，加入你的核心牌。</span>';
+                return;
+            }
+            ownedUnits.forEach(name => {
+                const info = db.find(c => c.name === name);
+                if (!info) return;
+                const el = document.createElement('div');
+                el.className = "owned-unit";
+                el.title = `移除 ${name}`;
+                el.onclick = () => { ownedUnits = ownedUnits.filter(n => n !== name); persistInputs(); updateOwnedUI(); scheduleRefresh(); };
+                el.innerHTML = `
+                    <span class="owned-avatar cost-${info.cost}"><img src="${info.avatar}" alt="${name}"></span>
+                    <span class="owned-x">×</span>
+                `;
+                area.appendChild(el);
+            });
+        }
+
+        async function getRecommendations() {
+            persistInputs();
+            const resArea = document.getElementById('recommendResults');
+            resArea.innerHTML = '<div class="loading-state"><div class="bar"></div>算法集群推演中...</div>';
+            await refreshBySelection();
+        }
+
+        // ===== 站位图 =====
+        function boardHTML(comp) {
+            const b = comp.board_layout;
+            if (!b || !b.cells || !b.cells.length) return '';
+            const carry = comp.main_carry, tank = comp.main_tank;
+            const rows = b.cells.map(row => row.map(name => {
+                if (!name) return '<div class="board-cell"></div>';
+                const info = db.find(c => c.name === name) || {};
+                const cls = name === carry ? ' is-carry' : (name === tank ? ' is-tank' : '');
+                return `<div class="board-cell is-filled${cls}" title="${name}">` +
+                       `<img src="${info.avatar || FALLBACK_IMG}" alt="${name}" loading="lazy"></div>`;
+            }).join('')).join('');
+            return `
+                <div class="extra-head"><span class="dot"></span>站位示意</div>
+                <div class="board-grid">${rows}</div>
+                <div class="board-row-label"><span>↑ 前排</span><span>后排 ↓</span></div>
+                <div class="board-row-label" style="margin-top:3px"><span>${b.note || ''}</span></div>
+                ${b.bench && b.bench.length ? `<div class="board-row-label bench-label"><span>替补（超编）：${b.bench.join('、')}</span></div>` : ''}
+            `;
+        }
+
+        // ===== 装备运用 =====
+        const SLOT_ST = {
+            have: ['有', 'is-have'], swap: ['替', 'is-swap'],
+            alt: ['临', 'is-alt'], need: ['缺', 'is-need']
+        };
+        function itemPlanHTML(comp) {
+            const p = comp.item_plan;
+            if (!p || !p.lanes) return '';
+            const head = `<div class="extra-head"><span class="dot"></span>装备运用${
+                p.owned && p.owned.length ? `（你已选 ${p.owned.length} 件）` : ''}</div>`;
+            const lanes = p.lanes.map(lane => {
+                if (!lane.slots || !lane.slots.length) return '';
+                const s = lane.slots.reduce((acc, x) => { acc[x.status] = (acc[x.status] || 0) + 1; return acc; }, {});
+                const stat = `${s.have || 0} 有 / ${s.swap || 0} 替 / ${s.alt || 0} 临 / ${s.need || 0} 缺`;
+                const slots = lane.slots.map(slot => {
+                    const [label, cls] = SLOT_ST[slot.status] || ['—', ''];
+                    let why = '';
+                    if (slot.status === 'have') why = slot.why || '直接上';
+                    else if (slot.status === 'swap') why = `用 <b>${slot.use}</b> 顶（${slot.why || '同类'}）`;
+                    else if (slot.status === 'alt') why = `可临时用 <b>${slot.use}</b>（${slot.why || '同类'}）`;
+                    else if (slot.status === 'need') why = slot.hint ? `要找：${slot.hint}` : '暂时没有合适的';
+                    else why = '手上没有合适的';
+                    const target = slot.status === 'have' ? slot.target : `<b>${slot.target}</b>`;
+                    return `<li class="plan-slot ${cls}"><span class="st">${label}</span>` +
+                           `<span>${target}<span class="why"> — ${why}</span></span></li>`;
+                }).join('');
+                const roleCn = lane.role === 'carry' ? '主C' : '主坦';
+                return `<div class="plan-lane">
+                        <div class="plan-head">
+                            <span class="plan-role ${lane.role}">${roleCn}</span>
+                            <b>${lane.unit || '—'}</b>
+                            <span class="plan-stat">${stat}</span>
+                        </div>
+                        <ul class="plan-slots">${slots}</ul>
+                    </div>`;
+            }).join('');
+            const combo = (p.combine || []).length
+                ? `<div class="plan-combine">散件可合：` + p.combine.slice(0, 4).map(c =>
+                    `<b>${c.result}</b>（${c.from.join('+')}）${c.verdict === 'target' ? ' ✓ 正是要的' : c.verdict === 'used' ? ' ✓ 已用于替代' : ''}`
+                  ).join('　') + '</div>'
+                : '';
+            const hint = (!p.owned || !p.owned.length)
+                ? `<div class="plan-empty">左侧「已有装备」勾上你手上的成装或散件，这里会逐位给出：直接上哪件、用哪件顶替、还差什么配方。</div>`
+                : '';
+            return head + (hint || lanes + combo);
+        }
+
+        function hitsHTML(comp) {
+            const hx = comp.hex_hits || [], un = comp.unit_hits || [];
+            if (!hx.length && !un.length) return '';
+            return `<div class="hit-row">命中` +
+                hx.map(x => `<span class="hit-chip hx">${x}</span>`).join('') +
+                un.map(x => `<span class="hit-chip un">${x}</span>`).join('') +
+                `</div>`;
+        }
+
+        // ===== 羁绊层数 · 奖励（真实伤害 / 高能流行）=====
+        function tierRowHTML(t, cur, mode) {
+            const on = String(t.count) === String(cur);
+            const off = !on && cur && Number(t.count) > Number(cur);
+            const cells = [];
+            if (mode === 'heat') {
+                const parts = [];
+                if (t.hp) parts.push(`+${t.hp} 生命`);
+                if (t.attack_speed) parts.push(`+${t.attack_speed}% 攻速`);
+                if (t.heat_mult && t.heat_mult !== 1) parts.push(`热度 ×${t.heat_mult}`);
+                cells.push(parts.join(' · '));
+                if (t.example && t.example.per_unit) {
+                    const pu = t.example.per_unit;
+                    cells.push(`单个弈子每回合约 ${pu['3']} 热度（3★）`);
+                }
+            } else {
+                const parts = [];
+                if (t.true_damage_pct) parts.push(`${t.true_damage_pct}% 额外真实伤害`);
+                if (t.win_gain) parts.push(`胜：${t.win_gain}`);
+                if (t.lose_gain) parts.push(`败：${t.lose_gain}`);
+                if (t.win_penalty_pct) parts.push(`胜后失去 ${t.win_penalty_pct}%`);
+                if (t.per_round_heal) parts.push(`每回合治疗 ${t.per_round_heal} 生命 + ${t.per_round_xp} 经验`);
+                cells.push(parts.join('；'));
+                if (t.example && t.example.win) {
+                    cells.push(`例：本回合击杀 ${t.example.win.kills} 且获胜 → +${t.example.win.value} ${mode === 'clout' ? '珠光贵气' : ''}`);
+                }
+            }
+            return `<tr class="${on ? 'is-cur' : (off ? 'is-off' : '')}">` +
+                `<td>${t.count} 层</td><td>${cells.join('<br>')}</td></tr>`;
+        }
+
+        // 每档奖励清单：高能流行按「热力值阈值」一行一档，真实伤害按「层数 → 概率 → 物品」
+        function rewardLadderHTML(r) {
+            const rw = r.rewards;
+            if (!rw || !rw.tiers || !rw.tiers.length) return '';
+            const items = arr => arr.map(x => `<span class="rw-item">${x}</span>`).join('');
+            let head, body;
+            if (rw.kind === 'threshold') {
+                head = '<th>热力值</th><th>该档奖励</th>';
+                body = rw.tiers.map(t =>
+                    `<tr><td class="rw-layer">${t.layer}</td><td>${items(t.rows[0].items)}</td></tr>`
+                ).join('');
+            } else {
+                head = '<th>珠光贵气</th><th>概率</th><th>该行奖励</th>';
+                body = rw.tiers.map(t => t.rows.map((row, i) =>
+                    '<tr>' +
+                    (i === 0
+                        ? `<td class="rw-layer" rowspan="${t.rows.length}">${t.layer}${t.truncated ? '<span class="rw-cut">截断</span>' : ''}</td>`
+                        : '') +
+                    `<td class="rw-pct">${row.pct == null ? '—' : row.pct + '%'}</td>` +
+                    `<td>${items(row.items)}</td></tr>`
+                ).join('')).join('');
+            }
+            const cap = rw.kind === 'threshold' ? '热力值阈值 → 奖励' : '珠光贵气层数 → 概率奖励';
+            const miss = (rw.missing && rw.missing.length)
+                ? `<p class="rw-miss">原图未收录 ${rw.missing.join(' / ')} 层（图在此处截断，未做补写）</p>`
+                : '';
+            return `<div class="rw-cap">${cap}</div>` +
+                `<div class="rw-wrap"><table class="rw-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` +
+                miss;
+        }
+
+        function traitRewardsHTML(comp) {
+            const list = comp.trait_rewards || [];
+            if (!list.length) return '';
+            const blocks = list.map(r => {
+                const mode = r.mode;
+                const unit = r.unit || '';
+                const state = r.active
+                    ? `${r.layer} 层已激活`
+                    : `${r.layer} 层未到档（最低 ${Math.min(...(r.breakpoints || [r.layer]))} 层）`;
+                const head = `<div class="reward-meta">` +
+                    `<span class="trait-chip ${r.active ? 'is-on' : ''}">${r.name} ${r.layer ?? ''} 层</span>` +
+                    `<span class="reward-cur">${state}` +
+                    (mode === 'heat' && r.tiers && r.layer
+                        ? ` · 本层热度倍率 <b>×${(r.tiers.find(t => String(t.count) === String(r.layer)) || {}).heat_mult || 1}</b>`
+                        : '') +
+                    `</span></div>`;
+                const rows = (r.tiers || []).map(t => tierRowHTML(t, r.layer, mode)).join('');
+                const table = `<table class="tier-table"><thead><tr><th>层数</th><th>官方效果</th></tr></thead><tbody>${rows}</tbody></table>`;
+                const notes = [];
+                if (mode === 'heat' && r.gain) {
+                    const s = r.gain.by_star || {};
+                    const ladder = [s['1'], s['2'], s['3'], r.gain.special_star].filter(v => v != null).join('/');
+                    notes.push(`<b>热度来源</b>：每个【${r.name}】弈子按星级 ${ladder}（官方原文四档），每次参与击杀 +${r.gain.per_kill}；羁绊层级越高热度越多。你每到达一个新的【热度】等级就会拿到一次奖励。`);
+                }
+                if (mode === 'clout') {
+                    notes.push(`<b>珠光贵气</b>：` +
+                        (r.sides ? `A 面：${r.sides.A}；B 面：${r.sides.B}。` : '') +
+                        (r.cashout_every ? `每过 ${r.cashout_every} 个回合可选择「兑换为奖励」或「继续打榜累积」。` : ''));
+                }
+                notes.push(mode === 'heat'
+                    ? '官方只写了「你每到达一个新的【热度】等级就会获得奖励」，没有列出物品；下面这份清单来自你提供的阈值文本，逐档照抄。'
+                    : '每档按概率抽 1 行，同一行里的多个物品会一起给；清单来自你提供的《真实伤害奖励总览》图。');
+                return `<div class="reward-item">${head}${table}${rewardLadderHTML(r)}<p class="reward-note">${notes.join('<br>')}</p></div>`;
+            }).join('');
+            return `<div class="reward-block">
+                <div class="extra-head"><span class="dot"></span>羁绊层数 · 奖励</div>
+                ${blocks}
+            </div>`;
+        }
+
+        function tierClass(tier) {
+            if (tier === 'T0') return 'tier-t0';
+            if (tier === 'T0.5') return 'tier-t05';
+            if (tier === 'T1') return 'tier-t1';
+            if (tier === 'T2') return 'tier-t2';
+            return 'tier-other';
+        }
+
+        // 核心渲染器：生成圆形头像 + 微缩装备堆叠
+        function generateHeroUI(name, isCarry, carryItems, isTank, tankItems, isOwned) {
+            const info = db.find(c => c.name === name);
+            if (!info) return '';
+
+            let itemsHtml = '';
+            const equipped = isCarry ? (carryItems || []) : (isTank ? (tankItems || []) : []);
+            if (equipped.length > 0) {
+                const imgs = equipped.map(item => itemsDB[item] ? `<img src="${itemsDB[item].icon}" alt="${item}" title="${item}">` : '').join('');
+                itemsHtml = `<div class="hero-items">${imgs}</div>`;
+            }
+
+            return `
+                <div class="hero-unit" title="${name}">
+                    <div class="hero-avatar-wrap">
+                        ${!isOwned ? '<span class="badge-add">补</span>' : ''}
+                        <span class="hero-avatar cost-${info.cost} ${!isOwned ? 'is-missing' : ''}">
+                            <img src="${info.avatar}" alt="${name}" loading="lazy">
+                        </span>
+                        ${itemsHtml}
+                    </div>
+                    <span class="hero-name">${name}</span>
+                </div>
+            `;
+        }
+
+        function renderUnifiedResults(templates, flexComps) {
+            const area = document.getElementById('recommendResults');
+            area.innerHTML = '';
+
+            if (templates.length > 0) {
+                const isMatch = matchState.active;
+                area.innerHTML += `<div class="result-section-label${isMatch ? ' is-match' : ''}">` +
+                    (isMatch ? `与你的选择对应` : `大数据版本模板匹配`) +
+                    ` <span>${templates.length}</span></div>`;
+                templates.forEach(comp => {
+                    const card = document.createElement('article');
+                    card.className = "comp-card";
+
+                    const heroesHtml = comp.core_units.map(name => {
+                        return generateHeroUI(
+                            name,
+                            name === comp.main_carry, comp.main_carry_items,
+                            name === comp.main_tank, comp.main_tank_items,
+                            ownedUnits.includes(name)
+                        );
+                    }).join('');
+
+                    const traitsHtml = (comp.traits || []).map(t =>
+                        `<span class="trait-chip">${t}</span>`
+                    ).join('');
+
+                    const scoreHtml = comp.fit_score
+                        ? `${comp.fit_score}<span>分</span>`
+                        : `META<span>模板</span>`;
+                    card.innerHTML = `
+                        <div class="comp-top">
+                            <div class="comp-heading">
+                                <span class="tier-badge ${tierClass(comp.tier)}">${comp.tier || '—'}</span>
+                                <h3 class="comp-title">${comp.comp_name}</h3>
+                            </div>
+                            <div class="comp-tools">
+                                <button type="button" class="tool-btn" data-act="copy" title="复制这套阵容"><span class="t">复制</span></button>
+                                <button type="button" class="tool-btn" data-act="download" title="下载为 txt"><span class="t">下载</span></button>
+                            </div>
+                            <div class="comp-score ${comp.fit_score ? '' : 'is-meta'}">${scoreHtml}</div>
+                        </div>
+                        ${comp.fit_score ? `<div class="fit-bar" title="命中分 ${comp.fit_score}（相对分值，非官方数值）"><i style="width:${Math.min(100, comp.fit_score)}%"></i></div>` : ''}
+                        <div class="hero-row">${heroesHtml}</div>
+                        ${hitsHTML(comp)}
+                        ${traitRewardsHTML(comp)}
+                        <div class="comp-extra">
+                            <div class="extra-block">${boardHTML(comp)}</div>
+                            <div class="extra-block">${itemPlanHTML(comp)}</div>
+                        </div>
+                        <div class="comp-notes">
+                            <div class="trait-row">${traitsHtml}</div>
+                            <p class="note-line"><b>站位</b><span>${comp.positioning || '暂无'}</span></p>
+                            <p class="note-line"><b>运营</b><span>${comp.gameplay || '暂无'}<em class="note-src">人工经验值 · 非官方数值；阶段口径见「过渡推演」时间轴标注</em></span></p>
+                        </div>
+                    `;
+                    card.querySelectorAll('[data-act]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            if (btn.dataset.act === 'copy') copyComp(comp, btn);
+                            else downloadComp(comp);
+                        });
+                    });
+                    area.appendChild(card);
+                });
+            }
+
+            if (flexComps.length > 0) {
+                area.innerHTML += `<div class="result-section-label" style="margin-top:18px">AI 引擎自创推演 <span>${flexComps.length}</span></div>`;
+                flexComps.forEach((comp, idx) => {
+                    const card = document.createElement('article');
+                    card.className = "comp-card is-flex";
+
+                    const heroesHtml = comp.core_units.map(name => {
+                        return generateHeroUI(name, false, [], false, [], ownedUnits.includes(name));
+                    }).join('');
+
+                    let detailsHTML = Object.entries(comp.details).map(([trait]) =>
+                        `<span>${trait}</span>`
+                    ).join('');
+
+                    card.innerHTML = `
+                        <div class="comp-top">
+                            <div class="comp-heading">
+                                <span class="tier-badge tier-other">AI</span>
+                                <h3 class="comp-title">${comp.comp_name} <span style="font-family:'IBM Plex Mono',monospace;font-size: 12px;color:var(--text-3)">#${idx + 1}</span></h3>
+                            </div>
+                            <div class="comp-score">${comp.score}<span>算力</span></div>
+                        </div>
+                        <div class="flex-details">${detailsHTML}</div>
+                        ${comp.fit_score ? `<div class="fit-bar" title="命中分 ${comp.fit_score}（相对分值，非官方数值）"><i style="width:${Math.min(100, comp.fit_score)}%"></i></div>` : ''}
+                        <div class="hero-row">${heroesHtml}</div>
+                    `;
+                    area.appendChild(card);
+                });
+            }
+
+            if (templates.length === 0 && flexComps.length === 0) {
+                area.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-disc" aria-hidden="true"></div>
+                        <p>没有找到匹配阵容。<br>试试减少核心牌，或换一组海克斯。</p>
+                        <span class="hint">NO MATCH / ADJUST INPUT</span>
+                    </div>
+                `;
+            }
+        }
+
+        // 页面打开即展示全部 19.19.1 阵容，不再依赖先输入海克斯或弈子
+        async function loadAllComps() {
+            try {
+                // 带上已选装备，默认列表也能直接给出「这套怎么调」
+                const qs = ownedItems.length ? '?items=' + encodeURIComponent(ownedItems.join(',')) : '';
+                const res = await fetch('/api/comps' + qs);
+                const data = await res.json();
+                if (data.status === 'success') {
+                    allComps = data.data;
+                    matchState = { active: false, templates: [], flex: [] };
+                    document.getElementById('compCount').textContent = allComps.length;
+                    buildFilterOptions();
+                    applyFilters();
+                }
+            } catch (e) {
+                document.getElementById('recommendResults').innerHTML =
+                    `<div class="error-state">阵容加载失败：${e.message}</div>`;
+            }
+        }
+
+        // 羁绊名去掉尾部人数（「高能流行5」→「高能流行」）
+        function traitBaseName(entry) {
+            return String(entry).replace(/\d+$/, '');
+        }
+
+        function buildFilterOptions() {
+            const costs = new Set();
+            allComps.forEach(c => (c.core_units || []).forEach(u => {
+                const info = db.find(x => x.name === u);
+                if (info) costs.add(info.cost);
+            }));
+            const costSel = document.getElementById('costFilter');
+            costSel.innerHTML = '<option value="ALL">全部费用</option>' +
+                [...costs].sort((a, b) => a - b)
+                    .map(c => `<option value="${c}">${c} 费核心</option>`).join('');
+            costSel.value = filters.cost || 'ALL';
+
+            const traits = new Set();
+            allComps.forEach(c => (c.traits || []).forEach(t => traits.add(traitBaseName(t))));
+            const traitSel = document.getElementById('traitFilter');
+            traitSel.innerHTML = '<option value="ALL">全部羁绊</option>' +
+                [...traits].sort((a, b) => a.localeCompare(b, 'zh'))
+                    .map(t => `<option value="${t}">${t}</option>`).join('');
+            traitSel.value = filters.trait || 'ALL';
+        }
+
+        function applyFilters() {
+            // 左侧有选择时筛「对应结果」，否则筛全库
+            const source = matchState.active && matchState.templates.length ? matchState.templates : allComps;
+            if (!source.length) return;
+            const q = filters.q.toLowerCase();
+            const list = source.filter(comp => {
+                if (filters.tier !== 'ALL' && comp.tier !== filters.tier) return false;
+                if (filters.trait !== 'ALL') {
+                    const names = (comp.traits || []).map(traitBaseName);
+                    if (!names.includes(filters.trait)) return false;
+                }
+                if (filters.cost !== 'ALL') {
+                    const hit = (comp.core_units || []).some(u => {
+                        const info = db.find(x => x.name === u);
+                        return info && String(info.cost) === String(filters.cost);
+                    });
+                    if (!hit) return false;
+                }
+                if (q) {
+                    const hay = [comp.comp_name, comp.main_carry, comp.main_tank, ...(comp.core_units || []), ...(comp.traits || [])]
+                        .join(' ').toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const counter = document.getElementById('filterCount');
+            if (counter) {
+                counter.innerHTML = matchState.active
+                    ? `<b>${list.length}</b> / ${matchState.templates.length} 套对应`
+                    : `<b>${list.length}</b> / ${allComps.length} 套`;
+            }
+
+            if (list.length === 0) {
+                document.getElementById('recommendResults').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-disc" aria-hidden="true"></div>
+                        <p>这个筛选条件下没有阵容。<br>试试放宽梯队或清空搜索词。</p>
+                        <span class="hint">NO MATCH / RESET FILTERS</span>
+                    </div>`;
+                return;
+            }
+            renderUnifiedResults(list, matchState.active ? matchState.flex : []);
+        }
+
+        // ===== 阵容导出：纯文本 / Markdown 下载，零外部依赖 =====
+        function compToText(comp) {
+            const lines = [];
+            lines.push(`${comp.comp_name}（${comp.tier || 'META'}）`);
+            lines.push(`主C：${comp.main_carry || '未标注'}　装备：${(comp.main_carry_items || []).join(' / ') || '未标注'}`);
+            lines.push(`主坦：${comp.main_tank || '未标注'}　装备：${(comp.main_tank_items || []).join(' / ') || '未标注'}`);
+            lines.push(`核心棋子：${(comp.core_units || []).join('、')}`);
+            lines.push(`羁绊：${(comp.traits || []).join('、')}`);
+            lines.push(`站位：${comp.positioning || '暂无'}`);
+            // 站位图按排输出，方便照着摆
+            const b = comp.board_layout;
+            if (b && b.cells && b.cells.length) {
+                b.cells.forEach((row, i) => {
+                    const names = row.filter(Boolean);
+                    lines.push(`  ${['第一排（前）', '第二排', '第三排', '第四排（后）'][i] || `第${i + 1}排`}：${names.join('、') || '空'}`);
+                });
+                if (b.bench && b.bench.length) lines.push(`  替补（超编）：${b.bench.join('、')}`);
+            }
+            // 装备运用：只有手上选了装备才有意义
+            const p = comp.item_plan;
+            if (p && p.owned && p.owned.length) {
+                lines.push(`已有装备：${p.owned.join('、')}`);
+                (p.lanes || []).forEach(lane => {
+                    const roleCn = lane.role === 'carry' ? '主C' : '主坦';
+                    (lane.slots || []).forEach(slot => {
+                        if (slot.status === 'have') lines.push(`  ${roleCn} ${lane.unit}：${slot.target} ✓ 已有`);
+                        else if (slot.status === 'swap') lines.push(`  ${roleCn} ${lane.unit}：${slot.target} → 用 ${slot.use} 顶（${slot.why || '同类'}）`);
+                        else if (slot.status === 'alt') lines.push(`  ${roleCn} ${lane.unit}：${slot.target} → 临时用 ${slot.use}（${slot.why || '同类'}）`);
+                        else lines.push(`  ${roleCn} ${lane.unit}：${slot.target} ✗ 还需 ${slot.hint || '另找'}`);
+                    });
+                });
+                if ((p.combine || []).length) {
+                    lines.push(`散件可合：${p.combine.map(c => `${c.result}(${c.from.join('+')})`).join('、')}`);
+                }
+            }
+            lines.push(`运营：${comp.gameplay || '暂无'}`);
+            lines.push('运营口径：人工经验值（非官方数值）；阶段口径见「过渡推演」时间轴标注。');
+            // 羁绊层数：只导出带层数机制的羁绊
+            (comp.trait_rewards || []).forEach(r => {
+                lines.push(`【${r.name}】当前 ${r.layer} 层${r.active ? '（已激活）' : '（未到档）'}`);
+                (r.tiers || []).forEach(t => {
+                    if (r.mode === 'heat') {
+                        const bits = [];
+                        if (t.hp) bits.push(`+${t.hp} 生命`);
+                        if (t.attack_speed) bits.push(`+${t.attack_speed}% 攻速`);
+                        if (t.heat_mult && t.heat_mult !== 1) bits.push(`热度×${t.heat_mult}`);
+                        lines.push(`  ${t.count} 层：${bits.join('、')}`);
+                    } else {
+                        const bits = [];
+                        if (t.true_damage_pct) bits.push(`${t.true_damage_pct}% 真实伤害`);
+                        if (t.win_gain) bits.push(`胜 ${t.win_gain}`);
+                        if (t.lose_gain) bits.push(`败 ${t.lose_gain}`);
+                        if (t.per_round_heal) bits.push(`每回合治疗 ${t.per_round_heal} 生命 + ${t.per_round_xp} 经验`);
+                        lines.push(`  ${t.count} 层：${bits.join('；')}`);
+                    }
+                });
+                const rw = r.rewards;
+                if (rw && rw.tiers && rw.tiers.length) {
+                    if (rw.kind === 'threshold') {
+                        lines.push(`  热力值奖励：${rw.tiers.map(t => `${t.layer}=${t.rows[0].items.join('+')}`).join('，')}`);
+                    } else {
+                        rw.tiers.forEach(t => {
+                            lines.push(`  ${t.layer} 层${t.truncated ? '（原图截断）' : ''}：` +
+                                t.rows.map(row => `${row.pct == null ? '—' : row.pct + '%'}→${row.items.join('+')}`).join('；'));
+                        });
+                        if (rw.missing && rw.missing.length) {
+                            lines.push(`  原图未收录：${rw.missing.join('/')} 层`);
+                        }
+                    }
+                }
+            });
+            lines.push(`数据版本：19.19.1 / S20 · 弈枢 PIVOT（阵容与运营文案为人工经验值，非官方数值）`);
+            return lines.join('\n');
+        }
+
+        function flashDone(btn) {
+            btn.classList.add('is-done');
+            const label = btn.querySelector('span.t');
+            const old = label ? label.textContent : '';
+            if (label) label.textContent = '已复制';
+            setTimeout(() => {
+                btn.classList.remove('is-done');
+                if (label) label.textContent = old;
+            }, 1400);
+        }
+
+        async function copyComp(comp, btn) {
+            const text = compToText(comp);
+            try {
+                await navigator.clipboard.writeText(text);
+                flashDone(btn);
+            } catch (e) {
+                // 剪贴板不可用时退回 execCommand
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); flashDone(btn); } catch (err) { alert('复制失败，请手动选中文本'); }
+                document.body.removeChild(ta);
+            }
+        }
+
+        function downloadComp(comp) {
+            const blob = new Blob([compToText(comp)], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${comp.comp_name.replace(/[\\/:*?"<>|]/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+    </script>
+    <script>
+        (function () {
+            var btn = document.getElementById('themeToggle');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            function syncMeta(theme) {
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0d0e' : '#111315');
+            }
+            syncMeta(document.documentElement.dataset.theme);
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                try { localStorage.setItem('joc17-theme', next); } catch (e) { }
+                syncMeta(next);
+            });
+        })();
+
+        // 页头概览数字跟随阵容库，避免与 /api/comps 结果打架
+        (async function syncHeaderStats() {
+            try {
+                const res = await fetch('/api/config');
+                const json = await res.json();
+                if (json.status !== 'success') return;
+                const { stats } = json.data;
+                const sub = document.getElementById('subComps');
+                if (sub) sub.textContent = stats.comps;
+                document.querySelectorAll('[data-tier]').forEach(el => {
+                    if (el.tagName !== 'I') return;
+                    const v = (stats.tiers || {})[el.dataset.tier];
+                    if (v !== undefined) el.textContent = v;
+                });
+            } catch (e) { }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="弈枢 PIVOT — 猫头图形标">
+  <title>弈枢 PIVOT — 猫头图形标</title>
+  <desc>圆润猫头 + 大三角耳，16px 仍可辨；双眼挖空，鼻为亮绿三角，即「枢」。</desc>
+
+  <defs>
+    <!-- 遮罩：白=可见、黑=挖空。眼睛用黑矩形挖出来。 -->
+    <mask id="catMask">
+      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">
+        <path d="M100 48 C142 48 162 70 162 102 C162 138 134 166 100 166 C66 166 38 138 38 102 C38 70 58 48 100 48 Z" stroke="none"/>
+        <path d="M50 64 L34 14 L96 49 Z"/>
+        <path d="M150 64 L166 14 L104 49 Z"/>
+      </g>
+      <g fill="#000000">
+        <rect x="67" y="92" width="17" height="17" transform="rotate(45 75.5 100.5)"/>
+        <rect x="116" y="92" width="17" height="17" transform="rotate(45 124.5 100.5)"/>
+      </g>
+    </mask>
+  </defs>
+
+  <rect width="200" height="200" fill="#111315" mask="url(#catMask)"/>
+  <path fill="#D9FF43" d="M89 123 L111 123 L100 138 Z"/>
+</svg>

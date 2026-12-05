@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "date": "2026-12-05",
+    "goal": "统一阵容运营文案与过渡时间轴的阶段口径；原运营目标「阵容推荐 + 运营过渡」保持不变",
+    "goal_en": "Align pacing vocabulary between comp text and the transition timeline; the original goal (comp recommendation + transition planning) is unchanged",
+    "source": "transition.html PACING（启发式）+ meta_comps.json gameplay（28 套人工撰写）",
+    "authority": "非官方经验值 / heuristic, not official game data",
+    "scope": "只新增口径映射，不改写 meta_comps.json 原文；任何文案改写需人工确认后单独执行",
+    "measured": {
+      "comps_total": 28,
+      "comps_with_exact_stage_code": 16,
+      "comps_with_vague_stage_words": 12,
+      "gameplay_length_min": 54,
+      "gameplay_length_median": 85,
+      "gameplay_length_max": 114,
+      "timeline_stages": 5,
+      "alias_total": 39,
+      "unmapped_comps": 0
+    }
+  },
+  "stages": [
+    {
+      "code": "2-1",
+      "pop": 4,
+      "act": "先凑小羁绊，保住血量",
+      "aliases": [
+        "2阶段",
+        "开局",
+        "前期",
+        "选秀前",
+        "2-2",
+        "2-3",
+        "2-4",
+        "2-5",
+        "2-6"
+      ]
+    },
+    {
+      "code": "3-2",
+      "pop": 6,
+      "act": "补前排与功能牌",
+      "aliases": [
+        "3阶段",
+        "中期",
+        "卡利息",
+        "慢D",
+        "3-1",
+        "3-3",
+        "5级",
+        "6级"
+      ]
+    },
+    {
+      "code": "4-1",
+      "pop": 7,
+      "act": "搜主 C，锁住阵型",
+      "aliases": [
+        "4阶段前期",
+        "上7",
+        "7级"
+      ]
+    },
+    {
+      "code": "4-5",
+      "pop": 8,
+      "act": "补齐高费核心",
+      "aliases": [
+        "4阶段",
+        "上8",
+        "8级",
+        "8人口",
+        "4-2",
+        "4-3",
+        "4-4",
+        "4-6"
+      ]
+    },
+    {
+      "code": "5-1",
+      "pop": 9,
+      "act": "挂 5 费或开高羁绊",
+      "aliases": [
+        "5阶段",
+        "上9",
+        "9级",
+        "9人口",
+        "5-2",
+        "5-3"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "alias": "4-2",
+      "found_in": "meta_comps.json gameplay（部分阵容写「4-2 拉 8」）",
+      "timeline_says": "8 人口对应 4-5",
+      "why": "两套人工内容各自成文，没有共同阶段字典",
+      "options": [
+        "把 4-2 登记为 4-5 的别名，保持 5 阶段结构（推荐，改动最小）",
+        "把 4-2 新增为独立阶段，时间轴从 5 段扩到 6 段（需重做全部高亮逻辑）"
+      ],
+      "recommended": 0,
+      "resolved": true,
+      "resolution": "已按推荐项 0 落地：4-2 登记为 4-5 的别名，时间轴保持 5 阶段；ship it 视为人工确认。"
+    }
+  ],
+  "render_rules": {
+    "timeline_source": "ops_pacing.json → transition.html 的 PACING 常量",
+    "comp_gameplay": "保留 gameplay 原文；渲染时按 aliases 追加阶段锚点，不改字段值",
+    "disclaimer": "通用升级节奏为经验参考，非官方数值（transition.html 已有 .tl-note，推荐页需补同款提示）",
+    "no_auto_rewrite": true,
+    "alias_match": "长别名优先（4阶段前期 先于 4阶段），避免短词抢先命中",
+    "level_aliases_note": "5级 / 6级 为 D 牌等级锚点，按最接近的标准阶段近似映射，非人口数值",
+    "single_source": "transition.html 的 PACING / STAGE_ALIASES 由本文件生成；_final_check.py 逐字段比对"
+  },
+  "acceptance": [
+    "28 套 gameplay 中 16 套精确标记与 12 套模糊标记都能映射到 5 个标准阶段，未命中数为 0",
+    "同一人口值在文案与时间轴中只对应一个阶段码",
+    "推荐页与过渡页均显示「非官方经验值」提示",
+    "meta_comps.json 的 gameplay 字段字节级未改动"
+  ]
+}

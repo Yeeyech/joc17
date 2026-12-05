@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-label="弈枢 PIVOT 横版组合标">
+  <title>弈枢 PIVOT — 横版组合标</title>
+
+  <g transform="translate(14,22) scale(0.86)">
+    <path fill="#111315" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"/>
+    <path fill="#D9FF43" d="M100 70 L130 100 L100 130 L70 100 Z"/>
+  </g>
+
+  <text x="200" y="112"
+        font-family="'Arial Black','Helvetica Neue',Arial,Helvetica,sans-serif"
+        font-size="92" font-weight="900" letter-spacing="-2"
+        fill="#111315">PIVOT</text>
+
+  <text x="204" y="158"
+        font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif"
+        font-size="30" font-weight="700" letter-spacing="15"
+        fill="#111315" fill-opacity="0.55">弈枢</text>
+</svg>

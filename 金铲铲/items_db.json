@@ -1,0 +1,275 @@
+{
+  "无尽之刃": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "海克斯科技枪刃": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2003.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png"
+    ]
+  },
+  "朔极之矛": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png"
+    ]
+  },
+  "夜之锋刃": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png"
+    ]
+  },
+  "汲取剑": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png"
+    ]
+  },
+  "斯特拉克的挑战护手": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+    ]
+  },
+  "红霸符": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png"
+    ]
+  },
+  "鬼索的狂暴之刃": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png"
+    ]
+  },
+  "虚空之杖": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png"
+    ]
+  },
+  "泰坦的坚决": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png"
+    ]
+  },
+  "海妖之怒": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png"
+    ]
+  },
+  "纳什之牙": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/nashorstooth.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+    ]
+  },
+  "班克斯的魔法帽": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png"
+    ]
+  },
+  "大天使之杖": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png"
+    ]
+  },
+  "冕卫": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png"
+    ]
+  },
+  "离子火花": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2019.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png"
+    ]
+  },
+  "莫雷洛秘典": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+    ]
+  },
+  "蓝霸符": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png"
+    ]
+  },
+  "圣盾使的誓约": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png"
+    ]
+  },
+  "适应性头盔": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png"
+    ]
+  },
+  "振奋盔甲": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+    ]
+  },
+  "棘刺背心": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2054.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png"
+    ]
+  },
+  "石像鬼石板甲": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png"
+    ]
+  },
+  "日炎斗篷": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+    ]
+  },
+  "巨龙之爪": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2031.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png"
+    ]
+  },
+  "薄暮法袍": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+    ]
+  },
+  "狂徒铠甲": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+    ]
+  },
+  "金铲铲冠冕": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1008.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1008.png"
+    ]
+  },
+  "最后的轻语": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "珠光护手": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "正义之手": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "坚定之心": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/nightharvester.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "水银": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2041.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "强袭者的链枷": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/strikersflail.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "秘法手套": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+    ]
+  },
+  "锐利之刃": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png"
+    ]
+  },
+  "巨人捕手": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png"
+    ]
+  },
+  "金锅锅冠冕": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/tactician_s_shield.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/frying_pan.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/frying_pan.png"
+    ]
+  },
+  "金锅铲冠冕": {
+    "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/tactician_s_cape.png",
+    "recipe": [
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/frying_pan.png",
+      "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1008.png"
+    ]
+  }
+}

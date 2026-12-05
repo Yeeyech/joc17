@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>弈枢 PIVOT — 标识预览</title>
+<style>
+  :root { --ink:#111315; --paper:#f1ecdf; --lime:#d9ff43; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink);
+         font-family: 'PingFang SC','Microsoft YaHei',sans-serif; padding: 36px 40px 48px; }
+  h2 { font-size: 12px; font-weight: 700; letter-spacing: .2em;
+       opacity: .42; margin: 30px 0 12px; }
+  .row { display: flex; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .cap { font-size: 10px; opacity: .4; letter-spacing: .06em; }
+  .panel { background: var(--ink); border-radius: 14px; padding: 26px 34px;
+           display: flex; align-items: flex-end; gap: 34px; flex-wrap: wrap; }
+  .panel .cap { color: #fff; opacity: .45; }
+  img { display: block; }
+</style>
+</head>
+<body>
+
+  <h2>图形标 · 尺寸阶梯</h2>
+  <div class="row">
+    <div class="cell"><img src="pivot-mark.svg" width="200"><span class="cap">200</span></div>
+    <div class="cell"><img src="pivot-mark.svg" width="96"><span class="cap">96</span></div>
+    <div class="cell"><img src="pivot-mark.svg" width="64"><span class="cap">64</span></div>
+    <div class="cell"><img src="pivot-mark.svg" width="48"><span class="cap">48</span></div>
+    <div class="cell"><img src="pivot-mark.svg" width="32"><span class="cap">32</span></div>
+    <div class="cell"><img src="pivot-mark.svg" width="24"><span class="cap">24</span></div>
+    <div class="cell"><img src="pivot-mark.svg" width="16"><span class="cap">16</span></div>
+  </div>
+
+  <h2>横版组合标</h2>
+  <div class="row">
+    <img src="pivot-lockup.svg" width="400">
+    <img src="pivot-lockup-min.svg" width="240">
+  </div>
+
+  <h2>深底 / 应用图标</h2>
+  <div class="panel">
+    <div class="cell"><img src="pivot-mark-dark.svg" width="100"><span class="cap">深底</span></div>
+    <div class="cell"><img src="pivot-app-icon.svg" width="100"><span class="cap">应用图标</span></div>
+    <div class="cell"><img src="pivot-app-icon.svg" width="48"><span class="cap">48</span></div>
+    <div class="cell"><img src="pivot-app-icon.svg" width="32"><span class="cap">32</span></div>
+    <div class="cell"><img src="pivot-app-icon.svg" width="16"><span class="cap">16</span></div>
+  </div>
+
+  <h2>单色（浅底使用）</h2>
+  <div class="row" style="background:#fffdf6;border:1px solid rgba(17,19,21,.12);border-radius:14px;padding:24px 32px;">
+    <img src="pivot-mark-mono.svg" width="96">
+    <img src="pivot-mark-mono.svg" width="48">
+    <img src="pivot-mark-mono.svg" width="24">
+    <img src="pivot-mark-mono.svg" width="16">
+    <span class="cap">中心镂空，仅需一版黑</span>
+  </div>
+
+  <h2>导航栏实际尺寸</h2>
+  <div class="row" style="align-items:center;">
+    <img src="pivot-lockup.svg" height="30">
+    <img src="pivot-lockup-min.svg" height="30">
+    <img src="pivot-mark.svg" height="30">
+    <img src="pivot-app-icon.svg" height="30">
+  </div>
+
+</body>
+</html>

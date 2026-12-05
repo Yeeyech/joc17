@@ -1,0 +1,558 @@
+{
+  "_meta": {
+    "source": "https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.1-S20/race.js",
+    "version": "19.19.1",
+    "season": "S20",
+    "note": "层数效果 / 累积公式取自官方 desc2·prefix；每档奖励清单取自用户提供的高能流行阈值文本与《真实伤害奖励总览》图（后者在 100 层与 300 层处截断，缺失档位已显式标记）。"
+  },
+  "traits": {
+    "高能流行": {
+      "mode": "heat",
+      "unit": "热度",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "tiers": [
+        {
+          "count": 2,
+          "hp": 100,
+          "attack_speed": 10,
+          "heat_mult": 1.0,
+          "text": "+100【生命上限】+10%【攻击速度】",
+          "example": {
+            "desc": "按本层倍率，单个弈子每回合提供的热度",
+            "per_unit": {
+              "1": 3.0,
+              "2": 6.0,
+              "3": 12.0
+            },
+            "note": "每次参与击杀另 +1"
+          }
+        },
+        {
+          "count": 3,
+          "hp": 150,
+          "attack_speed": 15,
+          "heat_mult": 1.5,
+          "text": "+150【生命上限】+15%【攻击速度】1.5×【热度】",
+          "example": {
+            "desc": "按本层倍率，单个弈子每回合提供的热度",
+            "per_unit": {
+              "1": 4.5,
+              "2": 9.0,
+              "3": 18.0
+            },
+            "note": "每次参与击杀另 +1"
+          }
+        },
+        {
+          "count": 4,
+          "hp": 200,
+          "attack_speed": 20,
+          "heat_mult": 2.5,
+          "text": "+200【生命上限】+20%【攻击速度】2.5×【热度】",
+          "example": {
+            "desc": "按本层倍率，单个弈子每回合提供的热度",
+            "per_unit": {
+              "1": 7.5,
+              "2": 15.0,
+              "3": 30.0
+            },
+            "note": "每次参与击杀另 +1"
+          }
+        },
+        {
+          "count": 5,
+          "hp": 350,
+          "attack_speed": 33,
+          "heat_mult": 3.0,
+          "text": "+350【生命上限】+33%【攻击速度】3×【热度】",
+          "example": {
+            "desc": "按本层倍率，单个弈子每回合提供的热度",
+            "per_unit": {
+              "1": 9.0,
+              "2": 18.0,
+              "3": 36.0
+            },
+            "note": "每次参与击杀另 +1"
+          }
+        }
+      ],
+      "gain": {
+        "by_star": {
+          "1": 3,
+          "2": 6,
+          "3": 12
+        },
+        "special_star": 40,
+        "per_kill": 1
+      },
+      "prefix": "【高能流行】弈子获得生命值和攻击速度。玩家对战结束时：每个【高能流行】弈子基于其星级生成3/6/12/40【热度】，以及每次参与击杀+1【热度】。  你每次到达1个新的【热度】等级，就会获得特殊的奖励！羁绊层级越高，获得【热度】越多！",
+      "desc2": "(2)+100【生命上限】+10%【攻击速度】 |(3)+150【生命上限】+15%【攻击速度】1.5×【热度】 |(4)+200【生命上限】+20%【攻击速度】2.5×【热度】 |(5)+350【生命上限】+33%【攻击速度】3×【热度】",
+      "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_hyperpop.png",
+      "rewards": {
+        "kind": "threshold",
+        "unit": "热度",
+        "note": "达到该热力值阈值即可领取，每档只领一次；阈值按原文照抄。",
+        "source": "用户提供的「高能流行 16 档热力值阈值」清单",
+        "tiers": [
+          {
+            "layer": 50,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "1金币",
+                  "微型复制器"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 100,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "2金币",
+                  "次级复制器"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 200,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "3金币",
+                  "2星2费棋子"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 350,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "随机2费/3费弈子",
+                  "拆卸器"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 450,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "基础装备锻造器"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 600,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "9金币",
+                  "随机4费卡"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 750,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "散件×2",
+                  "窃贼手套"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 900,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "打捞术+重铸器",
+                  "小妮蔻"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 1050,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "成装锻造器",
+                  "4费卡"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 1300,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "4费+5费卡",
+                  "光明散件"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 1600,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "神器锻造器",
+                  "20金币"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 2050,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "随机5费×2",
+                  "光明装备"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 2500,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "羁绊纹章（法师/编舞师等）"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 2900,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "冠冕×1",
+                  "光明装备"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 3350,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "全员光装",
+                  "50金币"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 4100,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": null,
+                "items": [
+                  "三星5费卡或9个大妮蔻"
+                ]
+              }
+            ]
+          }
+        ],
+        "missing": []
+      }
+    },
+    "真实伤害": {
+      "mode": "clout",
+      "unit": "珠光贵气",
+      "breakpoints": [
+        3,
+        5
+      ],
+      "tiers": [
+        {
+          "count": 3,
+          "true_damage_pct": 18,
+          "win_gain": "2×战斗期间击杀数+15",
+          "lose_gain": "20+4×处于B面时的连败数",
+          "win_penalty_pct": 20,
+          "per_round_heal": null,
+          "per_round_xp": null,
+          "win_parts": {
+            "mult": 2,
+            "flat": 15
+          },
+          "lose_parts": {
+            "mult": 4,
+            "flat": 20
+          },
+          "text": "【真实伤害】成员造成18%额外真实伤害。如果你赢得了对战，获得2×战斗期间击杀数+15的【珠光贵气】。在失败后，获得20+4×处于B面时的连败数的【珠光贵气】。如果你胜利了，失去你的20%【珠光贵气】。",
+          "example": {
+            "win": {
+              "kills": 5,
+              "value": 25,
+              "formula": "2×5+15"
+            },
+            "lose": {
+              "losses": 2,
+              "value": 28,
+              "formula": "20+4×2"
+            }
+          }
+        },
+        {
+          "count": 5,
+          "true_damage_pct": 30,
+          "win_gain": "4×战斗期间击杀数+20",
+          "lose_gain": "",
+          "win_penalty_pct": null,
+          "per_round_heal": 2,
+          "per_round_xp": 2,
+          "win_parts": {
+            "mult": 4,
+            "flat": 20
+          },
+          "lose_parts": null,
+          "text": "30%真实伤害。如果赢得对战，获得4×战斗期间击杀数+20的【珠光贵气】。每回合战斗结束后，治疗2玩家生命值，并获得2经验值。",
+          "example": {
+            "win": {
+              "kills": 5,
+              "value": 40,
+              "formula": "4×5+20"
+            }
+          }
+        }
+      ],
+      "cashout_every": 4,
+      "sides": {
+        "A": "胜利可赚取【珠光贵气】",
+        "B": "失败可赚取更多【珠光贵气】"
+      },
+      "prefix": "【真实伤害】会根据处于A面还是B面改变效果。2面均提供【珠光贵气】。每过4个回合，你就可以选择是将【珠光贵气】兑换为奖励，还是继续打榜累积。  处于A面时，胜利可赚取【珠光贵气】；处于B面时，失败可赚取更多【珠光贵气】。  A位面：获胜B位面：战败",
+      "desc2": "(3)【真实伤害】成员造成18%额外真实伤害。如果你赢得了对战，获得2×战斗期间击杀数+15的【珠光贵气】。在失败后，获得20+4×处于B面时的连败数的【珠光贵气】。如果你胜利了，失去你的20%【珠光贵气】。 |(5)30%真实伤害。如果赢得对战，获得4×战斗期间击杀数+20的【珠光贵气】。每回合战斗结束后，治疗2玩家生命值，并获得2经验值。",
+      "picture": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_truedamage.png",
+      "rewards": {
+        "kind": "probability",
+        "unit": "珠光贵气",
+        "note": "每档按概率抽 1 行，同一行内的多个物品会一起给。",
+        "source": "用户提供的《真实伤害奖励总览》图（0-1000 层 / 共 12 档，图在 100 层与 300 层处截断）",
+        "tiers": [
+          {
+            "layer": 0,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": 50.0,
+                "items": [
+                  "装备拆卸器"
+                ]
+              },
+              {
+                "pct": 50.0,
+                "items": [
+                  "装备重铸器"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 30,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": 33.3,
+                "items": [
+                  "2金币"
+                ]
+              },
+              {
+                "pct": 33.3,
+                "items": [
+                  "2费卡"
+                ]
+              },
+              {
+                "pct": 33.3,
+                "items": [
+                  "琪亚娜"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 60,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": 33.3,
+                "items": [
+                  "2费卡",
+                  "3费卡"
+                ]
+              },
+              {
+                "pct": 33.3,
+                "items": [
+                  "5金币"
+                ]
+              },
+              {
+                "pct": 33.3,
+                "items": [
+                  "次级英雄复制器"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 100,
+            "truncated": true,
+            "rows": [
+              {
+                "pct": 25.0,
+                "items": [
+                  "散件"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 150,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": 25.0,
+                "items": [
+                  "6金币",
+                  "3费卡"
+                ]
+              },
+              {
+                "pct": 25.0,
+                "items": [
+                  "5金币",
+                  "次级英雄复制器"
+                ]
+              },
+              {
+                "pct": 25.0,
+                "items": [
+                  "散件",
+                  "4金币"
+                ]
+              },
+              {
+                "pct": 25.0,
+                "items": [
+                  "琪亚娜",
+                  "艾克",
+                  "散件"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 225,
+            "truncated": false,
+            "rows": [
+              {
+                "pct": 25.0,
+                "items": [
+                  "2金币",
+                  "随机纹章"
+                ]
+              },
+              {
+                "pct": 25.0,
+                "items": [
+                  "散件",
+                  "4费卡",
+                  "4金币"
+                ]
+              },
+              {
+                "pct": 25.0,
+                "items": [
+                  "散件×2"
+                ]
+              },
+              {
+                "pct": 25.0,
+                "items": [
+                  "散件",
+                  "12金币"
+                ]
+              }
+            ]
+          },
+          {
+            "layer": 300,
+            "truncated": true,
+            "rows": [
+              {
+                "pct": 25.0,
+                "items": [
+                  "散件",
+                  "10金币"
+                ]
+              }
+            ]
+          }
+        ],
+        "missing": [
+          400,
+          500,
+          600,
+          800,
+          1000
+        ]
+      }
+    }
+  }
+}

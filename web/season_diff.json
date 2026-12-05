@@ -1,0 +1,59 @@
+{
+  "version": "19.19.1-S20",
+  "season": "S20",
+  "time": "2026-12-05 04:57:53",
+  "source": "https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.1-S20/{name}.js",
+  "note": "弈子 / 羁绊 / 阵容模板含人工撰写的运营文案，只报差异，不自动覆盖。",
+  "categories": {
+    "chess": {
+      "label": "弈子",
+      "official": 93,
+      "local": 93,
+      "added": [
+        "烈娜塔·戈拉斯克"
+      ],
+      "removed": [
+        "烈娜塔"
+      ],
+      "match": 92
+    },
+    "trait": {
+      "label": "羁绊",
+      "official": 49,
+      "local": 48,
+      "added": [
+        "明日新星",
+        "超级巨星"
+      ],
+      "removed": [
+        "神秘乐器"
+      ],
+      "match": 47
+    },
+    "hex": {
+      "label": "海克斯",
+      "official": 335,
+      "local": 335,
+      "added": [],
+      "removed": [],
+      "match": 335
+    },
+    "equip": {
+      "label": "装备",
+      "official": 49,
+      "local": 49,
+      "added": [],
+      "removed": [],
+      "match": 49
+    },
+    "item": {
+      "label": "散件/成装",
+      "official": 14960,
+      "local": 39,
+      "match": 0,
+      "added": [],
+      "removed": [],
+      "note": "通用道具总表，与装备库不同源，跳过名称比对"
+    }
+  }
+}

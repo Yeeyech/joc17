@@ -1,0 +1,638 @@
+{
+  "电子舞曲": {
+    "type": "origin_buff",
+    "breakpoints": [
+      2
+    ],
+    "members": [
+      "贾克斯",
+      "蔚"
+    ]
+  },
+  "R&B": {
+    "type": "origin_buff",
+    "breakpoints": [
+      1,
+      2
+    ],
+    "members": [
+      "梅尔",
+      "芮尔"
+    ]
+  },
+  "国风": {
+    "type": "origin_buff",
+    "breakpoints": [
+      2,
+      3,
+      4
+    ],
+    "members": [
+      "霞",
+      "孙悟空",
+      "李青",
+      "迦娜"
+    ]
+  },
+  "爵士乐": {
+    "type": "origin_buff",
+    "breakpoints": [
+      2,
+      3,
+      4
+    ],
+    "members": [
+      "卢锡安",
+      "巴德",
+      "加里奥",
+      "史密奇"
+    ]
+  },
+  "高能流行": {
+    "type": "origin_buff",
+    "breakpoints": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "members": [
+      "吉格斯",
+      "崔丝塔娜",
+      "璐璐",
+      "提莫",
+      "可酷伯"
+    ]
+  },
+  "大触打击乐": {
+    "type": "origin_buff",
+    "breakpoints": [
+      2,
+      3,
+      4
+    ],
+    "members": [
+      "俄洛伊",
+      "布隆",
+      "德莱文",
+      "悠米"
+    ]
+  },
+  "古典乐": {
+    "type": "origin_buff",
+    "breakpoints": [
+      2,
+      4,
+      6
+    ],
+    "members": [
+      "卡特琳娜",
+      "内瑟斯",
+      "烈娜塔",
+      "莎弥拉",
+      "烬",
+      "锤石",
+      "弗拉基米尔"
+    ]
+  },
+  "摇滚恶魔": {
+    "type": "origin_buff",
+    "breakpoints": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "members": [
+      "奥拉夫",
+      "韦鲁斯",
+      "卡蜜尔",
+      "斯维因",
+      "洛克",
+      "薇恩",
+      "派克"
+    ]
+  },
+  "真实伤害": {
+    "type": "origin_buff",
+    "breakpoints": [
+      3,
+      5
+    ],
+    "members": [
+      "凯南",
+      "奇亚娜",
+      "艾克",
+      "赛娜",
+      "亚索",
+      "阿卡丽"
+    ]
+  },
+  "心之钢": {
+    "type": "origin_buff",
+    "breakpoints": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "members": [
+      "凯隐",
+      "瑟提",
+      "伊泽瑞尔",
+      "奎桑提",
+      "拉露恩",
+      "永恩",
+      "厄斐琉斯"
+    ]
+  },
+  "海之歌": {
+    "type": "origin_buff",
+    "breakpoints": [
+      3,
+      5,
+      7
+    ],
+    "members": [
+      "佐伊",
+      "塔里克",
+      "艾希",
+      "雷克顿",
+      "辛德拉",
+      "格雷福斯",
+      "扎克",
+      "塔莉垭"
+    ]
+  },
+  "离子火花": {
+    "type": "origin_buff",
+    "breakpoints": [
+      3,
+      5,
+      7,
+      10
+    ],
+    "members": [
+      "伊莉丝",
+      "芸阿娜",
+      "安妮",
+      "拉克丝",
+      "提伯斯",
+      "贝蕾亚",
+      "希瓦娜",
+      "阿萝拉",
+      "金克丝",
+      "格温"
+    ]
+  },
+  "K/DA": {
+    "type": "origin_buff",
+    "breakpoints": [
+      3,
+      5,
+      7,
+      10,
+      13,
+      15,
+      21
+    ],
+    "members": [
+      "妮蔻",
+      "莉莉娅",
+      "古拉加斯",
+      "伊芙琳",
+      "卡莎",
+      "蕾欧娜",
+      "阿狸",
+      "阿卡丽"
+    ]
+  },
+  "五杀乐队": {
+    "type": "origin_buff",
+    "breakpoints": [
+      3,
+      5,
+      7
+    ],
+    "members": [
+      "奥拉夫",
+      "纳尔",
+      "卡尔萨斯",
+      "佛耶戈",
+      "约里克",
+      "凯尔",
+      "莫德凯撒"
+    ]
+  },
+  "经纪人": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      3,
+      4
+    ],
+    "members": [
+      "拉露恩",
+      "蕾欧娜",
+      "蒙多医生"
+    ]
+  },
+  "花式射手": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      3,
+      4
+    ],
+    "members": [
+      "纳尔",
+      "莎弥拉",
+      "卡莎",
+      "德莱文",
+      "崔斯特",
+      "薇恩"
+    ]
+  },
+  "编舞师": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "members": [
+      "烈娜塔",
+      "璐璐",
+      "佛耶戈",
+      "辛德拉",
+      "盖伦",
+      "阿狸",
+      "奈德丽",
+      "洛"
+    ]
+  },
+  "非主流": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "members": [
+      "奇亚娜",
+      "莎弥拉",
+      "伊芙琳",
+      "格雷福斯",
+      "阿萝拉",
+      "派克"
+    ]
+  },
+  "音乐制作人": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      4
+    ],
+    "members": [
+      "卢锡安",
+      "崔丝塔娜",
+      "赛娜",
+      "霞",
+      "厄运小姐",
+      "金克丝"
+    ]
+  },
+  "安可": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      4
+    ],
+    "members": [
+      "妮蔻",
+      "韦鲁斯",
+      "伊泽瑞尔",
+      "卢锡安",
+      "悠米",
+      "烬",
+      "塔莉垭"
+    ]
+  },
+  "护卫": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      4,
+      6
+    ],
+    "members": [
+      "凯南",
+      "莉莉娅",
+      "内瑟斯",
+      "贾克斯",
+      "奎桑提",
+      "提伯斯",
+      "蕾欧娜"
+    ]
+  },
+  "舞者": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      4,
+      6
+    ],
+    "members": [
+      "凯隐",
+      "卡特琳娜",
+      "卡蜜尔",
+      "佛耶戈",
+      "贝蕾亚",
+      "永恩",
+      "亚索",
+      "史密奇"
+    ]
+  },
+  "法师": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      4,
+      6
+    ],
+    "members": [
+      "佐伊",
+      "吉格斯",
+      "卡尔萨斯",
+      "安妮",
+      "斯维因",
+      "梅尔",
+      "弗拉基米尔"
+    ]
+  },
+  "主唱": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      4,
+      6
+    ],
+    "members": [
+      "伊莉丝",
+      "瑟提",
+      "俄洛伊",
+      "雷克顿",
+      "斯维因",
+      "希瓦娜",
+      "努努和威朗普",
+      "可酷伯",
+      "加里奥",
+      "锤石"
+    ]
+  },
+  "主宰": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      4,
+      6
+    ],
+    "members": [
+      "塔里克",
+      "奥拉夫",
+      "古拉加斯",
+      "安妮",
+      "布隆",
+      "艾克",
+      "约里克",
+      "蔚",
+      "扎克"
+    ]
+  },
+  "合奏": {
+    "type": "team_buff",
+    "breakpoints": [
+      3,
+      5
+    ],
+    "members": [
+      "娑娜"
+    ]
+  },
+  "神秘乐器": {
+    "type": "team_buff",
+    "breakpoints": [
+      5
+    ],
+    "members": []
+  },
+  "迅击鼓手": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "members": [
+      "吉格斯",
+      "芸阿娜",
+      "艾希",
+      "贾克斯",
+      "巴德",
+      "洛克",
+      "泽丽",
+      "凯尔"
+    ]
+  },
+  "天才": {
+    "type": "team_buff",
+    "breakpoints": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "members": [
+      "妮蔻",
+      "拉克丝",
+      "玛尔扎哈",
+      "艾克",
+      "拉露恩",
+      "迦娜"
+    ]
+  },
+  "唱片大亨": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "蒙多医生"
+    ]
+  },
+  "迪斯科": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "努努和威朗普"
+    ]
+  },
+  "独立音乐人": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "萨勒芬妮"
+    ]
+  },
+  "乐风仙子": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "迦娜"
+    ]
+  },
+  "哥特": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "泽丽"
+    ]
+  },
+  "一只怪乐团": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "纳什男爵"
+    ]
+  },
+  "合成器浪潮": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "盖伦"
+    ]
+  },
+  "说唱女王": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "阿卡丽"
+    ]
+  },
+  "节奏大师": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "芮尔"
+    ]
+  },
+  "马里亚奇": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "奈德丽"
+    ]
+  },
+  "气氛大王": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "提莫"
+    ]
+  },
+  "EMO": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "阿木木"
+    ]
+  },
+  "探戈": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "崔斯特"
+    ]
+  },
+  "乡村音乐": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "阿利斯塔"
+    ]
+  },
+  "灵罗吉他": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "格温"
+    ]
+  },
+  "音乐总监": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "娑娜"
+    ]
+  },
+  "幻翎BOYS": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "洛"
+    ]
+  },
+  "作曲家": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "玛尔扎哈"
+    ]
+  },
+  "8比特": {
+    "type": "unique",
+    "breakpoints": [
+      1
+    ],
+    "members": [
+      "厄运小姐"
+    ]
+  }
+}

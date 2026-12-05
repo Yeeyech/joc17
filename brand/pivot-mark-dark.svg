@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="弈枢 PIVOT — 菱形标（深底）">
+  <title>弈枢 PIVOT — 菱形标（深底）</title>
+  <desc>深色背景：菱形环改米白，中心保持亮绿。</desc>
+
+  <path fill="#F1ECDF" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"/>
+  <path fill="#D9FF43" d="M100 70 L130 100 L100 130 L70 100 Z"/>
+</svg>

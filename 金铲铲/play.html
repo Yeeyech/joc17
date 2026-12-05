@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="play">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开始游戏 · 弈枢 PIVOT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cGF0aCBmaWxsPSIjMTExMzE1IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMDAgMTggTDE4MiAxMDAgTDEwMCAxODIgTDE4IDEwMCBaIE0xMDAgMzYuNCBMMTYzLjYgMTAwIEwxMDAgMTYzLjYgTDM2LjQgMTAwIFoiLz48cGF0aCBmaWxsPSIjRDlGRjQzIiBkPSJNMTAwIDcwIEwxMzAgMTAwIEwxMDAgMTMwIEw3MCAxMDAgWiIvPjwvc3ZnPg==">
+<style>
+    /* ================= 基础变量 ================= */
+    :root {
+        --cab: #07090a;
+        --cab-2: #0f1518;
+        --cab-3: #16201f;
+        --line: #26332f;
+        --line-2: #35474a;
+        --fg: #e6f0e4;
+        --fg-2: #9fb3ac;
+        --fg-3: #667b76;
+        --lime: #d9ff43;
+        --lime-2: #a8cf1a;
+        --coral: #ff5b3d;
+        --blue: #6f8bff;
+        --gold: #ffc24a;
+        --shadow: 6px 6px 0 #000;
+        --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans: 'Noto Sans SC', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+        background: var(--cab);
+        color: var(--fg);
+        font-family: var(--sans);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; }
+    ::selection { background: var(--lime); color: #111315; }
+
+    /* ================= 舞台 & 扫描线 ================= */
+    .stage { position: fixed; inset: 0; }
+    .scan {
+        position: fixed; inset: 0; z-index: 60; pointer-events: none;
+        background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 4px);
+        mix-blend-mode: multiply; opacity: .55;
+    }
+    .glow {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background:
+            radial-gradient(70% 55% at 50% 12%, rgba(217,255,67,.10), transparent 70%),
+            radial-gradient(50% 40% at 82% 88%, rgba(111,139,255,.10), transparent 70%);
+    }
+    .wipe {
+        position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+        background: var(--lime); z-index: 70; pointer-events: none;
+        transform: scaleX(0); transform-origin: left center;
+    }
+    .wipe.run { animation: wipe .5s cubic-bezier(.7,0,.3,1) forwards; }
+    @keyframes wipe {
+        0% { transform: scaleX(0); }
+        45% { transform: scaleX(1); transform-origin: left center; }
+        55% { transform: scaleX(1); transform-origin: right center; }
+        100% { transform: scaleX(0); transform-origin: right center; }
+    }
+
+    /* ================= 屏幕切换 ================= */
+    .screen {
+        position: absolute; inset: 0; z-index: 1;
+        display: none; flex-direction: column;
+        padding: 22px clamp(16px, 3vw, 40px) 18px;
+    }
+    .screen.is-on { display: flex; animation: screenIn .34s ease both; }
+    @keyframes screenIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+    }
+    .inner { width: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+
+    /* ================= 启动屏 ================= */
+    .screen[data-screen="title"] { justify-content: center; align-items: center; }
+    .title-wrap { text-align: center; padding: 10px 16px; }
+    .t-kicker {
+        margin: 0 0 26px; font-family: var(--mono); font-size: 12px;
+        letter-spacing: .42em; text-transform: uppercase; color: var(--fg-3);
+    }
+    .t-mark { width: clamp(74px, 12vw, 108px); height: auto; display: block; margin: 0 auto 18px; }
+    .t-mark .ring { fill: none; stroke: var(--lime); stroke-width: 9; opacity: .95; }
+    .t-mark .core { fill: var(--lime); }
+    .t-mark circle { fill: none; stroke: var(--lime); stroke-width: 2; opacity: .35; animation: spin 14s linear infinite; transform-origin: 100px 100px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .t-name {
+        margin: 0; font-size: clamp(42px, 8.4vw, 86px); line-height: .96; letter-spacing: .06em;
+        font-weight: 900;
+    }
+    .t-name small {
+        display: block; margin-top: 10px; font-family: var(--mono);
+        font-size: clamp(12px, 1.5vw, 15px); letter-spacing: .62em; color: var(--lime);
+        font-weight: 600;
+    }
+    .t-sub { margin: 22px 0 34px; font-size: clamp(12px, 1.6vw, 14px); color: var(--fg-2); line-height: 1.9; }
+    .t-sub b { color: var(--fg); font-weight: 700; }
+    .t-sub i { color: var(--lime); font-style: normal; padding: 0 4px; }
+
+    .start {
+        position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 5px;
+        padding: 16px 58px; background: var(--lime); color: #111315;
+        border: 2px solid var(--lime); box-shadow: var(--shadow);
+        transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+    }
+    .start span { font-size: clamp(16px, 2.4vw, 20px); font-weight: 900; letter-spacing: .2em; }
+    .start i { font-family: var(--mono); font-size: 12px; letter-spacing: .3em; font-style: normal; opacity: .62; }
+    .start:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 #000; background: #e6ff6a; }
+    .start:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+    .start.blink i { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: .1; } }
+
+    .t-hint {
+        margin-top: 30px; font-family: var(--mono); font-size: 12px;
+        letter-spacing: .16em; color: var(--fg-3);
+    }
+    .t-hint k { color: var(--fg-2); border: 1px solid var(--line-2); padding: 1px 5px; border-radius: 2px; }
+
+    /* ================= 步骤条 / 页脚 ================= */
+    .stepbar {
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+        gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); flex: 0 0 auto;
+    }
+    .step-no {
+        font-family: var(--mono); font-size: 13px; font-weight: 700; color: #111315;
+        background: var(--lime); padding: 4px 8px; letter-spacing: .08em;
+    }
+    .step-title b { display: block; font-size: clamp(16px, 2vw, 20px); letter-spacing: .04em; }
+    .step-title i {
+        display: block; margin-top: 3px; font-family: var(--mono); font-style: normal;
+        font-size: 12px; letter-spacing: .06em; color: var(--fg-3);
+    }
+    .ghost {
+        font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+        border: 1px solid var(--line-2); padding: 7px 12px; color: var(--fg-2);
+    }
+    .ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+    .stepfoot {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 12px;
+        padding-top: 14px; margin-top: 12px; border-top: 1px solid var(--line);
+    }
+    .stepfoot .spacer { flex: 1; }
+    .cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
+        padding: 13px 26px; background: var(--lime); color: #111315;
+        font-size: 13.5px; font-weight: 900; letter-spacing: .14em;
+        border: 2px solid var(--lime); box-shadow: 4px 4px 0 #000;
+        transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+    .cta:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+    .cta.ghost-cta { background: none; color: var(--fg-2); border-color: var(--line-2); box-shadow: none; }
+    .cta.ghost-cta:hover { color: var(--lime); border-color: var(--lime); }
+    .cta[disabled] { opacity: .32; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* ================= HUB 三选（街机式竖排菜单） ================= */
+    .hub-wrap {
+        position: relative; flex: 1; display: flex; flex-direction: column;
+        justify-content: center; gap: 14px; min-height: 0;
+    }
+
+    .menu { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; margin-top: 18px; }
+    .menu-row {
+        display: grid; grid-template-columns: 62px 1fr auto 92px; align-items: center;
+        gap: 16px; padding: 20px 18px; min-height: 104px; max-height: 152px; flex: 1 1 0; text-align: left;
+        background: var(--cab-2); border: 1px solid var(--line);
+        position: relative; transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .menu-row::before {
+        content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+        background: transparent; transition: background .16s ease;
+    }
+    .menu-row:hover { border-color: var(--lime); background: var(--cab-3); transform: translateX(4px); }
+    .menu-row:hover::before { background: var(--lime); }
+    .menu-row.done { border-color: var(--line-2); }
+    .menu-row.done::before { background: var(--lime-2); }
+
+    .mr-no {
+        font-family: var(--mono); font-size: 26px; font-weight: 700;
+        color: var(--line-2); letter-spacing: .04em;
+    }
+    .menu-row.done .mr-no { color: var(--lime); }
+    .mr-body { display: grid; gap: 5px; min-width: 0; }
+    .mr-title { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+    .mr-title b { font-size: 16.5px; letter-spacing: .04em; }
+    .mr-title em {
+        font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--lime);
+        border: 1px solid var(--line-2); padding: 1px 5px;
+    }
+    .mr-desc { font-size: 12px; color: var(--fg-2); line-height: 1.55; }
+    .mr-desc b { color: var(--fg); font-weight: 700; }
+    .mr-val {
+        font-family: var(--mono); font-size: 12px; color: var(--fg-2);
+        white-space: nowrap; text-align: right;
+    }
+    .mr-go {
+        font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
+        color: var(--fg-3); text-align: right; white-space: nowrap;
+    }
+    .menu-row:hover .mr-go { color: var(--lime); }
+
+    .pc-chips { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0; }
+    .pc-chip {
+        font-size: 12px; padding: 1px 6px; border: 1px solid var(--line-2);
+        color: var(--fg); background: var(--sf-1, #0a1012); max-width: 180px;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .pc-chip.s1 { border-color: #8f9ba0; }
+    .pc-chip.s2 { border-color: var(--gold); }
+    .pc-chip.s3 { border-color: var(--lime); }
+    .pc-empty { font-size: 12px; color: var(--fg-3); font-family: var(--mono); }
+
+    .rail {
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+        font-family: var(--mono); font-size: 12px; color: var(--fg-3); letter-spacing: .1em;
+    }
+    .rail span.on { color: var(--lime); }
+    .rail span + span::before { content: '›'; margin-right: 8px; color: var(--line-2); }
+
+    /* ================= 选项面板 ================= */
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 0 10px; flex: 0 0 auto; }
+    .tab {
+        font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+        padding: 8px 14px; border: 1px solid var(--line-2); color: var(--fg-2);
+        display: inline-flex; align-items: center; gap: 7px;
+    }
+    .tab b { font-size: 12px; color: var(--fg-3); font-weight: 600; }
+    .tab:hover { color: var(--fg); border-color: var(--fg-3); }
+    .tab.on { background: var(--lime); color: #111315; border-color: var(--lime); }
+    .tab.on b { color: rgba(17,19,21,.55); }
+    /* 选中态统一荧光绿：三档不再各用银灰/金黄，深浅主题都保持深字 */
+    .tab.t-silver.on,
+    .tab.t-gold.on,
+    .tab.t-prism.on { background: var(--lime); border-color: var(--lime); color: #111315; }
+
+    .search { flex: 0 0 auto; padding-bottom: 10px; }
+    .search input {
+        width: 100%; padding: 10px 12px; background: var(--sf-0, #060b0c);
+        border: 1px solid var(--line-2); color: var(--fg);
+        font-size: 12px; font-family: var(--mono); outline: none;
+    }
+    .search input:focus { border-color: var(--lime); }
+    .search input::placeholder { color: var(--fg-3); }
+
+    /* 字母索引条 */
+    .alpha { display: flex; flex-wrap: wrap; gap: 3px; padding: 0 0 10px; flex: 0 0 auto; }
+    .alpha .a-lbl {
+        font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
+        color: var(--fg-3); align-self: center; margin-right: 5px;
+    }
+    .alpha button {
+        min-width: 25px; height: 25px; padding: 0 5px;
+        font-family: var(--mono); font-size: 12px;
+        border: 1px solid var(--line); background: var(--sf-1, #0a1012); color: var(--fg-2);
+    }
+    .alpha button b { font-size: 12px; font-weight: 400; opacity: .55; margin-left: 2px; }
+    .alpha button:hover { border-color: var(--lime); color: var(--lime); }
+    .alpha button.on { background: var(--lime); border-color: var(--lime); color: #111315; font-weight: 700; }
+    .alpha button.zero { opacity: .26; cursor: not-allowed; }
+    .alpha button.zero:hover { border-color: var(--line); color: var(--fg-2); }
+    .alpha button.all { min-width: 40px; }
+
+    .hex-count {
+        font-family: var(--mono); font-size: 12px; color: var(--fg-3);
+        padding: 0 0 8px; letter-spacing: .06em;
+    }
+    .hgroup { margin-bottom: 12px; }
+    .hgroup-h {
+        display: flex; align-items: center; gap: 8px; margin: 0 0 5px;
+        font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--lime);
+    }
+    .hgroup-h b { font-size: 13px; }
+    .hgroup-h i { font-style: normal; color: var(--fg-3); font-size: 12px; }
+    .hgroup-h::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    .scroll { flex: 1; overflow-y: auto; min-height: 0; padding-right: 4px; }
+    .scroll::-webkit-scrollbar { width: 6px; }
+    .scroll::-webkit-scrollbar-thumb { background: var(--line-2); }
+
+    .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 5px; }
+    .chip {
+        font-size: 12px; padding: 8px 9px; border: 1px solid var(--line);
+        background: var(--sf-1, #0a1012); color: var(--fg-2); text-align: left;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        transition: border-color .12s ease, color .12s ease, background .12s ease;
+    }
+    .chip:hover { border-color: var(--fg-3); color: var(--fg); }
+    .chip.on { background: var(--lime); border-color: var(--lime); color: #111315; font-weight: 700; }
+
+    .igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+    .icard {
+        display: flex; flex-direction: column; align-items: center; gap: 5px;
+        padding: 8px 4px 7px; border: 1px solid var(--line); background: var(--sf-1, #0a1012);
+        position: relative; transition: border-color .12s ease, background .12s ease;
+    }
+    .icard img { width: 34px; height: 34px; object-fit: contain; }
+    .icard span { font-size: 12px; color: var(--fg-2); text-align: center; line-height: 1.25; }
+    .icard:hover { border-color: var(--fg-3); }
+    .icard.on { border-color: var(--lime); background: var(--sf-on, #1a2410); }
+    .icard.on span { color: var(--lime); }
+    .icard.on::after {
+        content: '✔'; position: absolute; right: 3px; top: 3px;
+        font-size: 12px; color: var(--lime);
+    }
+
+    .ugrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+    .ucard {
+        display: flex; flex-direction: column; align-items: center; gap: 4px;
+        padding: 8px 4px; border: 1px solid var(--line); background: var(--sf-1, #0a1012);
+        position: relative;
+    }
+    .ucard img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-2); }
+    .ucard span { font-size: 12px; color: var(--fg-2); }
+    .ucard .cst {
+        position: absolute; left: 4px; top: 4px; font-family: var(--mono);
+        font-size: 12px; padding: 0 3px; background: var(--sf-0, #060b0c);
+        border: 1px solid var(--line-2); color: var(--gold);
+    }
+    .ucard.on { border-color: var(--lime); background: var(--sf-on, #1a2410); }
+    .ucard.on span { color: var(--lime); }
+    .ucard.on img { border-color: var(--lime); }
+
+    .selbar {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        padding: 10px 0 0; font-size: 12px; color: var(--fg-3); font-family: var(--mono);
+    }
+    .selbar .lbl { letter-spacing: .1em; }
+    .selbar .pill {
+        display: inline-flex; align-items: center; gap: 5px;
+        border: 1px solid var(--line-2); padding: 3px 7px; color: var(--fg);
+        font-family: var(--sans); font-size: 12px;
+    }
+    .selbar .pill button { color: var(--fg-3); font-size: 12px; line-height: 1; }
+    .selbar .pill button:hover { color: var(--coral); }
+
+    /* ================= 结果 ================= */
+    .res-wrap { flex: 1; display: grid; grid-template-columns: 274px 1fr; gap: 14px; min-height: 0; padding-top: 12px; }
+    .picks { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; padding-right: 4px; }
+    .picks::-webkit-scrollbar { width: 6px; }
+    .picks::-webkit-scrollbar-thumb { background: var(--line-2); }
+    .pick-row {
+        text-align: left; padding: 9px 10px; border: 1px solid var(--line);
+        background: var(--sf-1, #0a1012); display: grid; gap: 3px;
+    }
+    .pick-row:hover { border-color: var(--fg-3); }
+    .pick-row.on { border-color: var(--lime); background: var(--sf-on2, #131c0f); }
+    .pr-top { display: flex; align-items: center; gap: 6px; }
+    .pr-no { font-family: var(--mono); font-size: 12px; color: var(--fg-3); }
+    .pr-tier {
+        font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 1px 4px;
+        background: var(--line); color: var(--fg-2);
+    }
+    .pr-tier.T0 { background: var(--coral); color: #111315; }
+    .pr-tier.T05 { background: var(--gold); color: #111315; }
+    .pr-tier.T1 { background: var(--lime); color: #111315; }
+    .pr-name { font-size: 12px; font-weight: 700; color: var(--fg); line-height: 1.35; }
+    .pr-sub { font-family: var(--mono); font-size: 12px; color: var(--fg-3); }
+
+    .detail { overflow-y: auto; min-height: 0; padding-right: 6px; }
+    .detail::-webkit-scrollbar { width: 6px; }
+    .detail::-webkit-scrollbar-thumb { background: var(--line-2); }
+
+    .d-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .d-head h2 { margin: 0; font-size: clamp(17px, 2.2vw, 22px); letter-spacing: .03em; }
+    .d-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--fg-3); }
+    .d-meta { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+    .d-meta span { font-size: 12px; border: 1px solid var(--line-2); padding: 2px 6px; color: var(--fg-2); }
+
+    .block { padding: 12px 0 0; }
+    .block-h {
+        display: flex; align-items: center; gap: 7px; margin-bottom: 8px;
+        font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--fg-3);
+        text-transform: uppercase;
+    }
+    .block-h::before { content: ''; width: 6px; height: 6px; background: var(--lime); }
+    .block-h b { color: var(--fg); font-weight: 600; letter-spacing: .04em; font-family: var(--sans); font-size: 12px; }
+
+    /* 棋盘 */
+    .board { display: grid; gap: 4px; max-width: 560px; }
+    .brow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cell {
+        aspect-ratio: 1 / .86; border: 1px solid var(--line); background: var(--sf-1, #080d0f);
+        display: grid; place-items: center; position: relative;
+    }
+    .cell.has { border-color: var(--line-2); background: var(--sf-has, #101a18); }
+    .cell.has.carry { border-color: var(--coral); background: var(--sf-carry, #1d100e); }
+    .cell.has.tank { border-color: var(--blue); background: var(--sf-tank, #0e1220); }
+    .cell img { width: 84%; height: 84%; border-radius: 50%; object-fit: cover; }
+    .cell .cn {
+        position: absolute; inset: auto 0 -1px 0; text-align: center; font-size: 12px;
+        color: var(--fg-2); background: rgba(7,9,10,.72); line-height: 1.3; padding: 1px 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .brow-lbl { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .axis {
+        display: flex; justify-content: space-between; font-family: var(--mono);
+        font-size: 12px; color: var(--fg-3); margin-top: 6px; max-width: 560px;
+    }
+
+    /* 装备运用 */
+    .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); gap: 8px; max-width: 760px; }
+    .lane { border: 1px solid var(--line); background: var(--sf-1, #0a1012); padding: 9px 10px; }
+    .lane-h { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .lane-h img { width: 22px; height: 22px; border-radius: 50%; }
+    .lane-h b { font-size: 12px; }
+    .role { font-family: var(--mono); font-size: 12px; padding: 1px 4px; border: 1px solid var(--line-2); color: var(--fg-3); }
+    .role.carry { border-color: var(--coral); color: var(--coral); }
+    .role.tank { border-color: var(--blue); color: var(--blue); }
+    .slot { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 12px; color: var(--fg-2); }
+    .slot img { width: 18px; height: 18px; }
+    .slot .ar { color: var(--fg-3); font-family: var(--mono); font-size: 12px; }
+    .slot .st { font-family: var(--mono); font-size: 12px; padding: 1px 3px; margin-left: auto; white-space: nowrap; }
+    .st.have { background: var(--lime); color: #111315; }
+    .st.swap { background: var(--blue); color: #080c16; }
+    .st.alt { border: 1px solid var(--fg-3); color: var(--fg-2); }
+    .st.need { border: 1px solid var(--coral); color: var(--coral); }
+
+    /* 羁绊奖励 */
+    .rw { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; max-width: 780px; }
+    .rw-box { border: 1px solid var(--line); background: var(--sf-1, #0a1012); padding: 9px 10px; }
+    .rw-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .rw-h em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--lime); }
+    .rw-t { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .rw-t th {
+        text-align: left; font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+        color: var(--fg-3); padding: 0 0 3px; border-bottom: 1px solid var(--line);
+    }
+    .rw-t td { padding: 3px 5px 3px 0; border-bottom: 1px dashed #1c2724; color: var(--fg-2); vertical-align: top; }
+    .rw-t td:first-child { font-family: var(--mono); color: var(--fg); white-space: nowrap; width: 46px; }
+    .rw-t tr:last-child td { border-bottom: none; }
+    .rw-cut { color: var(--coral); font-size: 12px; margin-left: 3px; }
+    .rw-miss { margin-top: 5px; font-size: 12px; color: var(--fg-3); line-height: 1.5; }
+
+    .empty { text-align: center; padding: 34px 10px; color: var(--fg-3); font-size: 12px; line-height: 2; }
+    .empty b { color: var(--fg); display: block; font-size: 14px; margin-bottom: 6px; }
+
+    /* 提示条 */
+    .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 14px);
+        background: var(--coral); color: #111315; padding: 9px 18px;
+        font-size: 12px; font-weight: 700; letter-spacing: .04em;
+        opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 80;
+    }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    .loading { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--lime); }
+    .loading::before {
+        content: ''; width: 8px; height: 8px; background: var(--lime);
+        animation: pulse .8s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { opacity: .2; transform: scale(.7); } }
+
+    /* ================= 响应式 ================= */
+    @media (max-width: 980px) {
+        .res-wrap { grid-template-columns: 1fr; }
+        .picks { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+        .pick-row { min-width: 176px; }
+    }
+    @media (max-width: 860px) {
+        .menu-row { grid-template-columns: 44px 1fr 70px; gap: 10px; padding: 13px 14px; }
+        .mr-val { display: none; }
+        .mr-no { font-size: 20px; }
+        .screen { padding: 16px 14px 14px; }
+        .t-sub { margin: 18px 0 26px; }
+        .start { padding: 14px 40px; width: 100%; }
+    }
+    @media (max-width: 560px) {
+        .menu-row { grid-template-columns: 34px 1fr; gap: 10px; flex: 0 0 auto; max-height: none; }
+        .mr-go { display: none; }
+        .mr-desc { font-size: 12px; }
+        .selbar .pill { font-size: 12px; }
+    }
+    @media (max-width: 640px) {
+        .chips { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+        .igrid { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); }
+        .ugrid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); }
+        .cell .cn { font-size: 12px; }
+        .stepfoot .cta { flex: 1; justify-content: center; }
+        /* 手机上隐藏 0 条的字母，避免字母条挤成三行小方块 */
+        .alpha .a-lbl { display: none; }
+        .alpha button.zero { display: none; }
+        .alpha button { min-width: 30px; height: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+    }
+
+    /* ===== 统一修复层 P0/P2（2026-12-05） ===== */
+    :focus-visible {
+        outline: 3px solid #111315;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 5px rgba(217, 255, 67, .9);
+        border-radius: 4px;
+    }
+    html[data-theme="dark"] :focus-visible,
+    body[data-arcade="1"] :focus-visible {
+        outline-color: #d9ff43;
+        box-shadow: 0 0 0 5px rgba(17, 19, 21, .95);
+    }
+    @media (max-width: 400px) {
+        .nav { flex-wrap: wrap; overflow-x: visible; gap: 3px; }
+        .nav a { padding: 6px 8px; font-size: 12px; }
+        .topbar-inner, .app-header .hd-inner { padding-left: 10px; padding-right: 10px; }
+    }
+
+
+    /* ===== P1/P2 增强层（2026-12-05） ===== */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .arc-nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 6px clamp(12px, 2vw, 22px);
+        background: rgba(7, 9, 10, .94); border-bottom: 1px solid var(--line);
+    }
+    .an-brand { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--fg); }
+    .an-brand svg { width: 22px; height: 22px; border-radius: 4px; background: var(--lime); }
+    .an-brand b { font-size: 14px; letter-spacing: .04em; }
+    .an-brand span { font-family: var(--mono); font-size: 12px; color: var(--lime); letter-spacing: .16em; }
+    .an-links { display: flex; gap: 3px; flex-wrap: wrap; margin-left: 6px; }
+    .an-tools { display: flex; gap: 4px; margin-left: auto; }
+    .an-links a, .an-tools button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 32px; padding: 5px 10px; border-radius: 999px;
+        border: 1px solid var(--line); color: var(--fg-2);
+        font-size: 12px; text-decoration: none; white-space: nowrap;
+    }
+    .an-links a:hover, .an-tools button:hover { color: var(--lime); border-color: var(--lime); }
+    .an-tools button[aria-pressed="true"] { color: var(--lime); border-color: var(--lime-2); }
+    .screen { padding-top: 56px; }
+    .wiz-progress {
+        position: absolute; top: 46px; left: 50%; transform: translateX(-50%);
+        z-index: 3; display: flex; align-items: center; gap: 6px;
+        font-family: var(--mono); font-size: 12px; color: var(--fg-3);
+        pointer-events: none; white-space: nowrap;
+    }
+    .wp-step { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; }
+    .wp-step i { font-style: normal; font-weight: 700; }
+    .wp-step.on { color: #111315; background: var(--lime); border-color: var(--lime); }
+    .wp-step.done { color: var(--lime-2); border-color: var(--lime-2); }
+    .wp-label { padding-left: 4px; }
+    .res-tools { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+    .res-tools .tool {
+        display: inline-flex; align-items: center; min-height: 32px; padding: 5px 11px;
+        border: 1px solid var(--line-2); border-radius: 999px;
+        color: var(--fg-2); font-size: 12px; text-decoration: none; background: none;
+    }
+    .res-tools .tool:hover { color: var(--lime); border-color: var(--lime); }
+    .res-tools .tool[aria-pressed="true"] { color: #111315; background: var(--lime); border-color: var(--lime); }
+    .board.editing .cell { cursor: grab; }
+    .board.editing .cell.has:hover { outline: 2px dashed var(--lime); outline-offset: -2px; }
+    .cell.drag-over { outline: 2px solid var(--lime) !important; outline-offset: -2px; }
+    .cell.dragging { opacity: .4; }
+    .bench-note { margin: 6px 0 0; font-size: 12px; color: var(--gold); line-height: 1.6; }
+    .board-tip { margin: 6px 0 0; font-size: 12px; color: var(--fg-2); line-height: 1.6; }
+    html[data-screen="title"] .wiz-progress { display: none !important; }
+    @media (max-width: 760px) {
+        .an-links { order: 3; width: 100%; margin-left: 0; }
+        .an-tools { margin-left: auto; }
+        .an-links a { padding: 4px 7px; font-size: 12px; }
+        .screen { padding-top: 84px; }
+        .wiz-progress { top: 74px; gap: 3px; font-size: 12px; }
+        .wp-step { padding: 2px 5px; }
+        .wp-step i { display: none; }
+    }
+    @media (max-width: 400px) {
+        .wp-label { display: none; }
+        .an-tools button span { display: none; }
+    }
+    /* 扫描线默认减弱，并可关闭 */
+    .scan { opacity: .3; }
+    html[data-scan="off"] .scan { display: none; }
+    html[data-arcade-theme="light"] {
+        --cab: #f1ecdf; --cab-2: #fffdf6; --cab-3: #e8e1d1;
+        --line: #c9c1ae; --line-2: #a29a85;
+        --fg: #111315; --fg-2: #4c4a42; --fg-3: #6a675c;
+        --lime: #b8d400; --lime-2: #7d9200;
+        --sf-0: #ffffff; --sf-1: #fffdf6; --sf-on: #f0f6cf;
+        --sf-on2: #eaf1c7; --sf-has: #e8f0e6; --sf-carry: #fae3dc; --sf-tank: #e2e8f8;
+    }
+    html[data-arcade-theme="light"] .arc-nav { background: rgba(241, 236, 223, .95); }
+    html[data-arcade-theme="light"] .an-brand svg { background: var(--lime); }
+    html[data-arcade-theme="light"] .scan { opacity: .12; }
+    @media (prefers-reduced-motion: reduce) {
+        .scan, .blink { animation: none !important; }
+        .scan { opacity: .15; }
+    }
+
+    /* ===== P2 视觉增强层（2026-12-05） ===== */
+    /* 可点目标不小于 32px，键盘与触屏都好按 */
+    .nav a, .an-links a, .an-tools button, .chip, .tab, .alpha button,
+    .hex-tabs button, .tool-btn, .tier-chip, .filter-select, .input, .pop-input,
+    .res-tools .tool, .theme-btn, .btn, .icard, .ucard, .pick-row, .board-unit,
+    .owned-area button, .hex-selected button, .selbar .pill button {
+        min-height: 32px;
+    }
+    .hero-sub { color: #4a463c; }
+    .footer { color: #5f5a4e; }
+    html[data-theme="dark"] .hero-sub { color: var(--text-2, #c1b8a7); }
+    html[data-theme="dark"] .footer { color: var(--text-3, #968e7e); }
+    .rw-cut { color: #b42318; }
+    .badge-add { background: #157347; color: #fff; }
+    html[data-arcade="1"] { --fg-3: #8fa39d; }
+    html[data-arcade="1"][data-arcade-theme="light"] { --fg-3: #5a5850; }
+    /* 状态与动效：统一的 hover / active，减少跳动 */
+    button, .btn, .chip, .tab, .card, .plan { transition: border-color .16s ease, background .16s ease, transform .16s ease, color .16s ease; }
+    button:active { transform: translateY(1px); }
+    ::selection { background: #d9ff43; color: #111315; }
+    /* 数据可视化：命中分条、梯队色阶、奖励阈值轴 */
+    .fit-bar, .wp-bar { height: 8px; border: 1px solid rgba(127,127,127,.5); border-radius: 999px; overflow: hidden; background: rgba(127,127,127,.12); }
+    .fit-bar i, .wp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #b8d400, #ff5b3d); }
+    .tier-legend, .three-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .three-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+    .three-legend i { width: 12px; height: 12px; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; display: inline-block; }
+    .lg-silver { background: #cfd6d8; } .lg-gold { background: #ffc24a; } .lg-prism { background: #d9ff43; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    .fit-bar { margin: 6px 0; height: 6px; }
+    .hex-legend-note { font-size: 12px; color: var(--fg-3); }
+    @media (max-width: 560px) { .three-legend { gap: 6px; } .hex-legend-note { width: 100%; } }
+
+    /* 回归补齐：所有可点目标不小于 32×32 */
+    button { min-width: 32px; min-height: 32px; }
+    .hex-opt, .itm-opt, .unit-opt, .tier-chip, .hex-chip, .alpha button, .tab { min-height: 32px; }
+
+    .an-brand { min-height: 32px; }
+
+    /* 对比度精修：fg-3 定义在 body 上，旧选择器写在 html 上未生效 */
+    body[data-arcade="1"] { --fg-3: #8fa39d; }
+    html[data-arcade-theme="light"] body[data-arcade="1"] { --fg-3: #56554d; }
+    .t-kicker { color: var(--fg-2); }
+
+    /* 明亮主题下奖励表与强调色的对比度精修 */
+    html[data-arcade-theme="light"] .rw-t td { border-bottom-color: #c9c1ae; }
+    html[data-arcade-theme="light"] .rw-h em { color: #5f6600; }
+    html[data-arcade-theme="light"] .rw-cut { color: #b42318; }
+
+    /* ===== 海克斯 · 三段分层带（2026-12-05） =====
+       单一方法：把海克斯页切成「控件区 / 内容区 / 状态区」三条带。
+       纯 CSS；DB、cmpHex、S.alpha / S.hexQ、每档选 1 个、计数口径全部不动。 */
+    .screen[data-screen="hex"] .tabs { padding: 14px 0 8px; }
+    .screen[data-screen="hex"] .three-legend { padding-bottom: 8px; }
+    /* 规则在 step-title 与 hex-count 已各说一次，这里第三遍只留给读屏 */
+    .screen[data-screen="hex"] .hex-legend-note {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .screen[data-screen="hex"] .search { padding-bottom: 8px; }
+    /* ① 控件区：一条分隔线收口 */
+    .screen[data-screen="hex"] .alpha { padding: 0 0 16px; border-bottom: 1px solid var(--line); }
+    .screen[data-screen="hex"] .hex-count { padding: 12px 0 10px; }
+    /* ② 内容区：sticky 分组头 + 更宽的等宽网格 */
+    .screen[data-screen="hex"] .hgroup { margin-bottom: 24px; }
+    .screen[data-screen="hex"] .hgroup-h {
+        position: sticky; top: 0; z-index: 2;
+        background: var(--cab); padding: 6px 0; margin: 0 0 8px;
+        /* 细线沿用 .hgroup-h::after，不再叠加第二条 border，避免形成灰带 */
+    }
+    html[data-arcade-theme="light"] .screen[data-screen="hex"] .hgroup-h { color: #5f6600; }
+    .screen[data-screen="hex"] .chips { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+    .screen[data-screen="hex"] .chip { min-width: 0; padding: 10px 12px; border-color: var(--line-2); }
+    /* ③ 状态区：独立底栏 */
+    .screen[data-screen="hex"] .selbar { border-top: 1px solid var(--line); margin-top: 4px; padding: 12px 0 0; }
+    @media (max-width: 640px) {
+        .screen[data-screen="hex"] .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .screen[data-screen="hex"] .tab { justify-content: center; padding: 8px 4px; }
+        .screen[data-screen="hex"] .alpha {
+            flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity;
+            scrollbar-width: thin; padding-bottom: 12px;
+        }
+        .screen[data-screen="hex"] .alpha button { flex: 0 0 auto; scroll-snap-align: start; }
+        .screen[data-screen="hex"] .alpha button.all { position: sticky; left: 0; z-index: 2; }
+        .screen[data-screen="hex"] .chips { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+        .screen[data-screen="hex"] .selbar { flex-wrap: nowrap; overflow-x: auto; }
+    }
+</style>
+<script>
+/* ===== 统一运营埋点 · ops_metrics.json v1.0 =====
+   只记录：事件名 / 页面标识 / 匿名会话序号 / 枚举型标签。
+   不记录海克斯、装备、阵容选择或任何用户输入文本；不读 pivot-state-v1 / pivot-plans-v1。
+   桌面版不注入统计脚本，事件只留在内存、不落盘、不联网；网页版沿用现有 analytics，不新增 SDK。 */
+(function () {
+    'use strict';
+    var K_SEQ = 'pivot-track-seq', K_LOG = 'pivot-track-log';
+    var LABELS = { slot: 1, result: 1, tab: 1, reason: 1 };
+    var seq = 0;
+    try { seq = parseInt(localStorage.getItem(K_SEQ) || '0', 10) || 0; } catch (e) { }
+    window.__pivotEvents = [];
+    window.pivotTrack = function (event, props) {
+        try {
+            var name = String(event || '').slice(0, 48);
+            if (!name) return;
+            seq += 1;
+            var rec = {
+                event: name,
+                page: (location.pathname.split('/').pop() || 'index.html').slice(0, 40),
+                seq: seq
+            };
+            if (props && typeof props === 'object') {
+                Object.keys(LABELS).forEach(function (k) {
+                    if (props[k] !== undefined) rec[k] = String(props[k]).slice(0, 24);
+                });
+            }
+            window.__pivotEvents.push(rec);
+            if (window.__pivotEvents.length > 200) window.__pivotEvents.shift();
+            /* 只有网页版（存在统计脚本）才落盘 / 尝试上报；桌面版纯内存 */
+            var sdk = window.WorkBuddyAnalytics;
+            if (sdk) {
+                try {
+                    localStorage.setItem(K_SEQ, String(seq));
+                    var log = [];
+                    try { log = JSON.parse(localStorage.getItem(K_LOG) || '[]'); } catch (e2) { }
+                    if (Array.isArray(log)) {
+                        log.push(rec);
+                        localStorage.setItem(K_LOG, JSON.stringify(log.slice(-200)));
+                    }
+                } catch (e3) { }
+                try {
+                    if (typeof sdk.track === 'function') sdk.track(name, { properties: rec });
+                } catch (e4) { }
+            }
+        } catch (e) { }
+    };
+    /* 统一委托：不改动页面原有事件、不 preventDefault，埋点失败绝不阻断交互 */
+    document.addEventListener('click', function (e) {
+        try {
+            var t = e.target && e.target.closest
+                ? e.target.closest('a[href], button[data-act], .tab[data-tab], #btnStart') : null;
+            if (!t) return;
+            var tag = (t.tagName || '').toLowerCase();
+            if (tag === 'a') {
+                var href = (t.getAttribute('href') || '').split('/').pop().split('?')[0];
+                if (/\.html$/.test(href)) window.pivotTrack('entry_click_share', { slot: href });
+            } else if (t.hasAttribute('data-tab')) {
+                window.pivotTrack('lab_use_rate', { tab: t.getAttribute('data-tab') });
+            } else {
+                var act = t.getAttribute('data-act') || '';
+                if (act === 'copy' || act === 'download' || act === 'export' || act === 'share') {
+                    window.pivotTrack('export_rate', { slot: act });
+                }
+            }
+            if (t.id === 'btnStart') window.pivotTrack('wizard_complete_rate', { result: 'start' });
+        } catch (err) { }
+    }, false);
+})();
+</script>
+</head>
+<body data-arcade="1">
+<div class="glow" aria-hidden="true"></div>
+<header class="arc-nav" aria-label="全局导航">
+    <a class="an-brand" href="/index.html" aria-label="弈枢 PIVOT 首页">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#111315" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"/><path fill="#d9ff43" d="M100 70 L130 100 L100 130 L70 100 Z"/></svg>
+        <b>弈枢</b><span>PIVOT</span>
+    </a>
+    <nav class="an-links" aria-label="页面导航">
+        <a href="/index.html">首页</a>
+        <a href="/recommend.html">定阵推荐</a>
+        <a href="/transition.html">过渡推演</a>
+        <a href="/lab.html">实验室</a>
+        <a href="/builder.html">阵容录入</a>
+    </nav>
+    <div class="an-tools">
+        <button type="button" id="btnTheme" aria-label="切换深浅色" title="切换深浅色">◐ <span>主题</span></button>
+        <button type="button" id="btnScan" aria-pressed="true" aria-label="切换扫描线" title="切换扫描线">▤ <span>扫描线</span></button>
+    </div>
+</header>
+<div class="stage">
+
+    <div class="wiz-progress" id="wizProgress" role="progressbar" aria-label="推演步骤" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+        <span class="wp-step" data-step="1"><i>1</i>海克斯</span>
+        <span class="wp-step" data-step="2"><i>2</i>装备</span>
+        <span class="wp-step" data-step="3"><i>3</i>核心弈子</span>
+        <span class="wp-step" data-step="4"><i>4</i>排兵布阵</span>
+        <span class="wp-label" id="wpLabel">第 1 / 4 步</span>
+    </div>
+    <!-- ============ 00 启动屏 ============ -->
+    <section class="screen is-on" data-screen="title" aria-label="开始游戏">
+        <div class="title-wrap">
+            <p class="t-kicker">PIVOT ARCADE · S20 · LOCAL</p>
+            <svg class="t-mark" viewBox="0 0 200 200" role="img" aria-label="弈枢标志">
+                <circle cx="100" cy="100" r="94"></circle>
+                <path class="ring" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"></path>
+                <path class="core" d="M100 70 L130 100 L100 130 L70 100 Z"></path>
+            </svg>
+            <h1 class="t-name">弈枢<small>PIVOT</small></h1>
+            <p class="t-sub">
+                一步一步来，不堆功能。<br>
+                先看 <b>海克斯</b><i>›</i> 再看 <b>装备</b><i>›</i> 再定 <b>核心弈子</b><i>›</i> 最后 <b>排兵布阵</b>。
+            </p>
+            <button class="start blink" id="btnStart" type="button">
+                <span>开始游戏</span>
+                <i>PRESS START</i>
+            </button>
+            <p class="t-hint"><k>ENTER</k> 开始 &nbsp;·&nbsp; <k>ESC</k> 返回上一步</p>
+        </div>
+    </section>
+
+    <!-- ============ 01 HUB 三选 ============ -->
+    <section class="screen" data-screen="hub" aria-label="选择要补充的信息">
+        <div class="inner">
+            <header class="stepbar">
+                <span class="step-no">00</span>
+                <div class="step-title">
+                    <b>这一局，你先看哪一块？</b>
+                    <i>三项按顺序走一遍也行；只选其中一两项，直接开算</i>
+                </div>
+                <button class="ghost" type="button" data-act="reset">重新开局</button>
+            </header>
+
+            <div class="hub-wrap">
+                <div class="rail" aria-hidden="true">
+                    <span class="on">01 海克斯</span><span>02 装备</span><span>03 核心弈子</span><span>04 排兵布阵</span>
+                </div>
+
+                <div class="menu">
+                    <button class="menu-row" type="button" data-go="hex">
+                        <span class="mr-no">01</span>
+                        <span class="mr-body">
+                            <span class="mr-title"><b>海克斯</b><em id="hexCount">0/3</em></span>
+                            <span class="mr-desc">决定 <b>阵容匹配</b>：白银 / 黄金 / 棱彩各选一个，系统按你的海克斯给候选阵容排序。</span>
+                            <span class="pc-chips" id="hexChips"><span class="pc-empty">尚未选择</span></span>
+                        </span>
+                        <span class="mr-val">阵容匹配</span>
+                        <span class="mr-go">进入 ›</span>
+                    </button>
+
+                    <button class="menu-row" type="button" data-go="item">
+                        <span class="mr-no">02</span>
+                        <span class="mr-body">
+                            <span class="mr-title"><b>已有装备</b><em id="itemCount">0 件</em></span>
+                            <span class="mr-desc">决定 <b>装备运用</b>：手上有什么，就告诉你该给谁、能拿什么替、还缺哪件。</span>
+                            <span class="pc-chips" id="itemChips"><span class="pc-empty">尚未选择</span></span>
+                        </span>
+                        <span class="mr-val">装备运用</span>
+                        <span class="mr-go">进入 ›</span>
+                    </button>
+
+                    <button class="menu-row" type="button" data-go="unit">
+                        <span class="mr-no">03</span>
+                        <span class="mr-body">
+                            <span class="mr-title"><b>核心弈子</b><em id="unitCount">0 张</em></span>
+                            <span class="mr-desc">决定 <b>核心与走位</b>：锁住已经在手里的牌，阵容会围绕它们排格。</span>
+                            <span class="pc-chips" id="unitChips"><span class="pc-empty">尚未选择</span></span>
+                        </span>
+                        <span class="mr-val">核心走位</span>
+                        <span class="mr-go">进入 ›</span>
+                    </button>
+                </div>
+            </div>
+
+            <footer class="stepfoot">
+                <span class="selbar" id="hubHint">至少选一项，推演才有依据</span>
+                <span class="spacer"></span>
+                <button class="cta" id="btnForm" type="button">排兵布阵 <span aria-hidden="true">→</span></button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ============ 02 海克斯 ============ -->
+    <section class="screen" data-screen="hex" aria-label="选择海克斯">
+        <div class="inner">
+            <header class="stepbar">
+                <span class="step-no">01</span>
+                <div class="step-title">
+                    <b>你这一局拿到了哪些海克斯？</b>
+                    <i>白银 / 黄金 / 棱彩各选 1 个；点第二次可取消 · 已按拼音 A→Z 排序</i>
+                </div>
+                <button class="ghost" type="button" data-go="hub">返回</button>
+            </header>
+
+            <div class="tabs" id="hexTabs" role="tablist"></div>
+            <div class="three-legend" aria-label="海克斯稀有度图例">
+                <span><i class="lg-silver"></i>白银</span><span><i class="lg-gold"></i>黄金</span><span><i class="lg-prism"></i>棱彩</span>
+                <span class="hex-legend-note">每档各选 1 个；上方 A–Z 可按首字母筛</span>
+            </div>
+            <div class="search"><label class="sr-only" for="hexSearch">搜索海克斯：名称、全拼或单个首字母</label><input id="hexSearch" type="search" placeholder="输入名称 / 拼音；只打一个字母可筛首字母，如 Z" autocomplete="off"></div>
+            <div class="alpha" id="hexAlpha" aria-label="首字母筛选"></div>
+            <div class="scroll"><div id="hexList"></div></div>
+            <div class="selbar" id="hexSel"></div>
+
+            <footer class="stepfoot">
+                <button class="cta ghost-cta" type="button" data-go="hub">← 返回</button>
+                <span class="spacer"></span>
+                <button class="cta" type="button" data-go="item">下一步 · 装备 <span aria-hidden="true">→</span></button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ============ 03 装备 ============ -->
+    <section class="screen" data-screen="item" aria-label="选择已有装备">
+        <div class="inner">
+            <header class="stepbar">
+                <span class="step-no">02</span>
+                <div class="step-title">
+                    <b>你现在手里有什么装备？</b>
+                    <i>散件和成装都能选，最多 10 件；选得越准，替代方案越具体</i>
+                </div>
+                <button class="ghost" type="button" data-go="hub">返回</button>
+            </header>
+
+            <div class="tabs" id="itemTabs" role="tablist"></div>
+            <div class="scroll"><div class="igrid" id="itemGrid"></div></div>
+            <div class="selbar" id="itemSel"></div>
+
+            <footer class="stepfoot">
+                <button class="cta ghost-cta" type="button" data-go="hex">← 上一步</button>
+                <span class="spacer"></span>
+                <button class="cta" type="button" data-go="unit">下一步 · 核心弈子 <span aria-hidden="true">→</span></button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ============ 04 核心弈子 ============ -->
+    <section class="screen" data-screen="unit" aria-label="选择核心弈子">
+        <div class="inner">
+            <header class="stepbar">
+                <span class="step-no">03</span>
+                <div class="step-title">
+                    <b>你手里已经锁了哪几张牌？</b>
+                    <i>最多 8 张；这几张会作为阵容的核心，站位围绕它们排</i>
+                </div>
+                <button class="ghost" type="button" data-go="hub">返回</button>
+            </header>
+
+            <div class="tabs" id="unitTabs" role="tablist"></div>
+            <div class="scroll"><div class="ugrid" id="unitGrid"></div></div>
+            <div class="selbar" id="unitSel"></div>
+
+            <footer class="stepfoot">
+                <button class="cta ghost-cta" type="button" data-go="item">← 上一步</button>
+                <span class="spacer"></span>
+                <button class="cta" id="btnGo" type="button">排兵布阵 <span aria-hidden="true">→</span></button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ============ 05 结果 ============ -->
+    <section class="screen" data-screen="result" aria-label="阵容推荐结果">
+        <div class="inner">
+            <header class="stepbar">
+                <span class="step-no">04</span>
+                <div class="step-title">
+                    <b id="resTitle">排兵布阵</b>
+                    <i id="resSub">按你的选择算出可行方案</i>
+                </div>
+                <button class="ghost" type="button" data-go="hub">改配置</button>
+            </header>
+
+            <div class="res-tools" role="group" aria-label="方案工具">
+                <button class="tool" type="button" data-act="save" title="收藏到方案库">☆ 收藏</button>
+                <button class="tool" type="button" data-act="copy" title="复制纯文本方案">⧉ 复制</button>
+                <button class="tool" type="button" data-act="export" title="下载 Markdown">↓ 导出</button>
+                <button class="tool" type="button" data-act="share" title="复制带选择的分享链接">↗ 分享</button>
+                <button class="tool" type="button" data-act="editboard" aria-pressed="false" title="拖动棋子调整站位">✥ 编辑站位</button>
+                <a class="tool" href="/lab.html" title="方案对比 / 数据健康 / 阈值计算">▦ 实验室</a>
+            </div>
+            <div class="res-wrap">
+                <aside class="picks" id="picks" aria-label="候选方案"></aside>
+                <div class="detail" id="detail" aria-live="polite" aria-atomic="false"></div>
+            </div>
+
+            <footer class="stepfoot">
+                <button class="cta ghost-cta" type="button" data-go="unit">← 改弈子</button>
+                <span class="spacer"></span>
+                <button class="cta ghost-cta" type="button" data-act="restart">再来一局</button>
+                <a class="cta" href="/recommend.html">完整定阵页 <span aria-hidden="true">↗</span></a>
+            </footer>
+        </div>
+    </section>
+
+</div>
+
+<div class="scan" aria-hidden="true"></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    /* ================= 状态 ================= */
+    var S = {
+        screen: 'title',
+        hex: { 1: null, 2: null, 3: null },
+        items: [],
+        units: [],
+        hexTab: 1,
+        hexQ: '',
+        alpha: null,
+        itemTab: 'component',
+        unitCost: 0,
+        comps: [],
+        pick: 0,
+        relaxed: false,
+        lastHexes: [],
+        editBoard: false,
+        reqToken: 0
+    };
+
+    var DB = {
+        hex: { 1: [], 2: [], 3: [] },
+        equips: { components: {}, finished: {} },
+        champs: {}, icons: {},
+        initials: {}, pinyin: {}
+    };
+    var HEX_LV = { 1: 'silver', 2: 'gold', 3: 'prismatic' };
+    var HEX_CN = { 1: '白银', 2: '黄金', 3: '棱彩' };
+    var MAX_ITEM = 10, MAX_UNIT = 8;
+    var TIER_CLS = { 'T0': 'T0', 'T0.5': 'T05', 'T1': 'T1', 'T2': 'T2' };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var esc = function (s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    };
+
+    /* ================= 通用 ================= */
+    var toastTimer = null;
+    function toast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2200);
+    }
+
+    function wipe(cb) {
+        var el = $('wipe');
+        el.classList.remove('run');
+        void el.offsetWidth;
+        el.classList.add('run');
+        setTimeout(cb, 230);
+    }
+
+    function show(name) {
+        var from = document.querySelector('.screen.is-on');
+        var to = document.querySelector('.screen[data-screen="' + name + '"]');
+        if (!to || from === to) { return; }
+        wipe(function () {
+            if (from) { from.classList.remove('is-on'); }
+            to.classList.add('is-on');
+            S.screen = name;
+            if (name === 'hex') { renderHex(); }
+            if (name === 'item') { renderItems(); }
+            if (name === 'unit') { renderUnits(); }
+            if (name === 'hub') { renderHub(); }
+            /* 结果页由 runForm 的异步回包驱动，不用默认参数覆盖「计算中」状态 */
+            document.documentElement.dataset.screen = name;
+            updateProgress(name);
+        });
+    }
+
+    function getJSON(url) {
+        return fetch(url, { cache: 'no-store' }).then(function (r) {
+            if (!r.ok) { throw new Error('HTTP ' + r.status); }
+            return r.json();
+        });
+    }
+
+    function postJSON(url, body) {
+        return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        }).then(function (r) { return r.json(); });
+    }
+
+
+    /* ================= 状态持久化 / 分享 / 主题 / 工具 ================= */
+    var STATE_KEY = 'pivot-state-v1';
+    var PLANS_KEY = 'pivot-plans-v1';
+    var SCAN_KEY = 'pivot-scan';
+
+    function snapshot() {
+        return { h: { 1: S.hex[1], 2: S.hex[2], 3: S.hex[3] }, i: S.items.slice(), u: S.units.slice() };
+    }
+    function applyState(o) {
+        if (!o || typeof o !== 'object') { return false; }
+        S.hex = { 1: null, 2: null, 3: null };
+        if (o.h && typeof o.h === 'object') {
+            [1, 2, 3].forEach(function (k) { if (o.h[k]) { S.hex[k] = String(o.h[k]); } });
+        }
+        S.items = Array.isArray(o.i) ? o.i.slice(0, 10).map(String) : [];
+        S.units = Array.isArray(o.u) ? o.u.slice(0, 8).map(String) : [];
+        return true;
+    }
+    function saveState() {
+        var st = snapshot();
+        try {
+            localStorage.setItem(STATE_KEY, JSON.stringify(st));
+            /* 与定阵推荐页共用选择：写它认识的三把 key，实现跨页继承 */
+            localStorage.setItem('joc17-rec-hex', JSON.stringify([1, 2, 3].map(function (k) { return st.h[k]; }).filter(Boolean)));
+            localStorage.setItem('joc17-rec-items', JSON.stringify(st.i));
+            localStorage.setItem('joc17-rec-owned', JSON.stringify(st.u));
+        } catch (e) { }
+    }
+    function b64e(str) {
+        return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function b64d(str) {
+        str = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (str.length % 4) { str += '='; }
+        return decodeURIComponent(escape(atob(str)));
+    }
+    function restoreState() {
+        var m = (location.hash || '').match(/[#&]s=([^&]+)/);
+        if (m) {
+            try { if (applyState(JSON.parse(b64d(m[1])))) { renderHub(); return 'share'; } } catch (e) { }
+        }
+        try {
+            var raw = localStorage.getItem(STATE_KEY);
+            if (raw && applyState(JSON.parse(raw))) { renderHub(); }
+        } catch (e) { }
+        return 'local';
+    }
+    function updateProgress(name) {
+        var step = { title: 0, hub: 1, hex: 1, item: 2, unit: 3, result: 4 }[name] || 0;
+        var bar = $('wizProgress');
+        if (!bar) { return; }
+        bar.style.display = step ? 'flex' : 'none';
+        bar.setAttribute('aria-valuenow', String(Math.max(1, step)));
+        bar.querySelectorAll('.wp-step').forEach(function (el) {
+            var n = Number(el.getAttribute('data-step'));
+            el.classList.toggle('on', n === step);
+            el.classList.toggle('done', n < step);
+            el.setAttribute('aria-current', n === step ? 'step' : 'false');
+        });
+        $('wpLabel').textContent = '第 ' + Math.max(1, step) + ' / 4 步';
+    }
+    function initAppearance() {
+        var theme = 'dark';
+        try { theme = localStorage.getItem('joc17-theme') || 'dark'; } catch (e) { }
+        document.documentElement.dataset.arcadeTheme = theme === 'light' ? 'light' : 'dark';
+        var scan = 'on';
+        try { scan = localStorage.getItem(SCAN_KEY) || 'on'; } catch (e) { }
+        document.documentElement.dataset.scan = scan;
+        var bs = $('btnScan');
+        if (bs) { bs.setAttribute('aria-pressed', String(scan !== 'off')); }
+        $('btnTheme').addEventListener('click', function () {
+            var next = document.documentElement.dataset.arcadeTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.arcadeTheme = next;
+            try { localStorage.setItem('joc17-theme', next); } catch (e) { }
+            toast(next === 'light' ? '已切换明亮主题' : '已切换街机主题');
+        });
+        bs.addEventListener('click', function () {
+            var off = document.documentElement.dataset.scan === 'off';
+            document.documentElement.dataset.scan = off ? 'on' : 'off';
+            bs.setAttribute('aria-pressed', String(off));
+            try { localStorage.setItem(SCAN_KEY, off ? 'on' : 'off'); } catch (e) { }
+        });
+    }
+    function planText(c) {
+        if (!c) { return ''; }
+        var L = [];
+        L.push('# ' + (c.comp_name || '未命名阵容') + '  [' + (c.tier || '—') + ']');
+        L.push('依据：海克斯 ' + ([1, 2, 3].map(function (k) { return S.hex[k]; }).filter(Boolean).join('、') || '未选') +
+               ' ｜ 已有装备 ' + (S.items.join('、') || '未选') + ' ｜ 核心牌 ' + (S.units.join('、') || '未选'));
+        L.push('');
+        L.push('## 核心');
+        L.push('- 核心棋子：' + (c.core_units || []).join('、'));
+        L.push('- 羁绊：' + (c.traits || []).join('、'));
+        L.push('- 站位说明：' + (c.positioning || '暂无'));
+        var b = c.board_layout || {};
+        if (b.cells && b.cells.length) {
+            L.push('');
+            L.push('## 站位图（4 排 × 7 列）');
+            b.cells.forEach(function (row, i) {
+                L.push('- ' + ['第一排（前）', '第二排', '第三排', '第四排（后）'][i] + '：' + (row.filter(Boolean).join('、') || '空'));
+            });
+            if (b.bench && b.bench.length) { L.push('- 替补（超编）：' + b.bench.join('、')); }
+        }
+        var p = c.item_plan || {};
+        if (p.lanes && p.lanes.length) {
+            L.push('');
+            L.push('## 装备运用');
+            L.push('- 已有：' + (p.owned || []).join('、'));
+            p.lanes.forEach(function (lane) {
+                L.push('- ' + lane.unit + '（' + (lane.role === 'carry' ? '主C' : '主坦') + '）');
+                (lane.slots || []).forEach(function (x) {
+                    var tag = { have: '直接上', swap: '替换', alt: '临时顶', need: '待补' }[x.status] || x.status;
+                    L.push('  - ' + x.target + '：' + tag + (x.use ? ' → ' + x.use : '') + (x.hint ? '（' + x.hint + '）' : ''));
+                });
+            });
+        }
+        (c.trait_rewards || []).forEach(function (r) {
+            var rw = r.rewards;
+            if (!rw || !rw.tiers) { return; }
+            L.push('');
+            L.push('## 羁绊层数奖励 · ' + r.name + '（当前 ' + (r.layer == null ? '—' : r.layer) + ' 层）');
+            rw.tiers.forEach(function (t) {
+                L.push('- ' + t.layer + '：' + (t.rows || []).map(function (x) {
+                    return (x.pct == null ? '' : x.pct + '% ') + (x.items || []).join(' + ');
+                }).join(' / '));
+            });
+            if (rw.missing && rw.missing.length) { L.push('- 原图未收录：' + rw.missing.join(' / ') + ' 层'); }
+        });
+        L.push('');
+        L.push('> 弈枢 PIVOT · S20 / 19.19.1 · 本地推演');
+        return L.join('\n');
+    }
+    function copyText(txt, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { toast(okMsg); },
+                function () { legacyCopy(txt, okMsg); });
+        } else { legacyCopy(txt, okMsg); }
+    }
+    function legacyCopy(txt, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('复制失败，请用导出'); }
+        document.body.removeChild(ta);
+    }
+    function savePlan() {
+        var c = S.comps[S.pick];
+        if (!c) { toast('先选一套方案'); return; }
+        var plans = [];
+        try { plans = JSON.parse(localStorage.getItem(PLANS_KEY) || '[]') || []; } catch (e) { }
+        plans = plans.filter(function (p) { return p.name !== c.comp_name; });
+        plans.unshift({ ts: Date.now(), name: c.comp_name, tier: c.tier || '—',
+                        fit: c.fit_score || 0, comp: c, state: snapshot() });
+        try { localStorage.setItem(PLANS_KEY, JSON.stringify(plans.slice(0, 8))); toast('已收藏，去实验室可并排对比'); }
+        catch (e) { toast('本地存储不可用'); }
+    }
+    function exportPlan() {
+        var c = S.comps[S.pick];
+        if (!c) { toast('先选一套方案'); return; }
+        var blob = new Blob([planText(c)], { type: 'text/markdown;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (c.comp_name || 'pivot-plan').replace(/[\\/:*?"<>|]/g, '_') + '.md';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+        toast('已导出 Markdown');
+    }
+    function sharePlan() {
+        var url = location.origin + '/play.html#s=' + b64e(JSON.stringify(snapshot()));
+        try { history.replaceState(null, '', '#s=' + b64e(JSON.stringify(snapshot()))); } catch (e) { }
+        copyText(url, '分享链接已复制（含当前选择）');
+    }
+    function toggleBoardEdit(btn) {
+        if (!S.comps[S.pick]) { toast('先算出一套方案'); return; }
+        S.editBoard = !S.editBoard;
+        btn.setAttribute('aria-pressed', String(S.editBoard));
+        renderDetail(S.comps[S.pick]);
+        toast(S.editBoard ? '站位编辑已开启' : '站位编辑已结束');
+    }
+    function initBoardDrag() {
+        var d = $('detail');
+        var src = null;
+        d.addEventListener('dragstart', function (e) {
+            var c = e.target.closest && e.target.closest('.cell.has[draggable="true"]');
+            if (!c) { return; }
+            src = c; c.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', c.getAttribute('data-rc')); } catch (err) { }
+        });
+        d.addEventListener('dragover', function (e) {
+            var c = e.target.closest && e.target.closest('.cell');
+            if (!c || !src) { return; }
+            e.preventDefault(); c.classList.add('drag-over');
+        });
+        d.addEventListener('dragleave', function (e) {
+            var c = e.target.closest && e.target.closest('.cell');
+            if (c) { c.classList.remove('drag-over'); }
+        });
+        d.addEventListener('drop', function (e) {
+            var c = e.target.closest && e.target.closest('.cell');
+            if (!c || !src) { return; }
+            e.preventDefault();
+            c.classList.remove('drag-over'); src.classList.remove('dragging');
+            var a = (src.getAttribute('data-rc') || '').split(',').map(Number);
+            var b = (c.getAttribute('data-rc') || '').split(',').map(Number);
+            var comp = S.comps[S.pick];
+            if (!comp || !comp.board_layout || a.length !== 2 || b.length !== 2) { return; }
+            var cells = comp.board_layout.cells;
+            var na = cells[a[0]][a[1]], nb = cells[b[0]][b[1]];
+            cells[a[0]][a[1]] = nb; cells[b[0]][b[1]] = na;
+            (comp.board_layout.units || []).forEach(function (u) {
+                if (u.name === na) { u.row = b[0] + 1; u.col = b[1] + 1; }
+                else if (u.name === nb) { u.row = a[0] + 1; u.col = a[1] + 1; }
+            });
+            src = null;
+            renderDetail(comp);
+            toast('站位已调整（仅本次会话生效）');
+        });
+        d.addEventListener('dragend', function () {
+            if (src) { src.classList.remove('dragging'); src = null; }
+            d.querySelectorAll('.drag-over').forEach(function (x) { x.classList.remove('drag-over'); });
+        });
+    }
+    function initTools() {
+        document.querySelectorAll('[data-act]').forEach(function (b) {
+            if (b.getAttribute('data-act') !== 'save' && b.getAttribute('data-act') !== 'copy' &&
+                b.getAttribute('data-act') !== 'export' && b.getAttribute('data-act') !== 'share' &&
+                b.getAttribute('data-act') !== 'editboard') { return; }
+            b.addEventListener('click', function () {
+                var a = b.getAttribute('data-act');
+                if (a === 'save') { savePlan(); }
+                else if (a === 'copy') { copyText(planText(S.comps[S.pick]), '方案已复制'); }
+                else if (a === 'export') { exportPlan(); }
+                else if (a === 'share') { sharePlan(); }
+                else if (a === 'editboard') { toggleBoardEdit(b); }
+            });
+        });
+        initBoardDrag();
+    }
+
+    /* ================= 启动 ================= */
+    function boot() {
+        Promise.all([
+            getJSON('/api/hexes').catch(function () { return {}; }),
+            getJSON('/api/equips').catch(function () { return {}; }),
+            getJSON('/api/champions').catch(function () { return {}; })
+        ]).then(function (res) {
+            var h = res[0] || {};
+            DB.hex[1] = (h.silver || []).slice();
+            DB.hex[2] = (h.gold || []).slice();
+            DB.hex[3] = (h.prismatic || []).slice();
+            DB.initials = h.initials || {};
+            DB.pinyin = h.pinyin || {};
+            // 兜底：老数据没有拼音索引时，退回浏览器的中文排序，分组统一落到 #
+            if (!Object.keys(DB.initials).length && typeof Intl !== 'undefined' && Intl.Collator) {
+                var zh = new Intl.Collator('zh-Hans-CN', { numeric: true, sensitivity: 'base' });
+                [1, 2, 3].forEach(function (k) { DB.hex[k].sort(zh.compare); });
+            }
+
+            var e = res[1] || {};
+            DB.equips.components = e.components || {};
+            DB.equips.finished = e.finished || {};
+            Object.keys(DB.equips.components).forEach(function (n) {
+                DB.icons[n] = (DB.equips.components[n] || {}).icon || '';
+            });
+            Object.keys(DB.equips.finished).forEach(function (n) {
+                DB.icons[n] = (DB.equips.finished[n] || {}).icon || '';
+            });
+
+            var c = res[2] || {};
+            DB.champs = c.data || c || {};
+
+            renderHub();
+            var from = restoreState();
+            if (from === 'share') { toast('已从分享链接恢复选择'); }
+        }).catch(function (err) {
+            toast('数据加载失败：' + err.message);
+        });
+    }
+
+    function avatar(name) {
+        var ch = DB.champs[name];
+        return ch && ch.avatar ? ch.avatar : '';
+    }
+    function champTraits(name) {
+        var ch = DB.champs[name];
+        var t = ch && ch.traits;
+        return Array.isArray(t) ? t : [];
+    }
+    function iconOf(name) { return DB.icons[name] || ''; }
+
+    /* ================= HUB ================= */
+    function renderHub() {
+        var hexPicked = [1, 2, 3].map(function (k) { return S.hex[k]; }).filter(Boolean);
+        $('hexCount').textContent = hexPicked.length + '/3';
+
+        var box = $('hexChips');
+        box.innerHTML = hexPicked.length
+            ? hexPicked.map(function (n) {
+                var lv = 0;
+                [1, 2, 3].forEach(function (k) { if (S.hex[k] === n) { lv = k; } });
+                return '<span class="pc-chip s' + lv + '">' + esc(n) + '</span>';
+            }).join('')
+            : '<span class="pc-empty">尚未选择</span>';
+
+        $('itemCount').textContent = S.items.length + ' 件';
+        $('itemChips').innerHTML = S.items.length
+            ? S.items.map(function (n) { return '<span class="pc-chip">' + esc(n) + '</span>'; }).join('')
+            : '<span class="pc-empty">尚未选择</span>';
+
+        $('unitCount').textContent = S.units.length + ' 张';
+        $('unitChips').innerHTML = S.units.length
+            ? S.units.map(function (n) { return '<span class="pc-chip">' + esc(n) + '</span>'; }).join('')
+            : '<span class="pc-empty">尚未选择</span>';
+
+        document.querySelectorAll('.menu-row').forEach(function (card) {
+            var go = card.getAttribute('data-go');
+            var done = (go === 'hex' && hexPicked.length) ||
+                (go === 'item' && S.items.length) ||
+                (go === 'unit' && S.units.length);
+            card.classList.toggle('done', !!done);
+        });
+
+        var total = hexPicked.length + S.items.length + S.units.length;
+        $('hubHint').textContent = total
+            ? '已选 ' + hexPicked.length + ' 海克斯 · ' + S.items.length + ' 装备 · ' + S.units.length + ' 弈子'
+            : '至少选一项，推演才有依据';
+        $('btnForm').disabled = false;
+    }
+
+    /* ================= 海克斯 ================= */
+    function renderHexTabs() {
+        $('hexTabs').innerHTML = [1, 2, 3].map(function (k) {
+            var cls = { 1: 't-silver', 2: 't-gold', 3: 't-prism' }[k];
+            var on = S.hexTab === k ? ' on' : '';
+            var has = S.hex[k] ? ' · ' + esc(S.hex[k]).slice(0, 8) : '';
+            return '<button class="tab ' + cls + on + '" type="button" role="tab" data-hex="' + k + '"' +
+                ' aria-selected="' + (S.hexTab === k) + '">' + HEX_CN[k] +
+                ' <b>' + DB.hex[k].length + '</b>' + (has ? ' ✔' : '') + '</button>';
+        }).join('');
+    }
+
+    function hInit(n) { return DB.initials[n] || '#'; }
+    function hPy(n) { return (DB.pinyin[n] || '').replace(/[^a-z0-9]/g, ''); }
+    function cmpHex(a, b) {
+        var pa = hPy(a) || a.toLowerCase(), pb = hPy(b) || b.toLowerCase();
+        return pa.localeCompare(pb, 'en') || a.localeCompare(b, 'zh-Hans-CN');
+    }
+    function chipHTML(list) {
+        return list.map(function (n) {
+            var on = S.hex[S.hexTab] === n ? ' on' : '';
+            return '<button class="chip' + on + '" type="button" data-hex-pick="' + esc(n) + '"' +
+                ' title="' + esc(n) + '">' + esc(n) + '</button>';
+        }).join('');
+    }
+    function renderAlpha(cnt, total, active) {
+        var keys = ['#'].concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+        $('hexAlpha').innerHTML = '<span class="a-lbl">A–Z</span>' +
+            '<button class="all' + (active ? '' : ' on') + '" type="button" data-alpha="all">全部<b>' + total + '</b></button>' +
+            keys.map(function (k) {
+                var c = cnt[k] || 0;
+                return '<button class="' + (active === k ? 'on' : '') + (c ? '' : ' zero') +
+                    '" type="button" data-alpha="' + k + '"' + (c ? '' : ' disabled') +
+                    '>' + k + '<b>' + c + '</b></button>';
+            }).join('');
+    }
+
+    function renderHex() {
+        renderHexTabs();
+        var all = DB.hex[S.hexTab].slice();
+        var cnt = {};
+        all.forEach(function (n) { var k = hInit(n); cnt[k] = (cnt[k] || 0) + 1; });
+        // 换颜色后若当前字母在这档一个都没有，自动放开筛选，避免死路
+        if (S.alpha && !cnt[S.alpha]) { S.alpha = null; }
+
+        var q = S.hexQ.trim().toLowerCase();
+        var letterOnly = /^[a-z]$/.test(q);
+        var active = letterOnly ? q.toUpperCase() : S.alpha;
+        renderAlpha(cnt, all.length, active);
+
+        var list = all.filter(function (n) {
+            if (letterOnly || !q) { return true; }
+            return String(n).toLowerCase().indexOf(q) >= 0 || hPy(n).indexOf(q) >= 0;
+        });
+        if (active) {
+            list = list.filter(function (n) { return hInit(n) === active; });
+        }
+        list.sort(cmpHex);
+
+        var html = '';
+        if (q && !letterOnly) {
+            html += '<p class="hex-count">找到 ' + list.length + ' 个 · 按拼音排序</p>';
+        } else if (active) {
+            html += '<p class="hex-count">首字母 ' + active + ' · ' + list.length + ' 个（点「全部」可看回所有分组）</p>';
+        } else {
+            html += '<p class="hex-count">按拼音首字母分组 · 共 ' + all.length + ' 个</p>';
+        }
+        if (!list.length) {
+            html += '<p class="empty">这一档没有匹配的海克斯</p>';
+        } else if (q && !letterOnly) {
+            html += '<div class="chips">' + chipHTML(list) + '</div>';
+        } else {
+            var groups = {};
+            list.forEach(function (n) { (groups[hInit(n)] = groups[hInit(n)] || []).push(n); });
+            var keys = Object.keys(groups).sort(function (a, b) {
+                if (a === '#') { return 1; }
+                if (b === '#') { return -1; }
+                return a.localeCompare(b, 'en');
+            });
+            html += keys.map(function (k) {
+                return '<div class="hgroup"><div class="hgroup-h"><b>' + k + '</b><i>' +
+                    groups[k].length + ' 个</i></div><div class="chips">' +
+                    chipHTML(groups[k]) + '</div></div>';
+            }).join('');
+        }
+        $('hexList').innerHTML = html;
+        renderHexSel();
+    }
+
+    function renderHexSel() {
+        var picked = [1, 2, 3].filter(function (k) { return S.hex[k]; });
+        $('hexSel').innerHTML = picked.length
+            ? '<span class="lbl">已选</span>' + [1, 2, 3].map(function (k) {
+                if (!S.hex[k]) { return ''; }
+                return '<span class="pill s' + k + '">' + HEX_CN[k] + ' · ' + esc(S.hex[k]) +
+                    '<button type="button" data-hex-del="' + k + '" aria-label="取消">×</button></span>';
+            }).join('')
+            : '<span class="lbl">还没有选海克斯——不选也能算，只是排序会按梯队来</span>';
+    }
+
+    function pickHex(name) {
+        var k = S.hexTab;
+        S.hex[k] = (S.hex[k] === name) ? null : name;
+        renderHex();
+    }
+
+    /* ================= 装备 ================= */
+    function renderItemTabs() {
+        var c = Object.keys(DB.equips.components).length;
+        var f = Object.keys(DB.equips.finished).length;
+        $('itemTabs').innerHTML = [
+            ['component', '散件', c],
+            ['finished', '成装', f]
+        ].map(function (t) {
+            var on = S.itemTab === t[0] ? ' on' : '';
+            return '<button class="tab' + on + '" type="button" role="tab" data-item-tab="' + t[0] + '"' +
+                ' aria-selected="' + (S.itemTab === t[0]) + '">' + t[1] + ' <b>' + t[2] + '</b></button>';
+        }).join('');
+    }
+
+    function renderItems() {
+        renderItemTabs();
+        var src = S.itemTab === 'component' ? DB.equips.components : DB.equips.finished;
+        var names = Object.keys(src);
+        $('itemGrid').innerHTML = names.map(function (n) {
+            var on = S.items.indexOf(n) >= 0 ? ' on' : '';
+            var ic = iconOf(n);
+            return '<button class="icard' + on + '" type="button" data-item="' + esc(n) + '" title="' + esc(n) + '">' +
+                (ic ? '<img src="' + esc(ic) + '" alt="" loading="lazy">' : '') +
+                '<span>' + esc(n) + '</span></button>';
+        }).join('');
+        renderItemSel();
+    }
+
+    function renderItemSel() {
+        $('itemSel').innerHTML = S.items.length
+            ? '<span class="lbl">已选 ' + S.items.length + '/' + MAX_ITEM + '</span>' +
+            S.items.map(function (n) {
+                return '<span class="pill">' + esc(n) +
+                    '<button type="button" data-item-del="' + esc(n) + '" aria-label="取消">×</button></span>';
+            }).join('')
+            : '<span class="lbl">手上一件都没有？跳过这步也行</span>';
+    }
+
+    function pickItem(name) {
+        var i = S.items.indexOf(name);
+        if (i >= 0) { S.items.splice(i, 1); }
+        else {
+            if (S.items.length >= MAX_ITEM) { toast('最多选 ' + MAX_ITEM + ' 件'); return; }
+            S.items.push(name);
+        }
+        renderItems();
+    }
+
+    /* ================= 弈子 ================= */
+    function renderUnitTabs() {
+        var costs = {};
+        Object.keys(DB.champs).forEach(function (n) {
+            var c = String((DB.champs[n] || {}).cost || '');
+            costs[c] = (costs[c] || 0) + 1;
+        });
+        var keys = ['0'].concat(Object.keys(costs).sort(function (a, b) { return a - b; }));
+        $('unitTabs').innerHTML = keys.map(function (c) {
+            var on = String(S.unitCost) === c ? ' on' : '';
+            var label = c === '0' ? '全部' : c + ' 费';
+            return '<button class="tab' + on + '" type="button" role="tab" data-cost="' + c + '"' +
+                ' aria-selected="' + (String(S.unitCost) === c) + '">' + label +
+                ' <b>' + (c === '0' ? String(Object.keys(DB.champs).length) : String(costs[c])) + '</b></button>';
+        }).join('');
+    }
+
+    function renderUnits() {
+        renderUnitTabs();
+        var names = Object.keys(DB.champs).filter(function (n) {
+            return !S.unitCost || String((DB.champs[n] || {}).cost) === String(S.unitCost);
+        });
+        names.sort(function (a, b) {
+            var ca = Number((DB.champs[a] || {}).cost || 0), cb = Number((DB.champs[b] || {}).cost || 0);
+            return ca - cb || a.localeCompare(b, 'zh');
+        });
+        $('unitGrid').innerHTML = names.map(function (n) {
+            var ch = DB.champs[n] || {};
+            var on = S.units.indexOf(n) >= 0 ? ' on' : '';
+            return '<button class="ucard' + on + '" type="button" data-unit="' + esc(n) + '" title="' + esc(n) + '">' +
+                '<span class="cst">' + esc(ch.cost || '') + '</span>' +
+                (ch.avatar ? '<img src="' + esc(ch.avatar) + '" alt="" loading="lazy">' : '') +
+                '<span>' + esc(n) + '</span></button>';
+        }).join('');
+        renderUnitSel();
+    }
+
+    function renderUnitSel() {
+        $('unitSel').innerHTML = S.units.length
+            ? '<span class="lbl">已锁 ' + S.units.length + '/' + MAX_UNIT + '</span>' +
+            S.units.map(function (n) {
+                return '<span class="pill">' + esc(n) +
+                    '<button type="button" data-unit-del="' + esc(n) + '" aria-label="取消">×</button></span>';
+            }).join('')
+            : '<span class="lbl">不锁牌也能算，只是核心会由阵容自己定</span>';
+    }
+
+    function pickUnit(name) {
+        var i = S.units.indexOf(name);
+        if (i >= 0) { S.units.splice(i, 1); }
+        else {
+            if (S.units.length >= MAX_UNIT) { toast('最多锁 ' + MAX_UNIT + ' 张'); return; }
+            S.units.push(name);
+        }
+        renderUnits();
+    }
+
+    /* ================= 结果 ================= */
+    function runForm() {
+        var hexes = [1, 2, 3].map(function (k) { return S.hex[k]; }).filter(Boolean);
+        var total = hexes.length + S.items.length + S.units.length;
+        if (!total) { toast('至少选一项再开算'); return; }
+
+        var myToken = ++S.reqToken;
+        $('detail').innerHTML = '<div class="loading">推演中…</div>';
+        $('picks').innerHTML = '';
+        $('resTitle').textContent = '排兵布阵';
+        $('resSub').textContent = '正在按你的选择计算';
+        show('result');
+
+        postJSON('/api/recommend', {
+            hextechs: hexes.join(','),
+            owned_units: S.units,
+            owned_items: S.items,
+            target_pop: Math.max(6, S.units.length + 2)
+        }).then(function (res) {
+            if (myToken !== S.reqToken) { return; }
+            if (!res || res.status !== 'success') {
+                throw new Error((res && res.message) || '接口返回异常');
+            }
+            var templates = (res.data && res.data.templates) || [];
+            templates.sort(function (a, b) {
+                return (b.fit_score || 0) - (a.fit_score || 0);
+            });
+            if (!templates.length) {
+                fallbackComps(hexes, myToken);
+                return;
+            }
+            S.comps = templates.slice(0, 8);
+            S.pick = 0;
+            S.relaxed = false;
+            S.lastHexes = hexes;
+            renderResult(false, hexes);
+        }).catch(function (err) {
+            if (myToken !== S.reqToken) { return; }
+            $('detail').innerHTML = '<div class="empty"><b>推演失败</b>' + esc(err.message) + '</div>';
+        });
+    }
+
+    function fallbackComps(hexes, myToken) {
+        getJSON('/api/comps?items=' + encodeURIComponent(S.items.join(','))).then(function (res) {
+            if (myToken !== undefined && myToken !== S.reqToken) { return; }
+            var list = (res && res.data) || [];
+            list.sort(function (a, b) {
+                var order = { 'T0': 0, 'T0.5': 1, 'T1': 2, 'T2': 3 };
+                return (order[a.tier] || 9) - (order[b.tier] || 9);
+            });
+            S.comps = list.slice(0, 8);
+            S.pick = 0;
+            S.relaxed = true;
+            S.lastHexes = hexes;
+            renderResult(true, hexes);
+        }).catch(function () {
+            $('detail').innerHTML = '<div class="empty"><b>没有算出来</b>换个组合再试一次</div>';
+        });
+    }
+
+    function basisText(relaxed) {
+        var hexes = [1, 2, 3].map(function (k) { return S.hex[k]; }).filter(Boolean);
+        var used = [];
+        if (hexes.length) { used.push('海克斯 ' + hexes.length); }
+        if (S.units.length) { used.push('核心牌 ' + S.units.length); }
+        if (S.items.length) { used.push('装备 ' + S.items.length); }
+        var input = used.length ? '已输入 ' + used.join(' · ') : '未输入条件';
+        var tail = S.items.length ? ' · 装备只影响下方调整建议' : '';
+        if (relaxed) {
+            return input + '；库里没有完全对上的方案，按梯队强度排序' + tail;
+        }
+        var parts = [];
+        if (hexes.length) { parts.push('海克斯命中'); }
+        if (S.units.length) { parts.push('核心牌命中'); }
+        return input + '；按 ' + (parts.length ? parts.join(' + ') : '梯队强度') +
+               ' 排的序' + tail + '，点左边换方案';
+    }
+
+    function renderResult(relaxed, hexes) {
+        window.pivotTrack && pivotTrack('wizard_complete_rate', { result: S.comps.length ? 'complete' : 'empty' });
+        var list = S.comps;
+        if (!list.length) {
+            $('picks').innerHTML = '';
+            $('detail').innerHTML = '<div class="empty"><b>没有匹配的方案</b>把条件放宽一点，比如去掉一两个海克斯</div>';
+            return;
+        }
+        $('resTitle').textContent = '排兵布阵 · ' + list.length + ' 套可行';
+        $('resSub').textContent = basisText(relaxed);
+
+        $('picks').innerHTML = list.map(function (c, i) {
+            var t = TIER_CLS[c.tier] || '';
+            return '<button class="pick-row' + (i === S.pick ? ' on' : '') + '" type="button" data-pick="' + i + '">' +
+                '<span class="pr-top"><span class="pr-no">' + String(i + 1).padStart(2, '0') + '</span>' +
+                '<span class="pr-tier ' + t + '">' + esc(c.tier || '—') + '</span>' +
+                (c.fit_score ? '<span class="pr-sub">+' + c.fit_score + '</span>' : '') + '</span>' +
+                '<span class="pr-name">' + esc(c.comp_name) + '</span>' +
+                (c.fit_score ? '<span class="fit-bar" title="命中分 ' + c.fit_score + '"><i style="width:' +
+                    Math.min(100, c.fit_score) + '%"></i></span>' : '') +
+                '<span class="pr-sub">' + esc((c.core_units || []).slice(0, 4).join(' · ')) + '</span>' +
+                '</button>';
+        }).join('');
+
+        renderDetail(list[S.pick], relaxed);
+    }
+
+    function rewardBlock(r) {
+        var rw = r.rewards;
+        if (!rw || !rw.tiers || !rw.tiers.length) { return ''; }
+        var rows = '';
+        if (rw.kind === 'threshold') {
+            rows = rw.tiers.map(function (t) {
+                return '<tr><td>' + t.layer + '</td><td>' + esc(t.rows[0].items.join(' + ')) + '</td></tr>';
+            }).join('');
+            rows = '<table class="rw-t"><thead><tr><th>热力值</th><th>奖励</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        } else {
+            var body = rw.tiers.map(function (t) {
+                return t.rows.map(function (row, i) {
+                    return '<tr>' +
+                        (i === 0 ? '<td rowspan="' + t.rows.length + '">' + t.layer +
+                            (t.truncated ? '<span class="rw-cut">截</span>' : '') + '</td>' : '') +
+                        '<td style="width:38px">' + (row.pct == null ? '—' : row.pct + '%') + '</td>' +
+                        '<td>' + esc(row.items.join(' + ')) + '</td></tr>';
+                }).join('');
+            }).join('');
+            rows = '<table class="rw-t"><thead><tr><th>层</th><th>%</th><th>奖励</th></tr></thead><tbody>' + body + '</tbody></table>';
+        }
+        var miss = (rw.missing && rw.missing.length)
+            ? '<p class="rw-miss">原图未收录 ' + rw.missing.join(' / ') + ' 层</p>' : '';
+        return '<div class="rw-box"><div class="rw-h">' + esc(r.name) +
+            ' <em>当前 ' + (r.layer == null ? '—' : r.layer) + ' 层</em></div>' + rows + miss + '</div>';
+    }
+
+    function boardHTML(board) {
+        if (!board || !board.cells || !board.cells.length) {
+            return '<p class="empty" style="padding:16px 0">这套没有站位数据</p>';
+        }
+        var rows = board.cells.map(function (row, ri) {
+            return '<div class="brow">' + row.map(function (name, ci) {
+                if (!name) { return '<span class="cell"></span>'; }
+                var u = (board.units || []).filter(function (x) { return x.name === name; })[0] || {};
+                var cls = u.role === 'carry' ? ' carry' : (u.role === 'tank' ? ' tank' : '');
+                var av = u.avatar || avatar(name);
+                return '<span class="cell has' + cls + '" title="' + esc(name) + '"' +
+                    (S.editBoard ? ' draggable="true" data-rc="' + ri + ',' + ci + '"' : '') + '>' +
+                    (av ? '<img src="' + esc(av) + '" alt="' + esc(name) + '" loading="lazy">' : '') +
+                    '<span class="cn">' + esc(name) + '</span></span>';
+            }).join('') + '</div>';
+        }).join('');
+        var bench = board.bench || [];
+        var benchNote = bench.length
+            ? '<p class="bench-note">⚠ 这套列出 ' + (board.units.length + bench.length) +
+              ' 子，超过棋盘 10 位；替补：' + esc(bench.join('、')) + '（上场时换下功能位）</p>'
+            : '';
+        var tip = S.editBoard
+            ? '<p class="board-tip">编辑中：按住棋子拖到空格或另一子上即可对调位置；再点「编辑站位」结束。</p>'
+            : '';
+        return '<div class="board' + (S.editBoard ? ' editing' : '') + '" id="boardEdit">' + rows + '</div>' + benchNote + tip +
+            '<div class="axis"><span>◀ 左翼</span><span>中线</span><span>右翼 ▶</span></div>' +
+            '<div class="axis" style="margin-top:2px"><span>1 排 = 前排咬人</span><span>4 排 = 后排输出</span></div>';
+    }
+
+    function lanesHTML(plan) {
+        if (!plan || !plan.lanes || !plan.lanes.length) {
+            return '<p class="empty" style="padding:16px 0">没有装备建议</p>';
+        }
+        var ST = { have: '已有', swap: '替换', alt: '顶替', need: '待补' };
+        return '<div class="lanes">' + plan.lanes.map(function (lane) {
+            var av = avatar(lane.unit);
+            var role = lane.role === 'carry' ? 'carry' : (lane.role === 'tank' ? 'tank' : '');
+            var roleCn = lane.role === 'carry' ? '主C' : (lane.role === 'tank' ? '主坦' : '功能');
+            var slots = (lane.slots || []).map(function (s) {
+                var ic = iconOf(s.status === 'need' ? s.target : (s.use || s.target));
+                var tail = s.status === 'need'
+                    ? (s.hint ? '<span class="ar">' + esc(s.hint) + '</span>' : '')
+                    : (s.use ? '<span class="ar">→ ' + esc(s.use) + '</span>' : '');
+                return '<div class="slot">' +
+                    (ic ? '<img src="' + esc(ic) + '" alt="">' : '') +
+                    '<span>' + esc(s.target) + '</span>' + tail +
+                    '<span class="st ' + s.status + '">' + (ST[s.status] || s.status) + '</span></div>';
+            }).join('');
+            return '<div class="lane"><div class="lane-h">' +
+                (av ? '<img src="' + esc(av) + '" alt="">' : '') +
+                '<b>' + esc(lane.unit) + '</b> <span class="role ' + role + '">' + roleCn + '</span></div>' +
+                slots + '</div>';
+        }).join('') + '</div>' +
+        (plan.combine && plan.combine.length
+            ? '<p class="rw-miss" style="margin-top:6px">散件可合：' +
+            esc(plan.combine.map(function (c) { return c.result + '(' + c.from.join('+') + ')'; }).join('、')) + '</p>'
+            : '');
+    }
+
+    function renderDetail(c, relaxed) {
+        if (!c) { $('detail').innerHTML = '<div class="empty">先在左边选一套方案</div>'; return; }
+        var rewards = c.trait_rewards || [];
+        var plan = c.item_plan || {};
+        var sum = plan.summary || {};
+        var html = '';
+
+        html += '<div class="d-head">' +
+            '<h2>' + esc(c.comp_name) + '</h2>' +
+            '<span class="pr-tier ' + (TIER_CLS[c.tier] || '') + '">' + esc(c.tier || '—') + '</span>' +
+            '<span class="d-tag">' + esc((c.traits || []).slice(0, 4).join(' / ')) + '</span>' +
+            '<span class="d-meta">' +
+            (sum.have != null ? '<span>已有 ' + sum.have + '</span>' : '') +
+            (sum.swap != null ? '<span>替换 ' + sum.swap + '</span>' : '') +
+            (sum.need != null ? '<span>待补 ' + sum.need + '</span>' : '') +
+            '</span></div>';
+
+        html += '<div class="block"><div class="block-h"><b>站位</b> 4 排 × 7 列</div>' + boardHTML(c.board_layout) + '</div>';
+        html += '<div class="block"><div class="block-h"><b>装备运用</b> 你有什么、该怎么给</div>' + lanesHTML(plan) + '</div>';
+        if (rewards.length) {
+            html += '<div class="block"><div class="block-h"><b>羁绊层数奖励</b> 达到这些层数能拿什么</div>' +
+                '<div class="rw">' + rewards.map(rewardBlock).join('') + '</div></div>';
+        }
+        if (c.gameplay) {
+            html += '<div class="block"><div class="block-h"><b>打法</b></div>' +
+                '<p class="rw-miss" style="font-size: 12px;line-height:1.8">' + esc(c.gameplay) + '</p></div>';
+        }
+        $('detail').innerHTML = html;
+        $('detail').scrollTop = 0;
+    }
+
+    /* ================= 事件 ================= */
+    document.addEventListener('click', function (e) {
+        setTimeout(saveState, 0);
+        var t = e.target.closest('button, a');
+        if (!t) { return; }
+
+        if (t.id === 'btnStart') { show('hub'); return; }
+        if (t.id === 'btnForm' || t.id === 'btnGo') { runForm(); return; }
+
+        var go = t.getAttribute('data-go');
+        if (go) {
+            if (go === 'result') { runForm(); } else { show(go); }
+            return;
+        }
+
+        if (t.getAttribute('data-act') === 'reset' || t.getAttribute('data-act') === 'restart') {
+            S.hex = { 1: null, 2: null, 3: null };
+            S.items = [];
+            S.units = [];
+            S.comps = [];
+            S.pick = 0;
+            S.hexQ = '';
+            S.alpha = null;
+            $('hexSearch').value = '';
+            show('hub');
+            return;
+        }
+
+        if (t.hasAttribute('data-alpha')) {
+            var av = t.getAttribute('data-alpha');
+            S.alpha = (av === 'all') ? null : av;
+            S.hexQ = '';
+            $('hexSearch').value = '';
+            renderHex();
+            return;
+        }
+        if (t.hasAttribute('data-hex')) { S.hexTab = Number(t.getAttribute('data-hex')); renderHex(); return; }
+        if (t.hasAttribute('data-hex-pick')) { pickHex(t.getAttribute('data-hex-pick')); return; }
+        if (t.hasAttribute('data-hex-del')) { S.hex[Number(t.getAttribute('data-hex-del'))] = null; renderHex(); return; }
+
+        if (t.hasAttribute('data-item-tab')) { S.itemTab = t.getAttribute('data-item-tab'); renderItems(); return; }
+        if (t.hasAttribute('data-item')) { pickItem(t.getAttribute('data-item')); return; }
+        if (t.hasAttribute('data-item-del')) {
+            var iv = t.getAttribute('data-item-del');
+            S.items.splice(S.items.indexOf(iv), 1);
+            renderItems();
+            return;
+        }
+
+        if (t.hasAttribute('data-cost')) { S.unitCost = Number(t.getAttribute('data-cost')); renderUnits(); return; }
+        if (t.hasAttribute('data-unit')) { pickUnit(t.getAttribute('data-unit')); return; }
+        if (t.hasAttribute('data-unit-del')) {
+            var uv = t.getAttribute('data-unit-del');
+            S.units.splice(S.units.indexOf(uv), 1);
+            renderUnits();
+            return;
+        }
+
+        if (t.hasAttribute('data-pick')) {
+            S.pick = Number(t.getAttribute('data-pick'));
+            document.querySelectorAll('.pick-row').forEach(function (b, i) {
+                b.classList.toggle('on', i === S.pick);
+            });
+            renderDetail(S.comps[S.pick]);
+            return;
+        }
+    });
+
+    $('hexSearch').addEventListener('input', function (e) {
+        S.hexQ = e.target.value;
+        // 单个字母 = 按首字母筛；输入多个字符则走名称/全拼的模糊匹配
+        if (!/^[a-zA-Z]$/.test(S.hexQ.trim())) { S.alpha = null; }
+        renderHex();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && S.screen === 'title') { show('hub'); return; }
+        if (e.key === 'Escape') {
+            if (S.screen === 'title') { return; }
+            if (S.screen === 'hub') { show('title'); return; }
+            if (S.screen === 'result') { show('hub'); return; }
+            show('hub');
+        }
+    });
+
+    initAppearance();
+    initTools();
+    updateProgress('title');
+    document.documentElement.dataset.screen = 'title';
+    boot();
+})();
+</script>
+</body>
+</html>

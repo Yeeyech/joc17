@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>推演实验室 · 弈枢 PIVOT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmN2IiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHBhdGggZmlsbD0iIzExMTMxNSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTAwIDE4IEwxODIgMTAwIEwxMDAgMTgyIEwxOCAxMDAgWiBNMTAwIDM2LjQgTDE2My42IDEwMCBMMTAwIDE2My42IEwzNi40IDEwMCBaIi8+PHBhdGggZmlsbD0iI0Q5RkY0MyIgZD0iTTEwMCA3MCBMMTMwIDEwMCBMMTAwIDEzMCBMNzAgMTAwIFoiLz48L3N2Zz4=">
+<style>
+    :root {
+        --ink:#111315; --ink-2:#3c403f; --ink-3:#5f625e;
+        --paper:#f1ecdf; --card:#fffdf6; --card-2:#e8e1d1;
+        --line:#111315; --line-2:#c9c1ae;
+        --lime:#d9ff43; --lime-2:#b8d400; --coral:#ff5b3d; --blue:#5b7cfa; --gold:#e0a800;
+        --bar-bg:#111315; --bar-fg:#fffdf6;
+        --radius:14px; --shadow:5px 5px 0 var(--ink);
+        --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+        --sans:'Noto Sans SC',system-ui,-apple-system,'Microsoft YaHei',sans-serif;
+    }
+    html[data-theme="dark"] {
+        --ink:#e9e4d7; --ink-2:#c3bdae; --ink-3:#9a9487;
+        --paper:#14171a; --card:#1c2023; --card-2:#262a2e;
+        --line:#6d756f; --line-2:#3b423f;
+        --lime:#d9ff43; --lime-2:#a8cf1a;
+        --bar-bg:#0b0e10; --bar-fg:#e9e4d7; --shadow:5px 5px 0 #000;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+    a{color:inherit}
+    button,input,select{font:inherit}
+    :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--lime);border-radius:4px}
+    html[data-theme="dark"] :focus-visible{outline-color:var(--lime);box-shadow:0 0 0 5px rgba(0,0,0,.9)}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    .topbar{position:sticky;top:0;z-index:20;background:var(--bar-bg);color:var(--bar-fg);border-bottom:3px solid var(--line)}
+    .topbar-inner{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;flex:0 0 auto}
+    .brand svg{width:30px;height:30px}
+    .brand-text{display:flex;flex-direction:column;line-height:1.1}
+    .brand-text strong{font-size:16px;letter-spacing:.03em}
+    .brand-text span{font-family:var(--mono);font-size: 12px;color:#a9a294;letter-spacing:.12em}
+    .nav{display:flex;gap:4px;align-items:center;margin-left:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+    .nav a{text-decoration:none;color:#cfc8ba;font-size:12px;font-weight:700;padding:7px 11px;min-height:32px;display:inline-flex;align-items:center;border:1px solid transparent;border-radius:999px;white-space:nowrap}
+    .nav a:hover{color:#fff;border-color:#4a4f50}
+    .nav a.is-active{color:#14171a;background:var(--lime);border-color:var(--lime)}
+    .hd-tools{display:flex;gap:6px;margin-left:auto}
+    .hd-tools button{min-height:32px;padding:6px 11px;border:1px solid #4a4f50;border-radius:999px;background:none;color:#cfc8ba;font-size:12px}
+    .hd-tools button:hover{color:var(--lime);border-color:var(--lime)}
+    .main{max-width:1240px;margin:0 auto;padding:22px 20px 52px}
+    .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--ink-3);margin:0 0 6px;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(26px,4.4vw,40px);line-height:1.2;letter-spacing:-.01em}
+    .page-head p.desc{margin:8px 0 0;font-size:13px;color:var(--ink-2);line-height:1.7;max-width:720px}
+    .ver{font-family:var(--mono);font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+    .tab{min-height:36px;padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700}
+    .tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    html[data-theme="dark"] .tab.on{background:var(--lime);color:#14171a;border-color:var(--lime)}
+    .panel{display:none}
+    .panel.on{display:block;animation:fade .24s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+    .card h2{margin:0 0 4px;font-size:17px;letter-spacing:.01em}
+    .card .sub{margin:0 0 14px;font-size:12px;color:var(--ink-3);line-height:1.7}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .btn{min-height:34px;padding:7px 13px;border:2px solid var(--line);border-radius:999px;background:var(--lime);color:#14171a;font-size:12px;font-weight:700}
+    .btn.ghost{background:var(--card);color:var(--ink)}
+    .btn.danger{background:var(--card);color:#b42318;border-color:#b42318}
+    .btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+    label.fld{display:inline-flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-2)}
+    input[type=number],select{min-height:34px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12px;min-width:120px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .plan{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:12px;position:relative}
+    .plan.sel{border-color:var(--lime-2);box-shadow:0 0 0 3px rgba(217,255,67,.35)}
+    .plan h3{margin:0 0 4px;font-size:14px;line-height:1.4}
+    .plan .meta{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:8px}
+    .plan p{font-size:12px;line-height:1.7;color:var(--ink-2);margin:4px 0}
+    .plan .bar{height:8px;border:1px solid var(--line);border-radius:999px;background:var(--card-2);overflow:hidden;margin:8px 0}
+    .plan .bar i{display:block;height:100%;background:var(--lime-2)}
+    .plan .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .tier-T0{background:var(--coral)}.tier-T05{background:var(--gold)}.tier-T1{background:var(--lime)}.tier-T2{background:var(--card-2)}
+    .badge{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;color:#14171a}
+    table.cmp{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+    .tbl-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:10px}
+    table.cmp th,table.cmp td{border-bottom:1px solid var(--line-2);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.6}
+    table.cmp th{background:var(--card-2);font-size:12px;white-space:nowrap}
+    .health-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .stat{border:2px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--card);min-width:96px}
+    .stat b{display:block;font-size:22px;line-height:1.2}
+    .stat span{font-size:12px;color:var(--ink-3)}
+    .issue-list{max-height:420px;overflow:auto;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+    .issue{padding:10px 12px;border-bottom:1px solid var(--line-2);font-size:12px;line-height:1.7}
+    .issue:last-child{border-bottom:none}
+    .lv{display:inline-block;min-width:44px;text-align:center;padding:1px 6px;border-radius:999px;font-size:12px;font-weight:700;color:#14171a;margin-right:8px}
+    .lv.error{background:var(--coral)}.lv.warning{background:var(--gold)}.lv.info{background:var(--lime)}
+    .scope{font-family:var(--mono);color:var(--ink-3);margin-right:6px}
+    .timeline{display:flex;flex-direction:column;gap:0;margin:14px 0}
+    .tl-row{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12px;line-height:1.6}
+    .tl-row.next{background:rgba(217,255,67,.22);border-radius:6px;padding:7px 8px}
+    .tl-key{font-family:var(--mono);font-weight:700}
+    .tl-track{height:10px;border:1px solid var(--line);border-radius:999px;background:var(--card-2);overflow:hidden;margin:10px 0 4px}
+    .tl-track i{display:block;height:100%;background:linear-gradient(90deg,var(--lime-2),var(--coral))}
+    .calc-out{border:2px solid var(--line);border-radius:10px;background:var(--card);padding:12px;margin-top:12px;font-size:13px;line-height:1.9}
+    .calc-out b{color:var(--ink)}
+    code{font-family:var(--mono);font-size:12px;background:var(--card-2);padding:2px 6px;border-radius:4px;word-break:break-all}
+    pre.cmd{font-family:var(--mono);font-size:12px;line-height:1.7;background:#111315;color:#d9ff43;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+    .notice{border-left:4px solid var(--gold);background:rgba(224,168,0,.12);padding:10px 12px;font-size:12px;line-height:1.8;border-radius:0 8px 8px 0;margin:10px 0}
+    .empty{padding:26px 14px;text-align:center;font-size:13px;color:var(--ink-3);line-height:1.9}
+    .live{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+    footer.foot{max-width:1240px;margin:0 auto;padding:0 20px 34px;font-size:12px;color:var(--ink-3);line-height:1.8}
+    @media (max-width:760px){
+        .topbar-inner{padding:9px 12px;gap:8px}
+        .nav{order:3;width:100%;margin-left:0}
+        .nav a{padding:5px 8px;font-size:12px}
+        .main{padding:16px 12px 36px}
+        .card{padding:13px}
+        .tl-row{grid-template-columns:72px 1fr}
+    }
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+    /* ===== P2 视觉增强层（2026-12-05） ===== */
+    /* 可点目标不小于 32px，键盘与触屏都好按 */
+    .nav a, .an-links a, .an-tools button, .chip, .tab, .alpha button,
+    .hex-tabs button, .tool-btn, .tier-chip, .filter-select, .input, .pop-input,
+    .res-tools .tool, .theme-btn, .btn, .icard, .ucard, .pick-row, .board-unit,
+    .owned-area button, .hex-selected button, .selbar .pill button {
+        min-height: 32px;
+    }
+    .hero-sub { color: #4a463c; }
+    .footer { color: #5f5a4e; }
+    html[data-theme="dark"] .hero-sub { color: var(--text-2, #c1b8a7); }
+    html[data-theme="dark"] .footer { color: var(--text-3, #968e7e); }
+    .rw-cut { color: #b42318; }
+    .badge-add { background: #157347; color: #fff; }
+    html[data-arcade="1"] { --fg-3: #8fa39d; }
+    html[data-arcade="1"][data-arcade-theme="light"] { --fg-3: #5a5850; }
+    /* 状态与动效：统一的 hover / active，减少跳动 */
+    button, .btn, .chip, .tab, .card, .plan { transition: border-color .16s ease, background .16s ease, transform .16s ease, color .16s ease; }
+    button:active { transform: translateY(1px); }
+    ::selection { background: #d9ff43; color: #111315; }
+    /* 数据可视化：命中分条、梯队色阶、奖励阈值轴 */
+    .fit-bar, .wp-bar { height: 8px; border: 1px solid rgba(127,127,127,.5); border-radius: 999px; overflow: hidden; background: rgba(127,127,127,.12); }
+    .fit-bar i, .wp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #b8d400, #ff5b3d); }
+    .tier-legend, .three-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .three-legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+    .three-legend i { width: 12px; height: 12px; border: 1px solid rgba(127,127,127,.6); border-radius: 3px; display: inline-block; }
+    .lg-silver { background: #cfd6d8; } .lg-gold { background: #ffc24a; } .lg-prism { background: #d9ff43; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    /* 回归补齐：所有可点目标不小于 32×32 */
+    button { min-width: 32px; min-height: 32px; }
+    .hex-opt, .itm-opt, .unit-opt, .tier-chip, .hex-chip, .alpha button, .tab { min-height: 32px; }
+
+    .brand { min-height: 32px; }
+
+    /* 对比度精修 */
+    html[data-theme="dark"] .btn.danger { color: #ff9d8c; border-color: #ff9d8c; }
+    html[data-theme="dark"] .lv.error { color: #14171a; }
+        /* 赛季差异超 7 天 SLA：标签点 + 面板提示 */
+        .tab.is-due { position: relative; }
+        .tab.is-due::after { content: ''; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral, #ff5b3d); }
+        .season-age { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--coral, #ff5b3d); background: rgba(255, 91, 61, .08); font-size: 12px; line-height: 1.7; }
+</style>
+<script>
+/* ===== 统一运营埋点 · ops_metrics.json v1.0 =====
+   只记录：事件名 / 页面标识 / 匿名会话序号 / 枚举型标签。
+   不记录海克斯、装备、阵容选择或任何用户输入文本；不读 pivot-state-v1 / pivot-plans-v1。
+   桌面版不注入统计脚本，事件只留在内存、不落盘、不联网；网页版沿用现有 analytics，不新增 SDK。 */
+(function () {
+    'use strict';
+    var K_SEQ = 'pivot-track-seq', K_LOG = 'pivot-track-log';
+    var LABELS = { slot: 1, result: 1, tab: 1, reason: 1 };
+    var seq = 0;
+    try { seq = parseInt(localStorage.getItem(K_SEQ) || '0', 10) || 0; } catch (e) { }
+    window.__pivotEvents = [];
+    window.pivotTrack = function (event, props) {
+        try {
+            var name = String(event || '').slice(0, 48);
+            if (!name) return;
+            seq += 1;
+            var rec = {
+                event: name,
+                page: (location.pathname.split('/').pop() || 'index.html').slice(0, 40),
+                seq: seq
+            };
+            if (props && typeof props === 'object') {
+                Object.keys(LABELS).forEach(function (k) {
+                    if (props[k] !== undefined) rec[k] = String(props[k]).slice(0, 24);
+                });
+            }
+            window.__pivotEvents.push(rec);
+            if (window.__pivotEvents.length > 200) window.__pivotEvents.shift();
+            /* 只有网页版（存在统计脚本）才落盘 / 尝试上报；桌面版纯内存 */
+            var sdk = window.WorkBuddyAnalytics;
+            if (sdk) {
+                try {
+                    localStorage.setItem(K_SEQ, String(seq));
+                    var log = [];
+                    try { log = JSON.parse(localStorage.getItem(K_LOG) || '[]'); } catch (e2) { }
+                    if (Array.isArray(log)) {
+                        log.push(rec);
+                        localStorage.setItem(K_LOG, JSON.stringify(log.slice(-200)));
+                    }
+                } catch (e3) { }
+                try {
+                    if (typeof sdk.track === 'function') sdk.track(name, { properties: rec });
+                } catch (e4) { }
+            }
+        } catch (e) { }
+    };
+    /* 统一委托：不改动页面原有事件、不 preventDefault，埋点失败绝不阻断交互 */
+    document.addEventListener('click', function (e) {
+        try {
+            var t = e.target && e.target.closest
+                ? e.target.closest('a[href], button[data-act], .tab[data-tab], #btnStart') : null;
+            if (!t) return;
+            var tag = (t.tagName || '').toLowerCase();
+            if (tag === 'a') {
+                var href = (t.getAttribute('href') || '').split('/').pop().split('?')[0];
+                if (/\.html$/.test(href)) window.pivotTrack('entry_click_share', { slot: href });
+            } else if (t.hasAttribute('data-tab')) {
+                window.pivotTrack('lab_use_rate', { tab: t.getAttribute('data-tab') });
+            } else {
+                var act = t.getAttribute('data-act') || '';
+                if (act === 'copy' || act === 'download' || act === 'export' || act === 'share') {
+                    window.pivotTrack('export_rate', { slot: act });
+                }
+            }
+            if (t.id === 'btnStart') window.pivotTrack('wizard_complete_rate', { result: 'start' });
+        } catch (err) { }
+    }, false);
+})();
+</script>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="/index.html" aria-label="弈枢 PIVOT 首页">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#111315" fill-rule="evenodd" d="M100 18 L182 100 L100 182 L18 100 Z M100 36.4 L163.6 100 L100 163.6 L36.4 100 Z"/><path fill="#d9ff43" d="M100 70 L130 100 L100 130 L70 100 Z"/></svg>
+            <span class="brand-text"><strong>弈枢</strong><span>PIVOT · LAB</span></span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+            <a href="/index.html">首页</a>
+            <a href="/play.html">开始游戏</a>
+            <a href="/recommend.html">定阵推荐</a>
+            <a href="/transition.html">过渡推演</a>
+            <a href="/builder.html">阵容录入</a>
+            <a href="/lab.html" class="is-active" aria-current="page">实验室</a>
+        </nav>
+        <div class="hd-tools"><button type="button" id="themeToggle" aria-label="切换深浅色">◐ 主题</button></div>
+    </div>
+</header>
+
+<main class="main">
+    <div class="page-head">
+        <div>
+            <p class="kicker">LAB / 推演实验室</p>
+            <h1>方案对比 · 数据健康 · 阈值计算</h1>
+            <p class="desc">把「开始游戏」里收藏的方案并排比较，查看数据自检报告，或直接算出下一档羁绊奖励还差多少热度 / 层数。所有功能只读，不改动任何阵容数据。</p>
+        </div>
+        <span class="ver" id="verBadge">S20 / 19.19.1 · 读取中…</span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="实验室功能">
+        <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="plans">方案对比</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="health">数据健康</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="calc">阈值计算</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="season">赛季更新</button>
+    </div>
+
+    <!-- 方案对比 -->
+    <section class="panel on" id="p-plans" role="tabpanel" aria-label="方案对比">
+        <div class="card">
+            <h2>收藏的方案</h2>
+            <p class="sub">在「开始游戏」结果页点「☆ 收藏」即可存到这里，最多保留 8 套。勾选 2–3 套生成并排对比表。</p>
+            <div class="row" style="margin-bottom:12px">
+                <button class="btn" type="button" id="btnCompare">生成对比</button>
+                <button class="btn ghost" type="button" id="btnClearPlans">清空收藏</button>
+                <a class="btn ghost" href="/play.html" style="text-decoration:none">去开始游戏</a>
+                <span class="live" id="planCount" aria-live="polite"></span>
+            </div>
+            <div class="grid" id="planGrid"></div>
+        </div>
+        <div class="card" id="compareCard" hidden>
+            <h2>并排对比</h2>
+            <p class="sub">同一套选择下，看梯队、命中分、核心、装备缺口与站位，挑最省装备的一套。</p>
+            <div class="tbl-wrap"><table class="cmp" id="cmpTable"></table></div>
+        </div>
+    </section>
+
+    <!-- 数据健康 -->
+    <section class="panel" id="p-health" role="tabpanel" aria-label="数据健康">
+        <div class="card">
+            <h2>数据自检报告</h2>
+            <p class="sub">直接读取 <code>validate.py</code> 的完整结果。告警与说明都保留原文，不做补写；「原图未收录」的层数会明确列出。</p>
+            <div class="row" style="margin-bottom:12px">
+                <button class="btn" type="button" id="btnReloadHealth">重新自检</button>
+                <span class="live" id="healthTime" aria-live="polite"></span>
+            </div>
+            <div class="health-stats" id="healthStats"></div>
+            <div class="issue-list" id="issueList" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- 阈值计算 -->
+    <section class="panel" id="p-calc" role="tabpanel" aria-label="阈值计算">
+        <div class="card">
+            <h2>羁绊层数 / 热力值计算器</h2>
+            <p class="sub">输入当前热度或层数，算出下一档阈值、还差多少，以及该档奖励清单。数据来自 <code>trait_rewards.json</code>，缺失档位不臆造。</p>
+            <div class="row">
+                <label class="fld">羁绊
+                    <select id="calcTrait"><option value="高能流行">高能流行（热力值）</option><option value="真实伤害">真实伤害（层数）</option></select>
+                </label>
+                <label class="fld">当前数值
+                    <input type="number" id="calcValue" min="0" step="1" value="0" aria-label="当前热力值或层数">
+                </label>
+                <button class="btn" type="button" id="btnCalc">计算下一档</button>
+            </div>
+            <div class="tl-track" aria-hidden="true"><i id="tlFill" style="width:0%"></i></div>
+            <p class="live" id="tlPos">0 / 0</p>
+            <div class="calc-out" id="calcOut" aria-live="polite">请选择羁绊并输入当前数值。</div>
+            <div class="timeline" id="timeline"></div>
+        </div>
+    </section>
+
+    <!-- 赛季更新 -->
+    <section class="panel" id="p-season" role="tabpanel" aria-label="赛季更新">
+        <div class="card">
+            <h2>赛季数据更新器</h2>
+            <p class="sub">一键重拉官方 <code>chess / race / job / hex / equip / item</code>，产出差异清单与统一版本号，随后自动跑数据自检。写入操作只允许在本机命令行执行，网页服务保持只读。</p>
+            <div class="notice">权限说明：本页只展示版本与差异，不提供任何写入接口。桌面版与网页版的静态白名单、POST 白名单、1MB 请求体上限、过渡缺口 &gt; 4 拒绝等规则均保持原样。</div>
+            <p style="font-size:12px;line-height:1.9">当前数据版本：<b id="seasonVer">读取中…</b></p>
+            <p class="season-age" id="seasonAge" hidden></p>
+            <pre class="cmd" id="seasonCmd">python 金铲铲/update_season.py --version 19.19.1-S20
+python 金铲铲/update_season.py --version 19.19.1-S20 --apply</pre>
+            <div class="row">
+                <button class="btn" type="button" id="btnCopyCmd">复制命令</button>
+                <button class="btn ghost" type="button" id="btnReloadVer">刷新版本</button>
+            </div>
+            <h2 style="font-size:15px;margin:18px 0 6px">最近一次差异清单</h2>
+            <div id="seasonDiff" class="issue-list" aria-live="polite"><div class="empty">读取中…</div></div>
+            <p style="font-size:12px;line-height:1.9;margin-top:14px"><code>--apply</code> 会重建海克斯库与装备库（含拼音索引）、同步版本号，并运行 <code>validate.py</code>。弈子 / 羁绊 / 阵容模板涉及人工撰写的运营文案，只输出差异报告，由你确认后再手工更新，避免覆盖原创内容。</p>
+        </div>
+    </section>
+</main>
+
+<footer class="foot">弈枢 PIVOT · S20 / 19.19.1 · 推演实验室 · 只读模块，不写入任何数据</footer>
+
+<script>
+(function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    var PLANS_KEY = 'pivot-plans-v1';
+    var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var getJSON = function (u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }); };
+    var toast = function (msg) {
+        var el = $('liveToast');
+        if (!el) { el = document.createElement('div'); el.id = 'liveToast'; el.className = 'live';
+            el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+            el.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;background:#111315;color:#d9ff43;padding:9px 16px;border-radius:999px;font-size:12px';
+            document.body.appendChild(el); }
+        el.textContent = msg; el.style.display = 'block';
+        clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = 'none'; }, 2200);
+    };
+    var copy = function (txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { toast('已复制'); }); }
+        else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); toast('已复制'); } catch (e) { toast('复制失败'); } document.body.removeChild(ta); }
+    };
+
+    /* 主题 */
+    try { document.documentElement.dataset.theme = localStorage.getItem('joc17-theme') || 'light'; } catch (e) { }
+    $('themeToggle').addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('joc17-theme', next); } catch (e) { }
+    });
+
+    /* Tab */
+    document.querySelectorAll('.tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('.tab').forEach(function (x) {
+                x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+            document.querySelectorAll('.panel').forEach(function (p) {
+                p.classList.toggle('on', p.id === 'p-' + b.getAttribute('data-tab')); });
+        });
+    });
+
+    /* ---------- 方案对比 ---------- */
+    var plans = [];
+    function loadPlans() {
+        try { plans = JSON.parse(localStorage.getItem(PLANS_KEY) || '[]') || []; } catch (e) { plans = []; }
+        renderPlans();
+    }
+    function planGaps(c) {
+        var p = c.item_plan || {}, sum = p.summary || {};
+        return { have: sum.have || 0, swap: sum.swap || 0, need: sum.need || 0 };
+    }
+    function renderPlans() {
+        $('planCount').textContent = '共 ' + plans.length + ' 套';
+        if (!plans.length) {
+            $('planGrid').innerHTML = '<div class="empty">还没有收藏的方案。<br>去「开始游戏」算出结果后点「☆ 收藏」。</div>';
+            $('compareCard').hidden = true; return;
+        }
+        $('planGrid').innerHTML = plans.map(function (p, i) {
+            var c = p.comp || {}, g = planGaps(c);
+            var fit = Math.min(100, Math.max(0, Number(p.fit || 0)));
+            var tierCls = { 'T0': 'tier-T0', 'T0.5': 'tier-T05', 'T1': 'tier-T1', 'T2': 'tier-T2' }[p.tier] || 'tier-T2';
+            return '<article class="plan" data-i="' + i + '">' +
+                '<h3>' + esc(p.name) + '</h3>' +
+                '<div class="meta"><span class="badge ' + tierCls + '">' + esc(p.tier) + '</span> · 命中 ' + esc(p.fit) + ' 分 · ' +
+                new Date(p.ts).toLocaleDateString('zh-CN') + '</div>' +
+                '<div class="bar" aria-hidden="true"><i style="width:' + fit + '%"></i></div>' +
+                '<p>核心：' + esc((c.core_units || []).slice(0, 6).join('、')) + '</p>' +
+                '<p>装备：已有 ' + g.have + ' · 替换 ' + g.swap + ' · 待补 ' + g.need + '</p>' +
+                '<p>替补：' + esc(((c.board_layout || {}).bench || []).join('、') || '无') + '</p>' +
+                '<div class="tools">' +
+                    '<button class="btn ghost" type="button" data-sel="' + i + '">加入对比</button>' +
+                    '<a class="btn ghost" href="' + shareURL(p.state) + '" style="text-decoration:none">恢复选择</a>' +
+                    '<button class="btn danger" type="button" data-del="' + i + '">删除</button>' +
+                '</div></article>';
+        }).join('');
+    }
+    function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    function shareURL(st) { return '/play.html#s=' + b64e(JSON.stringify(st || { h: {}, i: [], u: [] })); }
+    var selected = [];
+    $('planGrid').addEventListener('click', function (e) {
+        var t = e.target.closest('button'); if (!t) { return; }
+        if (t.hasAttribute('data-del')) {
+            plans.splice(Number(t.getAttribute('data-del')), 1);
+            selected = [];
+            try { localStorage.setItem(PLANS_KEY, JSON.stringify(plans)); } catch (err) { }
+            loadPlans(); return;
+        }
+        if (t.hasAttribute('data-sel')) {
+            var i = Number(t.getAttribute('data-sel'));
+            var at = selected.indexOf(i);
+            if (at >= 0) { selected.splice(at, 1); }
+            else { if (selected.length >= 3) { selected.shift(); } selected.push(i); }
+            $('planGrid').querySelectorAll('.plan').forEach(function (el) {
+                el.classList.toggle('sel', selected.indexOf(Number(el.getAttribute('data-i'))) >= 0); });
+            toast('已选 ' + selected.length + ' 套，点「生成对比」');
+        }
+    });
+    $('btnCompare').addEventListener('click', function () {
+        if (selected.length < 2) { toast('至少勾选 2 套'); return; }
+        var picks = selected.map(function (i) { return plans[i]; }).filter(Boolean);
+        var rows = [
+            ['梯队', function (p) { return esc(p.tier); }],
+            ['命中分', function (p) { return esc(p.fit); }],
+            ['核心棋子', function (p) { return esc(((p.comp || {}).core_units || []).join('、')); }],
+            ['羁绊', function (p) { return esc(((p.comp || {}).traits || []).join('、')); }],
+            ['主 C / 主坦', function (p) { var c = p.comp || {}; return esc((c.main_carry || '—') + ' / ' + (c.main_tank || '—')); }],
+            ['装备缺口', function (p) { var g = planGaps(p.comp); return '已有 ' + g.have + ' · 替换 ' + g.swap + ' · 待补 ' + g.need; }],
+            ['站位', function (p) { return esc((p.comp || {}).positioning || '暂无'); }],
+            ['替补（超编）', function (p) { return esc((((p.comp || {}).board_layout || {}).bench || []).join('、') || '无'); }],
+            ['羁绊奖励', function (p) { return esc(((p.comp || {}).trait_rewards || []).map(function (r) { return r.name; }).join('、') || '无'); }]
+        ];
+        var html = '<thead><tr><th>对比项</th>' + picks.map(function (p) { return '<th>' + esc(p.name) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        rows.forEach(function (r) {
+            html += '<tr><th>' + r[0] + '</th>' + picks.map(function (p) { return '<td>' + r[1](p) + '</td>'; }).join('') + '</tr>';
+        });
+        html += '</tbody>';
+        $('cmpTable').innerHTML = html;
+        $('compareCard').hidden = false;
+        $('compareCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('btnClearPlans').addEventListener('click', function () {
+        if (!window.confirm('确定清空全部收藏？')) { return; }
+        plans = []; selected = [];
+        try { localStorage.removeItem(PLANS_KEY); } catch (e) { }
+        loadPlans(); toast('已清空');
+    });
+
+    /* ---------- 数据健康 ---------- */
+    function renderHealth(report) {
+        var e = report.errors || [], w = report.warnings || [], info = report.infos || [];
+        $('healthStats').innerHTML = [
+            ['错误', e.length, 'var(--coral)'], ['告警', w.length, 'var(--gold)'], ['说明', info.length, 'var(--lime)'],
+            ['阵容', (report.stats || {}).comps || '—', 'var(--card-2)'],
+            ['弈子', (report.stats || {}).champions || '—', 'var(--card-2)'],
+            ['羁绊', (report.stats || {}).traits || '—', 'var(--card-2)']
+        ].map(function (x) { return '<div class="stat"><b>' + esc(x[1]) + '</b><span>' + x[0] + '</span></div>'; }).join('');
+        var list = e.map(function (i) { return ['error', i]; })
+            .concat(w.map(function (i) { return ['warning', i]; }))
+            .concat(info.map(function (i) { return ['info', i]; }));
+        $('issueList').innerHTML = list.length ? list.map(function (x) {
+            var lv = { error: '错误', warning: '告警', info: '说明' }[x[0]];
+            return '<div class="issue"><span class="lv ' + x[0] + '">' + lv + '</span>' +
+                '<span class="scope">[' + esc(x[1].scope || '-') + ']</span>' + esc(x[1].message || '') + '</div>';
+        }).join('') : '<div class="empty">自检通过，没有需要提示的问题。</div>';
+        $('healthTime').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN');
+    }
+    function loadHealth() {
+        getJSON('/api/health').then(function (r) {
+            if (r.status !== 'success') { throw new Error(r.message || '接口异常'); }
+            renderHealth(r.data || {});
+        }).catch(function (e) {
+            $('issueList').innerHTML = '<div class="empty">读取失败：' + esc(e.message) + '</div>';
+        });
+    }
+    $('btnReloadHealth').addEventListener('click', loadHealth);
+
+    /* ---------- 阈值计算 ---------- */
+    var RW = null;
+    function loadRewards() {
+        getJSON('/api/trait_rewards').then(function (r) {
+            RW = (r.data || {}).traits || {};
+            calc();
+        }).catch(function (e) { $('calcOut').textContent = '奖励数据读取失败：' + e.message; });
+    }
+    function fmtTier(t) {
+        return (t.rows || []).map(function (r) {
+            return (r.pct == null ? '' : r.pct + '% ') + (r.items || []).join(' + ');
+        }).join(' / ') + (t.truncated ? '（原图截断）' : '');
+    }
+    function calc() {
+        if (!RW) { return; }
+        var name = $('calcTrait').value;
+        var info = RW[name];
+        if (!info || !info.rewards) { $('calcOut').textContent = '该羁绊暂无奖励表。'; return; }
+        var rw = info.rewards, tiers = rw.tiers || [];
+        var cur = Math.max(0, Number($('calcValue').value) || 0);
+        var vals = tiers.map(function (t) { return Number(t.layer) || 0; });
+        var max = vals.length ? Math.max.apply(null, vals) : 0;
+        var pct = max ? Math.min(100, Math.round(cur / max * 100)) : 0;
+        $('tlFill').style.width = pct + '%';
+        $('tlPos').textContent = cur + ' / ' + max + '（' + pct + '%）';
+        var next = null;
+        for (var i = 0; i < tiers.length; i++) { if (Number(tiers[i].layer) > cur) { next = tiers[i]; break; } }
+        var unit = info.unit || (rw.unit || '');
+        var out = '<b>' + esc(name) + '</b> · 当前 ' + cur + ' ' + esc(unit) + '<br>';
+        if (next) {
+            out += '下一档：<b>' + esc(next.layer) + '</b> ' + esc(unit) + '，还差 <b>' + (Number(next.layer) - cur) + '</b><br>' +
+                   '奖励：' + esc(fmtTier(next));
+        } else {
+            out += '已达清单最高档 ' + esc(max) + ' ' + esc(unit) + '（更高档位官方表未收录，不做补写）';
+        }
+        if (rw.missing && rw.missing.length) {
+            out += '<br><span style="color:#b45309">原图未收录：' + esc(rw.missing.join(' / ')) + ' 层 · 已按缺口标注，未臆造内容</span>';
+        }
+        if (info.gain) { out += '<br><span class="live">累积规则：' + esc(typeof info.gain === 'string' ? info.gain : JSON.stringify(info.gain)) + '</span>'; }
+        $('calcOut').innerHTML = out;
+        $('timeline').innerHTML = tiers.map(function (t) {
+            var isNext = next === t;
+            var reached = Number(t.layer) <= cur;
+            return '<div class="tl-row' + (isNext ? ' next' : '') + '">' +
+                '<span class="tl-key">' + esc(t.layer) + ' ' + esc(unit) + (isNext ? ' ←' : '') + '</span>' +
+                '<span' + (reached ? ' style="color:var(--ink-3)"' : '') + '>' + esc(fmtTier(t)) + (reached ? ' ✓' : '') + '</span></div>';
+        }).join('');
+    }
+    $('btnCalc').addEventListener('click', calc);
+    $('calcTrait').addEventListener('change', function () {
+        var info = RW && RW[$('calcTrait').value];
+        $('calcValue').value = 0;
+        $('calcValue').setAttribute('aria-label', info && info.unit ? '当前' + info.unit : '当前数值');
+        calc();
+    });
+    $('calcValue').addEventListener('input', calc);
+
+    /* ---------- 赛季更新 ---------- */
+    function loadVersion() {
+        getJSON('/api/config').then(function (r) {
+            var d = (r && r.data) || {};
+            var v = (d.scoring && d.scoring.version) || '19.19.1';
+            $('verBadge').textContent = 'S20 / ' + v + ' · ' + ((d.stats || {}).comps || '—') + ' 套阵容';
+            $('seasonVer').textContent = 'S20 / ' + v;
+            $('seasonCmd').textContent = 'python 金铲铲/update_season.py --version ' + v + '-S20\n' +
+                                          'python 金铲铲/update_season.py --version ' + v + '-S20 --apply';
+        }).catch(function () { $('verBadge').textContent = 'S20 / 19.19.1 · 离线'; });
+    }
+    function loadSeasonDiff() {
+        getJSON('/api/season_diff').then(function (r) {
+            if (r.status !== 'success') { throw new Error(r.message || '尚无差异清单'); }
+            var d = r.data || {}, cats = d.categories || {};
+            /* ops_cadence.json：差异清单 7 天内需复核，超期在「赛季更新」标签高亮 */
+            var ageDays = null;
+            try {
+                var ts = new Date(String(d.time || '').replace(/-/g, '/')).getTime();
+                if (ts) ageDays = Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+            } catch (e) { }
+            var pending = 0;
+            Object.keys(cats).forEach(function (k) {
+                pending += ((cats[k].added || []).length) + ((cats[k].removed || []).length);
+            });
+            var overdue = ageDays !== null && ageDays > 7;
+            var ageEl = $('seasonAge');
+            if (ageEl) {
+                ageEl.hidden = false;
+                ageEl.textContent = '差异清单已生成 ' + ageDays + ' 天' +
+                    (overdue ? '（超过 7 天 SLA，请复核）' : '（在 7 天 SLA 内）') +
+                    '；待确认差异条目 ' + pending + ' 条。';
+                ageEl.style.borderLeftColor = overdue ? 'var(--coral, #ff5b3d)' : 'var(--lime, #b8d400)';
+            }
+            var seasonTab = document.querySelector('.tab[data-tab="season"]');
+            if (seasonTab) seasonTab.classList.toggle('is-due', !!overdue);
+            window.pivotTrack && pivotTrack('season_diff_age_days', { result: overdue ? 'overdue' : 'ok' });
+            $('seasonDiff').innerHTML = '<div class="issue"><span class="scope">版本</span>' +
+                esc(d.version) + ' · ' + esc(d.time) + '</div>' +
+                Object.keys(cats).map(function (k) {
+                    var c = cats[k];
+                    var extra = (c.added || []).length || (c.removed || []).length
+                        ? '<br>新增：' + esc((c.added || []).join('、') || '无') +
+                          ' ｜ 本地多出：' + esc((c.removed || []).join('、') || '无')
+                        : (c.note ? '<br>' + esc(c.note) : '');
+                    return '<div class="issue"><span class="lv info">' + esc(c.label) + '</span>' +
+                        '官方 ' + esc(c.official) + ' / 本地 ' + esc(c.local) + ' / 命中 ' + esc(c.match) + extra + '</div>';
+                }).join('');
+        }).catch(function (e) {
+            $('seasonDiff').innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+        });
+    }
+    $('btnCopyCmd').addEventListener('click', function () { copy($('seasonCmd').textContent); });
+    $('btnReloadVer').addEventListener('click', loadVersion);
+
+    loadPlans();
+    loadHealth();
+    loadRewards();
+    loadVersion();
+    loadSeasonDiff();
+})();
+</script>
+</body>
+</html>
