@@ -60,3 +60,12 @@ widths (320–2560px) with zero horizontal overflow.
 - `meta_comps.json` gameplay notes are human-written and never auto-overwritten.
 
 For the full Chinese documentation, see [README.md](./README.md).
+
+## License
+
+This project is open source under the **MIT License**. The project's own code, curated JSON data, documentation and design files may be used, copied, modified, merged, published, distributed, sublicensed and sold, provided the copyright and permission notices are retained. See [`LICENSE`](./LICENSE).
+
+Game assets (champion avatars and item icons from Tencent's official CDN) and Google Fonts are referenced by URL only, are not redistributed in this repository, and remain the property of their respective owners. See [`NOTICE.md`](./NOTICE.md).
+
+Issues and pull requests are welcome. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first and keep `_final_check.py` at 0 failures.
+
